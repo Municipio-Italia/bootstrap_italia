@@ -41,7 +41,9 @@
   class="{{ classes | join(' ') }}"
   {% if disabled %}disabled aria-disabled="true"{% endif %}
 >
-  {% block content %}
+  {% if content %}
+    {{ content }}
+  {% else %}
     {% if icon and icon_position != 'end' %}
       {{ icon(icon.pack_id, icon.icon_id, icon.settings | default({})) }}
     {% endif %}
@@ -49,5 +51,5 @@
     {% if icon and icon_position == 'end' %}
       {{ icon(icon.pack_id, icon.icon_id, icon.settings | default({})) }}
     {% endif %}
-  {% endblock %}
+  {% endif %}
 </button>
