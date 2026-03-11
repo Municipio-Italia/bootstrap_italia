@@ -1,0 +1,56 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Link component.
+ *
+ * Props:
+ *   - url (string, required): href. Cast Drupal URL objects with url.toString().
+ *   - title (string): link text.
+ *   - external (bool): target="_blank" + rel="noopener noreferrer" + external icon.
+ *   - target (string): _blank | _self | _parent | _top
+ *   - variant (string): primary | secondary | success | warning | danger
+ *   - stretched (bool): .stretched-link class.
+ *   - icon (object): native icon { pack_id, icon_id, settings }
+ *   - icon_position (string): start | end (default: end)
+ *
+ * Slots:
+ *   - content: fully custom inner content (overrides title, icon, external indicator).
+ *
+ * Usage from a link field:
+ *   {% include 'bootstrap_italia:link' with {
+ *     url: item.url.toString(),
+ *     title: item.title,
+ *   } only %}
+ */
+#}
+{% set _target = external ? '_blank' : target %}
+{% set _rel    = external ? 'noopener noreferrer' : null %}
+
+{% set classes = [
+  variant ? 'link-' ~ variant,
+  stretched ? 'stretched-link',
+] | filter(v => v) %}
+
+<a href="{{ url }}"
+   {% if classes %}class="{{ classes | join(' ') }}"{% endif %}
+   {% if _target %}target="{{ _target }}"{% endif %}
+   {% if _rel %}rel="{{ _rel }}"{% endif %}
+>
+  {% if content %}
+    {{ content }}
+  {% else %}
+    {% if icon and icon_position == 'start' %}
+      {{ icon(icon.pack_id, icon.icon_id, icon.settings | default({})) }}
+    {% endif %}
+
+    {{ title }}
+
+    {% if icon and icon_position != 'start' %}
+      {{ icon(icon.pack_id, icon.icon_id, icon.settings | default({})) }}
+    {% endif %}
+
+    {% if external and not icon %}
+      {{ icon('bootstrap_italia', 'it-external-link', { size: 'sm' }) }}
+    {% endif %}
+  {% endif %}
+</a>

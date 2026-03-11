@@ -1,0 +1,57 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Link
+status: experimental
+description: 'Primitive link component. Wraps <a> with Bootstrap Italia color variants, external link handling, and optional icon.'
+props:
+  type: object
+  properties:
+    url:
+      type: string
+      title: 'URL'
+      description: 'The href attribute. Pass as string (cast Drupal URL objects with url.toString()).'
+    title:
+      type: string
+      title: 'Link text'
+      description: 'Visible link text. Used if the content slot is empty.'
+    external:
+      type: boolean
+      title: 'External link'
+      description: 'Adds target="_blank" rel="noopener noreferrer" and an external link indicator icon.'
+    target:
+      type: string
+      title: 'Target'
+      description: 'Explicit target attribute. Overridden by external=true.'
+      enum: ['_blank', '_self', '_parent', '_top']
+    variant:
+      type: string
+      title: 'Color variant'
+      description: 'Adds class link-{variant}. Maps to Bootstrap Italia colored link utilities.'
+      enum: ['primary', 'secondary', 'success', 'warning', 'danger']
+    stretched:
+      type: boolean
+      title: 'Stretched'
+      description: 'Adds .stretched-link (click area covers entire positioned ancestor).'
+    icon:
+      type: object
+      title: 'Icon'
+      description: 'Native icon selection.'
+      ui_patterns:
+        selector: icon_picker
+      properties:
+        pack_id:
+          type: string
+        icon_id:
+          type: string
+        settings:
+          type: object
+    icon_position:
+      type: string
+      title: 'Icon position'
+      description: 'Position of the icon relative to the label. Defaults to end.'
+      enum: ['start', 'end']
+  required:
+    - url
+slots:
+  content:
+    title: 'Content'
+    description: 'Custom content inside the <a> (overrides title prop and icons).'
