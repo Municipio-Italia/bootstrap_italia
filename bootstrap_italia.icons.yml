@@ -1,0 +1,31 @@
+bootstrap_italia:
+  enabled: true
+  label: 'Bootstrap Italia'
+  description: 'SVG icons from the Bootstrap Italia design system sprite.'
+  extractor: svg_sprite
+  config:
+    sources:
+      - dist/svg/sprites.svg
+  settings:
+    size:
+      title: 'Size'
+      description: 'Adds class icon-{size}. Allowed: xs, sm, lg, xl.'
+      type: string
+      enum: ['xs', 'sm', 'lg', 'xl']
+    color:
+      title: 'Color'
+      description: 'Adds class icon-{color}.'
+      type: string
+      enum: ['primary', 'secondary', 'success', 'warning', 'danger', 'inverse', 'disabled', 'white']
+    padded:
+      title: 'Padded'
+      description: 'Adds icon-padded class for extra margin.'
+      type: boolean
+      default: false
+    label:
+      title: 'Accessible label'
+      description: 'aria-label for the icon. Defaults to icon ID.'
+      type: string
+  template: >
+    {% set _c = ['icon', size ? 'icon-' ~ size, color ? 'icon-' ~ color, padded ? 'icon-padded'] | filter(v => v) %}
+    <svg class="{{ _c | join(' ') }}" aria-label="{{ label | default(icon_id) }}" role="img">{{ content }}</svg>

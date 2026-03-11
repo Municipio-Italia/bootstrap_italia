@@ -11,7 +11,7 @@
  *   - disabled (bool): adds chip-disabled class.
  *   - closable (bool): shows close button.
  *   - close_label (string): accessible label for close button (default: "Rimuovi").
- *   - icon (object): nested icon props { name, size }
+ *   - icon (object): native icon { pack_id, icon_id, settings }
  *   - avatar (object): nested avatar props
  *
  * Usage:
@@ -20,7 +20,7 @@
  *     label: 'Ambiente',
  *     color: 'primary',
  *     closable: true,
- *     icon: { name: 'leaf' }
+ *     icon: { pack_id: 'bootstrap_italia', icon_id: 'it-leaf', settings: {} }
  *   } only %}
  */
 #}
@@ -32,8 +32,8 @@
 ] | filter(v => v) %}
 
 <div class="{{ classes | join(' ') }}">
-  {% if icon %}
-    {% include 'bootstrap_italia:icon' with icon only %}
+  {% if icon and icon.icon_id %}
+    {{ icon(icon.pack_id, icon.icon_id, icon.settings | default({})) }}
   {% endif %}
 
   {% if avatar %}

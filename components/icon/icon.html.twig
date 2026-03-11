@@ -2,13 +2,14 @@
 /**
  * @file
  * Bootstrap Italia v3 – Icon component.
+ * Convenience wrapper for the bootstrap_italia native icon pack.
  *
  * Props:
- *   - name (string, required): icon name without "it-" prefix.
+ *   - name (string, required): icon name without "it-" prefix (e.g. "user", "arrow-right").
  *   - size (string): xs | sm | lg | xl
  *   - color (string): primary | secondary | success | warning | danger | inverse | disabled | white
  *   - padded (bool): adds icon-padded class.
- *   - rounded (bool): wraps the SVG in a .rounded-icon container.
+ *   - rounded (bool): wraps the icon in a .rounded-icon container.
  *   - label (string): aria-label override (defaults to name).
  *
  * Usage:
@@ -16,24 +17,16 @@
  *   {% include 'bootstrap_italia:icon' with { name: 'arrow-right', size: 'lg', color: 'primary' } only %}
  */
 #}
-{% set classes = [
-  'icon',
-  size ? 'icon-' ~ size,
-  color ? 'icon-' ~ color,
-  padded ? 'icon-padded',
-] | merge([]) | filter(v => v) %}
-
-{% set sprite_url = base_path ~ directory ~ '/dist/svg/sprites.svg' %}
-
 {% if rounded %}
   <div class="rounded-icon">
 {% endif %}
 
-<svg class="{{ classes | join(' ') }}"
-     aria-label="{{ label | default(name) }}"
-     role="img">
-  <use href="{{ sprite_url }}#it-{{ name }}"></use>
-</svg>
+{{ icon('bootstrap_italia', 'it-' ~ name, {
+  'size': size,
+  'color': color,
+  'padded': padded,
+  'label': label | default(name),
+}) }}
 
 {% if rounded %}
   </div>

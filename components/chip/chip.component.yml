@@ -38,12 +38,16 @@ props:
     icon:
       type: object
       title: 'Icon'
-      description: 'Nested icon component props.'
+      description: 'Native icon selection.'
+      ui_patterns:
+        selector: icon_picker
       properties:
-        name:
+        pack_id:
           type: string
-        size:
+        icon_id:
           type: string
+        settings:
+          type: object
     avatar:
       type: object
       title: 'Avatar'

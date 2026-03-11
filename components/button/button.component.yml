@@ -34,14 +34,16 @@ props:
     icon:
       type: object
       title: 'Icon'
-      description: 'Nested icon component props. Adds btn-icon class to the button.'
+      description: 'Native icon selection. Adds btn-icon class to the button.'
+      ui_patterns:
+        selector: icon_picker
       properties:
-        name:
+        pack_id:
           type: string
-        size:
+        icon_id:
           type: string
-        color:
-          type: string
+        settings:
+          type: object
     icon_position:
       type: string
       title: 'Icon position'

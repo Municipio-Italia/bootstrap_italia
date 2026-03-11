@@ -10,7 +10,7 @@
  *   - outline (bool): uses btn-outline-{color} instead of btn-{color}.
  *   - type (string): button | submit | reset (default: button)
  *   - disabled (bool)
- *   - icon (object): nested icon props { name, size, color }
+ *   - icon (object): native icon { pack_id, icon_id, settings }
  *   - icon_position (string): start | end (default: start)
  *
  * Slots:
@@ -21,7 +21,7 @@
  *   {% include 'bootstrap_italia:button' with {
  *     label: 'Scarica',
  *     color: 'primary',
- *     icon: { name: 'download', size: 'sm' }
+ *     icon: { pack_id: 'bootstrap_italia', icon_id: 'it-download', settings: { size: 'sm' } }
  *   } only %}
  */
 #}
@@ -43,11 +43,11 @@
 >
   {% block content %}
     {% if icon and icon_position != 'end' %}
-      {% include 'bootstrap_italia:icon' with icon only %}
+      {{ icon(icon.pack_id, icon.icon_id, icon.settings | default({})) }}
     {% endif %}
     <span>{{ label }}</span>
     {% if icon and icon_position == 'end' %}
-      {% include 'bootstrap_italia:icon' with icon only %}
+      {{ icon(icon.pack_id, icon.icon_id, icon.settings | default({})) }}
     {% endif %}
   {% endblock %}
 </button>

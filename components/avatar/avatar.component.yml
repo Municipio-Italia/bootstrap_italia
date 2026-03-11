@@ -26,12 +26,16 @@ props:
     icon:
       type: object
       title: 'Icon'
-      description: 'Display an icon instead of image or initials.'
+      description: 'Native icon selection. Displayed instead of image or initials.'
+      ui_patterns:
+        selector: icon_picker
       properties:
-        name:
+        pack_id:
           type: string
-        size:
+        icon_id:
           type: string
+        settings:
+          type: object
     presence:
       type: string
       title: 'Presence status'
