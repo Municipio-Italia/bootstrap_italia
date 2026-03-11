@@ -1,0 +1,7 @@
+bi_front_page:
+  path: /bi-front-page
+  defaults:
+    _controller: '\Drupal\bootstrap_italia_homepage\Controller\HomepageController::content'
+    _title: 'Home'
+  requirements:
+    _permission: 'access content'

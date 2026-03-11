@@ -1,0 +1,5 @@
+name: Bootstrap Italia Homepage
+type: module
+description: 'Provides the default homepage route for the Bootstrap Italia theme. Sets /bi-front-page as the front page and disables the frontpage view if active.'
+package: Bootstrap Italia
+core_version_requirement: ^11.4

@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Install/uninstall hooks for Bootstrap Italia Homepage.
+ */
+
+use Drupal\views\Entity\View;
+
+/**
+ * Implements hook_install().
+ *
+ * - Saves the current page.front value to State.
+ * - Sets /bi-front-page as the site front page.
+ * - Disables the "frontpage" view if it exists and is active.
+ */
+function bootstrap_italia_homepage_install(): void {
+  $config = \Drupal::configFactory()->getEditable('system.site');
+
+  // Save the original value so it can be restored on uninstall.
+  $original_front = $config->get('page.front') ?? '/node';
+  \Drupal::state()->set('bootstrap_italia_homepage.original_front', $original_front);
+
+  // Set the new front page.
+  $config->set('page.front', '/bi-front-page')->save();
+
+  // Disable the frontpage view if the views module is enabled
+  // and the view exists and is active.
+  if (\Drupal::moduleHandler()->moduleExists('views')) {
+    $view = View::load('frontpage');
+    if ($view !== NULL && $view->status()) {
+      $view->disable()->save();
+      \Drupal::state()->set('bootstrap_italia_homepage.frontpage_view_disabled', TRUE);
+    }
+  }
+}
+
+/**
+ * Implements hook_uninstall().
+ *
+ * - Restores the original page.front value.
+ * - Re-enables the "frontpage" view if it was disabled by this module.
+ */
+function bootstrap_italia_homepage_uninstall(): void {
+  // Restore the original front page.
+  $original_front = \Drupal::state()->get('bootstrap_italia_homepage.original_front', '/node');
+  \Drupal::configFactory()
+    ->getEditable('system.site')
+    ->set('page.front', $original_front)
+    ->save();
+  \Drupal::state()->delete('bootstrap_italia_homepage.original_front');
+
+  // Re-enable the frontpage view only if it was disabled by this module.
+  if (\Drupal::state()->get('bootstrap_italia_homepage.frontpage_view_disabled', FALSE)) {
+    if (\Drupal::moduleHandler()->moduleExists('views')) {
+      $view = View::load('frontpage');
+      if ($view !== NULL) {
+        $view->enable()->save();
+      }
+    }
+    \Drupal::state()->delete('bootstrap_italia_homepage.frontpage_view_disabled');
+  }
+}
