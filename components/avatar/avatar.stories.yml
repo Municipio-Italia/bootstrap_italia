@@ -1,0 +1,74 @@
+title: Bootstrap Italia/Components/Avatar
+argTypes:
+  size:
+    control: select
+    options:
+      Default: ''
+      Extra small: xs
+      Small: sm
+      Medium: md
+      Large: lg
+      Extra large: xl
+      Double extra large: xxl
+  color:
+    control: select
+    options:
+      Default: ''
+      Primary: primary
+      Secondary: secondary
+      Red: red
+      Orange: orange
+      Yellow: yellow
+      Green: green
+      Teal: teal
+      Cyan: cyan
+  presence:
+    control: select
+    options:
+      None: ''
+      Active: active
+      Busy: busy
+      Offline: offline
+      Notify: notify
+  status:
+    control: radio
+    options:
+      None: ''
+      Approved: approved
+      Declined: declined
+stories:
+  - name: 1. Image
+    args:
+      src: https://picsum.photos/seed/bi-avatar/100/100
+      alt: Mario Rossi
+      size: md
+  - name: 2. Initials
+    args:
+      alt: MR
+      color: primary
+      size: md
+  - name: 3. Large initials
+    args:
+      alt: AB
+      color: teal
+      size: xl
+  - name: 4. With presence
+    args:
+      src: https://picsum.photos/seed/bi-avatar2/100/100
+      alt: Laura Bianchi
+      size: md
+      presence: active
+  - name: 5. Approved
+    args:
+      src: https://picsum.photos/seed/bi-avatar3/100/100
+      alt: Giuseppe Verdi
+      size: md
+      status: approved
+  - name: 6. Declined
+    args:
+      alt: GV
+      color: red
+      size: md
+      status: declined
+args:
+  size: md

@@ -1,0 +1,45 @@
+title: Bootstrap Italia/Primitives/Badge
+argTypes:
+  color:
+    control: select
+    options:
+      Default: ''
+      Primary: primary
+      Secondary: secondary
+      Success: success
+      Warning: warning
+      Danger: danger
+      Light: light
+      Dark: dark
+  size:
+    control: radio
+    options:
+      Default: ''
+      Small: sm
+stories:
+  - name: 1. Default
+    args:
+      label: Badge
+  - name: 2. Primary
+    args:
+      label: Primario
+      color: primary
+  - name: 3. Success
+    args:
+      label: Attivo
+      color: success
+  - name: 4. Warning
+    args:
+      label: In attesa
+      color: warning
+  - name: 5. Danger
+    args:
+      label: Errore
+      color: danger
+  - name: 6. Small
+    args:
+      label: Piccolo
+      color: primary
+      size: sm
+args:
+  label: Badge
