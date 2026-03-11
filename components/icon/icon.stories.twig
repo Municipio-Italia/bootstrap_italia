@@ -1,0 +1,23 @@
+{% stories icon with { title: 'Bootstrap Italia/Primitives/Icon' } %}
+
+  {% story default with { name: '1. Default', args: { name: 'arrow-right' } } %}
+    {% include 'bootstrap_italia:icon' with { name: name } only %}
+  {% endstory %}
+
+  {% story large with { name: '2. Large', args: { name: 'arrow-right', size: 'lg' } } %}
+    {% include 'bootstrap_italia:icon' with { name: name, size: size } only %}
+  {% endstory %}
+
+  {% story colored with { name: '3. Colored', args: { name: 'check-circle', size: 'lg', color: 'success' } } %}
+    {% include 'bootstrap_italia:icon' with { name: name, size: size, color: color } only %}
+  {% endstory %}
+
+  {% story padded with { name: '4. Padded', args: { name: 'info-circle', size: 'lg', padded: true } } %}
+    {% include 'bootstrap_italia:icon' with { name: name, size: size, padded: padded } only %}
+  {% endstory %}
+
+  {% story rounded with { name: '5. Rounded', args: { name: 'user', size: 'lg', rounded: true } } %}
+    {% include 'bootstrap_italia:icon' with { name: name, size: size, rounded: rounded } only %}
+  {% endstory %}
+
+{% endstories %}

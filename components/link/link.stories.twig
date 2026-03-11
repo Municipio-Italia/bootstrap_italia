@@ -1,0 +1,23 @@
+{% stories link with { title: 'Bootstrap Italia/Primitives/Link' } %}
+
+  {% story default with { name: '1. Default', args: { url: 'https://www.example.com', title: 'Leggi di più' } } %}
+    {% include 'bootstrap_italia:link' with { url: url, title: title } only %}
+  {% endstory %}
+
+  {% story primary with { name: '2. Primary', args: { url: 'https://www.example.com', title: 'Link primario', variant: 'primary' } } %}
+    {% include 'bootstrap_italia:link' with { url: url, title: title, variant: variant } only %}
+  {% endstory %}
+
+  {% story external with { name: '3. External', args: { url: 'https://www.example.com', title: 'Sito esterno', external: true, variant: 'primary' } } %}
+    {% include 'bootstrap_italia:link' with { url: url, title: title, external: external, variant: variant } only %}
+  {% endstory %}
+
+  {% story secondary with { name: '4. Secondary', args: { url: '/pagina', title: 'Link secondario', variant: 'secondary' } } %}
+    {% include 'bootstrap_italia:link' with { url: url, title: title, variant: variant } only %}
+  {% endstory %}
+
+  {% story danger with { name: '5. Danger', args: { url: '/elimina', title: 'Elimina elemento', variant: 'danger' } } %}
+    {% include 'bootstrap_italia:link' with { url: url, title: title, variant: variant } only %}
+  {% endstory %}
+
+{% endstories %}

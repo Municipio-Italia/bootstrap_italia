@@ -1,0 +1,27 @@
+{% stories button with { title: 'Bootstrap Italia/Components/Button' } %}
+
+  {% story default with { name: '1. Default', args: { label: 'Conferma', color: 'primary' } } %}
+    {% include 'bootstrap_italia:button' with { label: label, color: color } only %}
+  {% endstory %}
+
+  {% story secondary with { name: '2. Secondary', args: { label: 'Annulla', color: 'secondary' } } %}
+    {% include 'bootstrap_italia:button' with { label: label, color: color } only %}
+  {% endstory %}
+
+  {% story outline with { name: '3. Outline', args: { label: 'Outline', color: 'primary', outline: true } } %}
+    {% include 'bootstrap_italia:button' with { label: label, color: color, outline: outline } only %}
+  {% endstory %}
+
+  {% story large with { name: '4. Large', args: { label: 'Pulsante grande', color: 'primary', size: 'lg' } } %}
+    {% include 'bootstrap_italia:button' with { label: label, color: color, size: size } only %}
+  {% endstory %}
+
+  {% story small with { name: '5. Small', args: { label: 'Pulsante piccolo', color: 'primary', size: 'sm' } } %}
+    {% include 'bootstrap_italia:button' with { label: label, color: color, size: size } only %}
+  {% endstory %}
+
+  {% story disabled with { name: '6. Disabled', args: { label: 'Non disponibile', color: 'primary', disabled: true } } %}
+    {% include 'bootstrap_italia:button' with { label: label, color: color, disabled: disabled } only %}
+  {% endstory %}
+
+{% endstories %}

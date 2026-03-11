@@ -1,0 +1,27 @@
+{% stories chip with { title: 'Bootstrap Italia/Components/Chip' } %}
+
+  {% story default with { name: '1. Default', args: { label: 'Etichetta' } } %}
+    {% include 'bootstrap_italia:chip' with { label: label } only %}
+  {% endstory %}
+
+  {% story primary with { name: '2. Primary', args: { label: 'Categoria', color: 'primary' } } %}
+    {% include 'bootstrap_italia:chip' with { label: label, color: color } only %}
+  {% endstory %}
+
+  {% story link with { name: '3. Link', args: { label: 'Navigabile', href: '/categoria', color: 'primary' } } %}
+    {% include 'bootstrap_italia:chip' with { label: label, href: href, color: color } only %}
+  {% endstory %}
+
+  {% story closable with { name: '4. Closable', args: { label: 'Rimuovibile', color: 'primary', closable: true } } %}
+    {% include 'bootstrap_italia:chip' with { label: label, color: color, closable: closable } only %}
+  {% endstory %}
+
+  {% story large with { name: '5. Large', args: { label: 'Grande', color: 'secondary', size: 'lg' } } %}
+    {% include 'bootstrap_italia:chip' with { label: label, color: color, size: size } only %}
+  {% endstory %}
+
+  {% story disabled with { name: '6. Disabled', args: { label: 'Disabilitato', disabled: true } } %}
+    {% include 'bootstrap_italia:chip' with { label: label, disabled: disabled } only %}
+  {% endstory %}
+
+{% endstories %}
