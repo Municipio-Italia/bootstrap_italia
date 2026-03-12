@@ -1,14 +1,9 @@
-name: Bootstrap Italia
+name: "Bootstrap Italia"
 type: theme
-description: 'Bootstrap Italia v3 – Tema Drupal basato sul design system del governo italiano.'
-package: Bootstrap Italia
-core_version_requirement: ^11.4
+description: "Bootstrap Italia is a Bootstrap 5 theme compliant with the design guidelines for the PA web services"
+package: Italia
+core_version_requirement: ^11.3 || ^12
 base theme: false
 
 libraries:
-  - bootstrap_italia/global.base
-  - bootstrap_italia/global.fonts
-
-libraries-override: {}
-
-libraries-extend: {}
+  - bootstrap_italia/global
