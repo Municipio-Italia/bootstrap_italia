@@ -48,3 +48,4 @@ Thumbs.db
 /components/*/*.js
 !/components/*/_*.js
 /dist
+CLAUDE.md
