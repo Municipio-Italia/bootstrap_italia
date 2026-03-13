@@ -3,54 +3,55 @@
  * @file
  * Bootstrap Italia v3 – Link component.
  *
+ * A thin <a> wrapper. The caller is responsible for building the correct
+ * HTML attributes (classes, target, rel, aria-*, data-*) via the Drupal
+ * Attribute object passed as the `attributes` prop.
+ *
  * Props:
- *   - url (string, required): href. Cast Drupal URL objects with url.toString().
- *   - title (string): link text.
- *   - external (bool): target="_blank" + rel="noopener noreferrer" + external icon.
- *   - target (string): _blank | _self | _parent | _top
- *   - variant (string): primary | secondary | success | warning | danger
- *   - stretched (bool): .stretched-link class.
- *   - icon (object): native icon { pack_id, icon_id, settings }
- *   - icon_position (string): start | end (default: end)
+ *   - url        (string, required): href value.
+ *   - label      (string): visible link text, rendered inside <span>.
+ *   - attributes (object): Drupal Attribute object built with create_attribute().
  *
- * Slots:
- *   - content: fully custom inner content (overrides title, icon, external indicator).
+ * Blocks (available when using {% embed %}):
+ *   - before: rendered before <span>{{ label }}</span> — use for leading icons.
+ *   - after:  rendered after  <span>{{ label }}</span> — use for trailing icons.
  *
- * Usage from a link field:
+ * ── Usage: simple include ──────────────────────────────────────────────────
+ *
  *   {% include 'bootstrap_italia:link' with {
- *     url: item.url.toString(),
- *     title: item.title,
+ *     url:   item.url.toString(),
+ *     label: item.title,
+ *     attributes: create_attribute({'class': ['link-primary']}),
  *   } only %}
+ *
+ * ── Usage: external link (caller builds attributes) ────────────────────────
+ *
+ *   {% set link_attr = create_attribute() %}
+ *   {% set link_attr = link_attr.addClass('link-secondary') %}
+ *   {% set link_attr = link_attr.setAttribute('target', '_blank') %}
+ *   {% set link_attr = link_attr.setAttribute('rel', 'noopener noreferrer') %}
+ *
+ *   {% include 'bootstrap_italia:link' with {
+ *     url:        'https://example.com',
+ *     label:      'External link',
+ *     attributes: link_attr,
+ *   } only %}
+ *
+ * ── Usage: embed with icon blocks ──────────────────────────────────────────
+ *
+ *   {% embed 'bootstrap_italia:link' with {
+ *     url:        path('entity.node.canonical', {node: node.id()}),
+ *     label:      node.title.value,
+ *     attributes: create_attribute({'class': ['link-primary']}),
+ *   } only %}
+ *     {% block after %}
+ *       {{ icon('bootstrap_italia', 'it-arrow-right', {size: 'sm'}) }}
+ *     {% endblock %}
+ *   {% endembed %}
  */
 #}
-{% set _target = external ? '_blank' : target %}
-{% set _rel    = external ? 'noopener noreferrer' : null %}
-
-{% set classes = [
-  variant ? 'link-' ~ variant,
-  stretched ? 'stretched-link',
-] | filter(v => v) %}
-
-<a href="{{ url }}"
-   {% if classes %}class="{{ classes | join(' ') }}"{% endif %}
-   {% if _target %}target="{{ _target }}"{% endif %}
-   {% if _rel %}rel="{{ _rel }}"{% endif %}
->
-  {% if content %}
-    {{ content }}
-  {% else %}
-    {% if icon and icon_position == 'start' %}
-      {{ icon(icon.pack_id, icon.icon_id, icon.settings | default({})) }}
-    {% endif %}
-
-    {{ title }}
-
-    {% if icon and icon_position != 'start' %}
-      {{ icon(icon.pack_id, icon.icon_id, icon.settings | default({})) }}
-    {% endif %}
-
-    {% if external and not icon %}
-      {{ icon('bootstrap_italia', 'it-external-link', { size: 'sm' }) }}
-    {% endif %}
-  {% endif %}
+<a href="{{ url }}"{{ attributes }}>
+  {% block before %}{% endblock %}
+  <span>{{ label }}</span>
+  {% block after %}{% endblock %}
 </a>

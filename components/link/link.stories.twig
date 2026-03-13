@@ -1,23 +1,42 @@
 {% stories link with { title: 'Bootstrap Italia/Primitives/Link' } %}
 
-  {% story default with { name: '1. Default', args: { url: 'https://www.example.com', title: 'Leggi di più' } } %}
-    {% include 'bootstrap_italia:link' with { url: url, title: title } only %}
+  {% story default with { name: '1. Default', args: { url: 'https://www.example.com', label: 'Leggi di più' } } %}
+    {% include 'bootstrap_italia:link' with { url: url, label: label } only %}
   {% endstory %}
 
-  {% story primary with { name: '2. Primary', args: { url: 'https://www.example.com', title: 'Link primario', variant: 'primary' } } %}
-    {% include 'bootstrap_italia:link' with { url: url, title: title, variant: variant } only %}
+  {% story primary with { name: '2. Primary (link-primary)', args: { url: 'https://www.example.com', label: 'Link primario' } } %}
+    {% include 'bootstrap_italia:link' with {
+      url: url,
+      label: label,
+      attributes: create_attribute({'class': ['link-primary']}),
+    } only %}
   {% endstory %}
 
-  {% story external with { name: '3. External', args: { url: 'https://www.example.com', title: 'Sito esterno', external: true, variant: 'primary' } } %}
-    {% include 'bootstrap_italia:link' with { url: url, title: title, external: external, variant: variant } only %}
+  {% story external with { name: '3. External', args: { url: 'https://www.example.com', label: 'Sito esterno' } } %}
+    {% set link_attr = create_attribute({'class': ['link-primary']}) %}
+    {% set link_attr = link_attr.setAttribute('target', '_blank') %}
+    {% set link_attr = link_attr.setAttribute('rel', 'noopener noreferrer') %}
+    {% include 'bootstrap_italia:link' with {
+      url: url,
+      label: label,
+      attributes: link_attr,
+    } only %}
   {% endstory %}
 
-  {% story secondary with { name: '4. Secondary', args: { url: '/pagina', title: 'Link secondario', variant: 'secondary' } } %}
-    {% include 'bootstrap_italia:link' with { url: url, title: title, variant: variant } only %}
+  {% story secondary with { name: '4. Secondary (link-secondary)', args: { url: '/pagina', label: 'Link secondario' } } %}
+    {% include 'bootstrap_italia:link' with {
+      url: url,
+      label: label,
+      attributes: create_attribute({'class': ['link-secondary']}),
+    } only %}
   {% endstory %}
 
-  {% story danger with { name: '5. Danger', args: { url: '/elimina', title: 'Elimina elemento', variant: 'danger' } } %}
-    {% include 'bootstrap_italia:link' with { url: url, title: title, variant: variant } only %}
+  {% story danger with { name: '5. Danger (link-danger)', args: { url: '/elimina', label: 'Elimina elemento' } } %}
+    {% include 'bootstrap_italia:link' with {
+      url: url,
+      label: label,
+      attributes: create_attribute({'class': ['link-danger']}),
+    } only %}
   {% endstory %}
 
 {% endstories %}
