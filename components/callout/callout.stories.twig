@@ -1,0 +1,142 @@
+{% stories callout with { title: 'Bootstrap Italia/Components/Callout' } %}
+
+  {% story standard with { name: '1. Standard (base)' } %}
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Titolo callout',
+      icon_name: 'info-circle',
+      icon_label: 'Informazione',
+    } only %}
+      {% block body %}<p>Testo di esempio del callout base, senza variante colore.</p>{% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story colors with { name: '2. Varianti colore' } %}
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Informazione',
+      variant: 'primary',
+      icon_name: 'info-circle',
+      icon_label: 'Informazione',
+    } only %}
+      {% block body %}<p>Callout con variante <strong>primary</strong>.</p>{% endblock %}
+    {% endembed %}
+
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Operazione riuscita',
+      variant: 'success',
+      icon_name: 'check-circle',
+      icon_label: 'Successo',
+    } only %}
+      {% block body %}<p>Callout con variante <strong>success</strong>.</p>{% endblock %}
+    {% endembed %}
+
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Attenzione',
+      variant: 'warning',
+      icon_name: 'help-circle',
+      icon_label: 'Attenzione',
+    } only %}
+      {% block body %}<p>Callout con variante <strong>warning</strong>.</p>{% endblock %}
+    {% endembed %}
+
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Errore',
+      variant: 'danger',
+      icon_name: 'close-circle',
+      icon_label: 'Errore',
+    } only %}
+      {% block body %}<p>Callout con variante <strong>danger</strong>.</p>{% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story highlight with { name: '3. Highlight' } %}
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Nota',
+      highlight: true,
+    } only %}
+      {% block body %}<p>Callout highlight base — bordo sinistro, senza colore.</p>{% endblock %}
+    {% endembed %}
+
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Nota primaria',
+      highlight: true,
+      variant: 'primary',
+    } only %}
+      {% block body %}<p>Highlight con variante <strong>primary</strong>.</p>{% endblock %}
+    {% endembed %}
+
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Successo',
+      highlight: true,
+      variant: 'success',
+    } only %}
+      {% block body %}<p>Highlight con variante <strong>success</strong>.</p>{% endblock %}
+    {% endembed %}
+
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Avviso',
+      highlight: true,
+      variant: 'warning',
+    } only %}
+      {% block body %}<p>Highlight con variante <strong>warning</strong>.</p>{% endblock %}
+    {% endembed %}
+
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Errore',
+      highlight: true,
+      variant: 'danger',
+    } only %}
+      {% block body %}<p>Highlight con variante <strong>danger</strong>.</p>{% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story big_text with { name: '4. Big text' } %}
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Testo grande',
+      variant: 'primary',
+      icon_name: 'info-circle',
+      icon_label: 'Informazione',
+    } only %}
+      {% block body %}<p class="callout-big-text">Paragrafo con font size aumentato tramite classe <code>callout-big-text</code>.</p>{% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story more with { name: '5. More / Approfondimento' } %}
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Approfondimento',
+      more: true,
+      icon_name: 'info-circle',
+      icon_label: 'Approfondimento',
+      collapse_id: 'callout-more-story',
+      toggle_label: 'Leggi di più',
+    } only %}
+      {% block body %}
+        <p>Testo introduttivo dell'approfondimento, sempre visibile.</p>
+      {% endblock %}
+      {% block more_body %}
+        <p>Contenuto esteso rivelato al clic sul pulsante "Leggi di più". Può contenere paragrafi aggiuntivi, elenchi o altri elementi HTML.</p>
+        <p>Secondo paragrafo dell'approfondimento.</p>
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story more_download with { name: '6. More con download PDF' } %}
+    {% embed 'bootstrap_italia:callout' with {
+      title: 'Documentazione tecnica',
+      more: true,
+      icon_name: 'info-circle',
+      icon_label: 'Documentazione',
+      collapse_id: 'callout-more-download',
+      toggle_label: 'Leggi di più',
+      download_url: '#',
+      download_label: 'Scarica il documento',
+    } only %}
+      {% block body %}
+        <p>Introduzione alla documentazione tecnica. Il documento completo è disponibile per il download.</p>
+      {% endblock %}
+      {% block more_body %}
+        <p>Contenuto esteso della documentazione tecnica. Qui si trovano i dettagli completi.</p>
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+{% endstories %}

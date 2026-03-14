@@ -1,0 +1,148 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Callout component.
+ *
+ * Highlighted content block in three structural variants.
+ *
+ * Props:
+ *   - title       (string, required): title text.
+ *   - variant     (string): primary | success | warning | danger — color modifier.
+ *   - highlight   (bool): border-left only, no callout-inner, no icon.
+ *   - more        (bool): in-depth variant with collapsible section (requires collapse_id).
+ *   - icon_name   (string): icon ID without it- prefix. Used in standard and more variants.
+ *   - icon_label  (string): visually-hidden text for the icon (screen readers).
+ *   - big_text    (bool): adds .callout-big-text to the body paragraph.
+ *   - collapse_id (string): unique HTML id for the collapse wiring. Required when more=true.
+ *   - toggle_label  (string): expand/collapse button label. Default: 'Leggi di più'.
+ *   - download_url  (string): optional download link in the more variant.
+ *   - download_label (string): download link text. Default: 'Scarica PDF'.
+ *   - attributes  (object): Drupal Attribute object for the root .callout element.
+ *
+ * Blocks:
+ *   - body:      main visible content.
+ *   - more_body: collapsible in-depth content (more variant only).
+ *
+ * ── Standard callout ──────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:callout' with {
+ *     title: 'Titolo',
+ *     variant: 'primary',
+ *     icon_name: 'info-circle',
+ *     icon_label: 'Informazione',
+ *   } only %}
+ *
+ * ── Highlight callout ─────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:callout' with {
+ *     title: 'Nota',
+ *     highlight: true,
+ *     variant: 'success',
+ *   } only %}
+ *
+ * ── More / in-depth callout ───────────────────────────────────────────────
+ *   {% embed 'bootstrap_italia:callout' with {
+ *     title: 'Approfondimento',
+ *     more: true,
+ *     icon_name: 'info-circle',
+ *     icon_label: 'Approfondimento',
+ *     collapse_id: 'callout-more-1',
+ *   } only %}
+ *     {% block body %}<p>Testo introduttivo.</p>{% endblock %}
+ *     {% block more_body %}<p>Contenuto esteso.</p>{% endblock %}
+ *   {% endembed %}
+ */
+#}
+
+{# Build root classes. #}
+{% set _classes = ['callout'] %}
+{% if more %}
+  {% set _classes = _classes | merge(['callout-more']) %}
+{% elseif highlight %}
+  {% set _classes = _classes | merge(['callout-highlight']) %}
+{% endif %}
+{% if variant in ['primary', 'success', 'warning', 'danger'] %}
+  {% set _classes = _classes | merge(['callout-' ~ variant]) %}
+{% endif %}
+
+{% if attributes %}
+  {% set _attr = attributes.addClass(_classes) %}
+{% else %}
+  {% set _attr = create_attribute({'class': _classes}) %}
+{% endif %}
+
+{# Collapse IDs derived from collapse_id prop. #}
+{% set _header_id = collapse_id ~ '-header' %}
+{% set _body_id   = collapse_id ~ '-body' %}
+
+{# ── Highlight variant ──────────────────────────────────────────────────── #}
+{% if highlight %}
+  <div{{ _attr }}>
+    <div class="callout-title">{{ title }}</div>
+    {% block body %}{% endblock %}
+  </div>
+
+{# ── More / in-depth variant ────────────────────────────────────────────── #}
+{% elseif more %}
+  <div{{ _attr }}>
+    <div class="callout-title">
+      {% if icon_name %}
+        {% include 'bootstrap_italia:icon' with {
+          name: icon_name,
+          label: '',
+          attributes: create_attribute({'aria-hidden': 'true'}),
+        } only %}
+        {% if icon_label %}<span class="visually-hidden">{{ icon_label }}</span>{% endif %}
+      {% endif %}
+      <span class="text">{{ title }}</span>
+    </div>
+    {% block body %}{% endblock %}
+    <div class="collapse-div" id="{{ collapse_id }}">
+      <div class="collapse-header" id="{{ _header_id }}">
+        <button
+          class="callout-more-toggle"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#{{ _body_id }}"
+          aria-expanded="false"
+          aria-controls="{{ _body_id }}">
+          {{- toggle_label | default('Leggi di più') -}}<span></span>
+        </button>
+        {% if download_url %}
+          <a class="callout-more-download" href="{{ download_url }}">
+            {% include 'bootstrap_italia:icon' with {
+              name: 'download',
+              label: '',
+              attributes: create_attribute({'aria-hidden': 'true'}),
+            } only %}
+            {{- download_label | default('Scarica PDF') -}}
+          </a>
+        {% endif %}
+      </div>
+      <div
+        class="collapse-body collapse"
+        id="{{ _body_id }}"
+        role="region"
+        aria-labelledby="{{ _header_id }}">
+        {% block more_body %}{% endblock %}
+      </div>
+    </div>
+  </div>
+
+{# ── Standard variant (default) ─────────────────────────────────────────── #}
+{% else %}
+  <div{{ _attr }}>
+    <div class="callout-inner">
+      <div class="callout-title">
+        {% if icon_name %}
+          {% include 'bootstrap_italia:icon' with {
+            name: icon_name,
+            label: '',
+            attributes: create_attribute({'aria-hidden': 'true'}),
+          } only %}
+          {% if icon_label %}<span class="visually-hidden">{{ icon_label }}</span>{% endif %}
+        {% endif %}
+        <span class="text">{{ title }}</span>
+      </div>
+      {% block body %}{% endblock %}
+    </div>
+  </div>
+{% endif %}

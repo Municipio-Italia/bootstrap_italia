@@ -1,0 +1,162 @@
+{% stories avatar with { title: 'Bootstrap Italia/Components/Avatar' } %}
+
+  {% story image with { name: '1. Image' } %}
+    {% embed 'bootstrap_italia:avatar' with {
+      attributes: create_attribute({'class': ['size-xl']}),
+    } %}
+      {% block content %}
+        {% include 'bootstrap_italia:image' with {
+          src: 'https://randomuser.me/api/portraits/women/26.jpg',
+          alt: 'Maria Rossi',
+        } only %}
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story initials with { name: '2. Initials' } %}
+    <div class="d-flex gap-3 align-items-center">
+      {% embed 'bootstrap_italia:avatar' with {
+        attributes: create_attribute({'class': ['size-md', 'avatar-primary']}),
+      } %}
+        {% block content %}
+          <p aria-hidden="true">MR</p>
+          <span class="visually-hidden">Mario Rossi</span>
+        {% endblock %}
+      {% endembed %}
+      {% embed 'bootstrap_italia:avatar' with {
+        attributes: create_attribute({'class': ['size-xl', 'avatar-secondary']}),
+      } %}
+        {% block content %}
+          <p aria-hidden="true">LV</p>
+          <span class="visually-hidden">Laura Verdi</span>
+        {% endblock %}
+      {% endembed %}
+    </div>
+  {% endstory %}
+
+  {% story icon with { name: '3. Icon' } %}
+    {% embed 'bootstrap_italia:avatar' with {
+      attributes: create_attribute({'class': ['size-lg']}),
+    } %}
+      {% block content %}
+        {% include 'bootstrap_italia:icon' with {
+          name: 'user',
+          label: 'Utente generico',
+        } only %}
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story sizes with { name: '4. Sizes' } %}
+    <div class="d-flex gap-3 align-items-center">
+      {% for size in ['size-xs', 'size-sm', 'size-md', 'size-lg', 'size-xl', 'size-xxl'] %}
+        {% embed 'bootstrap_italia:avatar' with {
+          attributes: create_attribute({'class': [size, 'avatar-primary']}),
+        } %}
+          {% block content %}
+            <p aria-hidden="true">AB</p>
+            <span class="visually-hidden">Utente</span>
+          {% endblock %}
+        {% endembed %}
+      {% endfor %}
+    </div>
+  {% endstory %}
+
+  {% story link with { name: '5. Link (clickable)' } %}
+    {% embed 'bootstrap_italia:avatar' with {
+      url: '#',
+      attributes: create_attribute({'class': ['size-xl']}),
+    } %}
+      {% block content %}
+        {% include 'bootstrap_italia:image' with {
+          src: 'https://randomuser.me/api/portraits/men/46.jpg',
+          alt: 'Marco Bianchi',
+        } only %}
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story presence with { name: '6. With Presence Indicator' } %}
+    <div class="avatar-wrapper">
+      {% embed 'bootstrap_italia:avatar' with {
+        attributes: create_attribute({'class': ['size-xl']}),
+      } %}
+        {% block content %}
+          {% include 'bootstrap_italia:image' with {
+            src: 'https://randomuser.me/api/portraits/women/26.jpg',
+            alt: 'Maria Rossi',
+          } only %}
+          <div class="avatar-presence active">
+            <span class="visually-hidden">Online</span>
+          </div>
+        {% endblock %}
+      {% endembed %}
+    </div>
+  {% endstory %}
+
+  {% story status with { name: '7. With Status Badge' } %}
+    <div class="d-flex gap-4">
+      <div class="avatar-wrapper">
+        {% embed 'bootstrap_italia:avatar' with {
+          attributes: create_attribute({'class': ['size-xl']}),
+        } %}
+          {% block content %}
+            {% include 'bootstrap_italia:image' with {
+              src: 'https://randomuser.me/api/portraits/men/46.jpg',
+              alt: 'Marco Bianchi',
+            } only %}
+            <div class="avatar-status approved">
+              {% include 'bootstrap_italia:icon' with {
+                name: 'check',
+                label: 'approvato',
+                attributes: create_attribute({'class': ['icon-inverse']}),
+              } only %}
+              <span class="visually-hidden">Approvato</span>
+            </div>
+          {% endblock %}
+        {% endembed %}
+      </div>
+      <div class="avatar-wrapper">
+        {% embed 'bootstrap_italia:avatar' with {
+          attributes: create_attribute({'class': ['size-xl']}),
+        } %}
+          {% block content %}
+            {% include 'bootstrap_italia:image' with {
+              src: 'https://randomuser.me/api/portraits/women/26.jpg',
+              alt: 'Maria Rossi',
+            } only %}
+            <div class="avatar-status declined">
+              {% include 'bootstrap_italia:icon' with {
+                name: 'close',
+                label: 'rifiutato',
+                attributes: create_attribute({'class': ['icon-inverse']}),
+              } only %}
+              <span class="visually-hidden">Rifiutato</span>
+            </div>
+          {% endblock %}
+        {% endembed %}
+      </div>
+    </div>
+  {% endstory %}
+
+  {% story extra_text with { name: '8. With Extra Text' } %}
+    <div class="avatar-wrapper avatar-extra-text">
+      {% embed 'bootstrap_italia:avatar' with {
+        url: '#',
+        attributes: create_attribute({'class': ['size-xl']}),
+      } %}
+        {% block content %}
+          {% include 'bootstrap_italia:image' with {
+            src: 'https://randomuser.me/api/portraits/men/46.jpg',
+            alt: '',
+          } only %}
+        {% endblock %}
+      {% endembed %}
+      <div class="extra-text">
+        <h4><a href="#">Marco Bianchi</a></h4>
+        <time datetime="2026-03-14">14 Mar 2026</time>
+      </div>
+    </div>
+  {% endstory %}
+
+{% endstories %}

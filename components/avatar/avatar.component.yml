@@ -1,0 +1,17 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Avatar
+status: experimental
+description: 'Circular avatar element. Thin wrapper — the caller controls size and color via attributes. Renders <div> or <a> depending on the url prop. Base class .avatar always injected.'
+props:
+  type: object
+  properties:
+    url:
+      type: string
+      title: 'URL'
+      description: 'If provided, renders the avatar as an <a> element. Omit for a plain <div>.'
+    attributes:
+      type: object
+      title: 'HTML Attributes'
+      description: 'Drupal Attribute object. Use to set class: size-xs, size-sm, size-md, size-lg, size-xl, size-xxl; avatar-primary, avatar-secondary; data-bs-toggle for tooltip, etc. The base .avatar class is always added automatically.'
+stylesheets:
+  - avatar.css

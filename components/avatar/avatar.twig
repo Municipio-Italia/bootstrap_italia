@@ -1,0 +1,93 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Avatar component.
+ *
+ * Thin wrapper for the circular avatar element. Renders as <div> or <a>
+ * depending on the url prop. The base .avatar class is always injected.
+ * The caller controls size, color, and all other attributes.
+ *
+ * Props:
+ *   - url        (string): if provided, renders an <a href> instead of a <div>.
+ *   - attributes (object): Drupal Attribute object.
+ *                          Size: size-xs | size-sm | size-md | size-lg | size-xl | size-xxl
+ *                          Color: avatar-primary | avatar-secondary
+ *                          Tooltip: data-bs-toggle="tooltip" data-bs-placement="top" title="..."
+ *
+ * Blocks:
+ *   - content: inner content of the avatar circle.
+ *              Use image component for photo, inline <p> for initials, icon component for icon.
+ *
+ * ── Usage: image avatar ────────────────────────────────────────────────────
+ *   {% embed 'bootstrap_italia:avatar' with {
+ *     attributes: create_attribute({'class': ['size-xl']}),
+ *   } %}
+ *     {% block content %}
+ *       {% include 'bootstrap_italia:image' with { src: '/foto.jpg', alt: 'Mario Rossi' } only %}
+ *     {% endblock %}
+ *   {% endembed %}
+ *
+ * ── Usage: initials avatar ─────────────────────────────────────────────────
+ *   {% embed 'bootstrap_italia:avatar' with {
+ *     attributes: create_attribute({'class': ['size-md', 'avatar-primary']}),
+ *   } %}
+ *     {% block content %}
+ *       <p aria-hidden="true">MR</p>
+ *       <span class="visually-hidden">Mario Rossi</span>
+ *     {% endblock %}
+ *   {% endembed %}
+ *
+ * ── Usage: icon avatar ─────────────────────────────────────────────────────
+ *   {% embed 'bootstrap_italia:avatar' with {
+ *     attributes: create_attribute({'class': ['size-lg']}),
+ *   } %}
+ *     {% block content %}
+ *       {% include 'bootstrap_italia:icon' with {
+ *         name: 'user',
+ *         label: 'Utente generico',
+ *       } only %}
+ *     {% endblock %}
+ *   {% endembed %}
+ *
+ * ── Usage: link avatar (clickable) ────────────────────────────────────────
+ *   {% embed 'bootstrap_italia:avatar' with {
+ *     url: path('entity.user.canonical', {user: account.id()}),
+ *     attributes: create_attribute({'class': ['size-xl']}),
+ *   } %}
+ *     {% block content %}
+ *       {% include 'bootstrap_italia:image' with { src: '/foto.jpg', alt: 'Mario Rossi' } only %}
+ *     {% endblock %}
+ *   {% endembed %}
+ *
+ * ── Usage: with presence indicator (caller wraps) ─────────────────────────
+ *   <div class="avatar-wrapper">
+ *     {% embed 'bootstrap_italia:avatar' with {
+ *       attributes: create_attribute({'class': ['size-xl']}),
+ *     } %}
+ *       {% block content %}
+ *         {% include 'bootstrap_italia:image' with { src: '/foto.jpg', alt: 'Mario Rossi' } only %}
+ *         <div class="avatar-presence active">
+ *           <span class="visually-hidden">Online</span>
+ *         </div>
+ *       {% endblock %}
+ *     {% endembed %}
+ *   </div>
+ */
+#}
+
+{# Always inject the base .avatar class. #}
+{% if attributes %}
+  {% set _attr = attributes.addClass('avatar') %}
+{% else %}
+  {% set _attr = create_attribute({'class': ['avatar']}) %}
+{% endif %}
+
+{% if url %}
+  <a href="{{ url }}"{{ _attr }}>
+    {% block content %}{% endblock %}
+  </a>
+{% else %}
+  <div{{ _attr }}>
+    {% block content %}{% endblock %}
+  </div>
+{% endif %}
