@@ -1,0 +1,18 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Affix
+status: experimental
+description: 'Sticky element anchored to the top or bottom of its scrollable container. CSS-only, no JS required.'
+props:
+  type: object
+  properties:
+    position:
+      type: string
+      title: 'Position'
+      description: 'Sticky anchor point. top uses .affix-top, bottom uses .affix-bottom. Defaults to top.'
+      enum: ['top', 'bottom']
+    attributes:
+      type: object
+      title: 'HTML Attributes'
+      description: 'Drupal Attribute object for the inner .affix-top / .affix-bottom element.'
+stylesheets:
+  - affix.css

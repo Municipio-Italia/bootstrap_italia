@@ -1,0 +1,31 @@
+{% stories affix with { title: 'Bootstrap Italia/Components/Affix' } %}
+
+  {% story top with { name: '1. Sticky Top' } %}
+    <div style="height: 200px; overflow-y: auto; border: 1px solid #ccc; padding: 1rem;">
+      {% embed 'bootstrap_italia:affix' with { position: 'top' } %}
+        {% block content %}
+          <div class="p-2 bg-primary text-white">Elemento fissato in cima</div>
+        {% endblock %}
+      {% endembed %}
+      <p>Scorri questo contenuto per vedere l'effetto sticky.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+    </div>
+  {% endstory %}
+
+  {% story bottom with { name: '2. Sticky Bottom' } %}
+    <div style="height: 200px; overflow-y: auto; border: 1px solid #ccc; padding: 1rem;">
+      <p>Scorri questo contenuto per vedere l'effetto sticky in fondo.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      {% embed 'bootstrap_italia:affix' with { position: 'bottom' } %}
+        {% block content %}
+          <div class="p-2 bg-secondary text-white">Elemento fissato in fondo</div>
+        {% endblock %}
+      {% endembed %}
+    </div>
+  {% endstory %}
+
+{% endstories %}

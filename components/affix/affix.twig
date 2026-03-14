@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Affix component.
+ *
+ * CSS-only sticky element. Renders an .affix-parent wrapper containing
+ * an .affix-top or .affix-bottom inner element.
+ *
+ * Props:
+ *   - position   (string): top | bottom (default: top)
+ *   - attributes (object): Drupal Attribute object for the inner sticky element.
+ *
+ * Blocks:
+ *   - content: arbitrary content inside the sticky element.
+ *
+ * Usage (include — no inner content override):
+ *   {% include 'bootstrap_italia:affix' with { position: 'top' } only %}
+ *
+ * Usage (embed — custom sticky content):
+ *   {% embed 'bootstrap_italia:affix' with { position: 'top' } %}
+ *     {% block content %}
+ *       <nav>...</nav>
+ *     {% endblock %}
+ *   {% endembed %}
+ *
+ * Usage (embed — sticky to bottom with attributes):
+ *   {% embed 'bootstrap_italia:affix' with {
+ *     position: 'bottom',
+ *     attributes: create_attribute({'class': ['my-custom-bar']}),
+ *   } %}
+ *     {% block content %}
+ *       <div class="share-buttons">...</div>
+ *     {% endblock %}
+ *   {% endembed %}
+ */
+#}
+{% set _position = position | default('top') %}
+
+<div class="affix-parent">
+  <div class="affix-{{ _position }}"{{ attributes }}>
+    {% block content %}{% endblock %}
+  </div>
+</div>
