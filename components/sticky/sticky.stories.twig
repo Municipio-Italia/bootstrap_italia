@@ -1,0 +1,42 @@
+{% stories sticky with { title: 'Bootstrap Italia/Components/Sticky' } %}
+
+  {% story default with { name: '1. Sticky (position:sticky)' } %}
+    <div style="height: 300px; overflow-y: auto; border: 1px solid #ccc;">
+      <div style="height: 100px; background: #f0f0f0; padding: 1rem;">
+        <p>Scorri verso il basso per vedere l'elemento sticky.</p>
+      </div>
+      {% embed 'bootstrap_italia:sticky' %}
+        {% block content %}
+          <div class="p-3 bg-primary text-white">Elemento sticky (position:sticky)</div>
+        {% endblock %}
+      {% endembed %}
+      <div style="height: 400px; padding: 1rem;">
+        <p>Contenuto sotto l'elemento sticky.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+    </div>
+  {% endstory %}
+
+  {% story fixed with { name: '2. Fixed (position:fixed)' } %}
+    <div style="height: 300px; overflow-y: auto; border: 1px solid #ccc; position: relative;">
+      <div id="story-sticky-hero" style="height: 150px; background: #e8f4ff; padding: 1rem;">
+        <p>Hero section — l'elemento fixed appare quando questo esce dal viewport.</p>
+      </div>
+      {% embed 'bootstrap_italia:sticky' with {
+        position_type: 'fixed',
+        target: 'story-sticky-hero',
+      } %}
+        {% block content %}
+          <div class="p-2 bg-secondary text-white">Barra fissa (position:fixed)</div>
+        {% endblock %}
+      {% endembed %}
+      <div style="height: 400px; padding: 1rem;">
+        <p>Contenuto della pagina.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+    </div>
+  {% endstory %}
+
+{% endstories %}

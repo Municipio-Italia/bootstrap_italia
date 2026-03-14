@@ -1,0 +1,57 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Sticky component.
+ *
+ * Makes any content stick to the viewport during scroll.
+ * Auto-initialized by the Sticky plugin via data-bs-toggle="sticky".
+ *
+ * Props:
+ *   - position_type  (string): sticky (default) | fixed — CSS position strategy.
+ *   - target         (string): ID of the element to observe (without #). Sticky activates
+ *                              when that element exits the viewport.
+ *   - stackable      (bool):   allow multiple sticky elements to stack vertically.
+ *   - padding_top    (number): distance in px from viewport top when active.
+ *   - sticky_class   (string): CSS class added when the element becomes sticky.
+ *   - attributes     (object): Drupal Attribute object for the wrapper element.
+ *
+ * Blocks:
+ *   - content: arbitrary HTML to make sticky.
+ *
+ * Usage — basic sticky:
+ *   {% embed 'bootstrap_italia:sticky' %}
+ *     {% block content %}
+ *       <nav>...</nav>
+ *     {% endblock %}
+ *   {% endembed %}
+ *
+ * Usage — fixed, triggered when #hero exits viewport:
+ *   {% embed 'bootstrap_italia:sticky' with {
+ *     position_type: 'fixed',
+ *     target: 'hero',
+ *   } %}
+ *     {% block content %}
+ *       <div class="utility-bar">...</div>
+ *     {% endblock %}
+ *   {% endembed %}
+ *
+ * Usage — stackable with padding:
+ *   {% embed 'bootstrap_italia:sticky' with {
+ *     stackable: true,
+ *     padding_top: 60,
+ *   } %}
+ *     {% block content %}...{% endblock %}
+ *   {% endembed %}
+ */
+#}
+<div
+  data-bs-toggle="sticky"
+  {% if position_type and position_type != 'sticky' %}data-bs-position-type="{{ position_type }}"{% endif %}
+  {% if target %}data-bs-target="#{{ target }}"{% endif %}
+  {% if stackable %}data-bs-stackable="true"{% endif %}
+  {% if padding_top is not null and padding_top != 0 %}data-bs-position-top="{{ padding_top }}"{% endif %}
+  {% if sticky_class %}data-bs-sticky-class-name="{{ sticky_class }}"{% endif %}
+  {{ attributes }}
+>
+  {% block content %}{% endblock %}
+</div>

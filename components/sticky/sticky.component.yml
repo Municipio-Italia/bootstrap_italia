@@ -1,0 +1,36 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Sticky
+status: experimental
+description: 'Makes any content stick to the viewport on scroll. Powered by the Sticky JS plugin via data-bs-toggle="sticky".'
+props:
+  type: object
+  properties:
+    position_type:
+      type: string
+      title: 'Position type'
+      description: 'CSS position strategy. "sticky" keeps the element in flow, "fixed" removes it from flow. Defaults to sticky.'
+      enum: ['sticky', 'fixed']
+    target:
+      type: string
+      title: 'Target element ID'
+      description: 'ID of the element to observe. Sticky activates when that element exits the viewport.'
+    stackable:
+      type: boolean
+      title: 'Stackable'
+      description: 'Allows multiple sticky elements to stack vertically without overlapping.'
+    padding_top:
+      type: number
+      title: 'Padding top'
+      description: 'Distance in pixels from the top of the viewport when sticky is active.'
+    sticky_class:
+      type: string
+      title: 'Active class'
+      description: 'CSS class added to the element when it becomes sticky.'
+    attributes:
+      type: object
+      title: 'HTML Attributes'
+      description: 'Drupal Attribute object for the sticky wrapper element.'
+stylesheets:
+  - sticky.css
+scripts:
+  - sticky.js
