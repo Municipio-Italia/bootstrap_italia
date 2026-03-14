@@ -1,0 +1,26 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Accordion
+status: experimental
+description: 'Accordion wrapper. Compose with accordion-item via {% embed %} blocks.'
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'ID'
+      description: 'Unique HTML id for the accordion container. Required for data-bs-parent wiring.'
+    variant:
+      type: string
+      title: 'Variant'
+      description: 'Visual variant. background-active colors active headers, background-hover colors on hover, left-icon shows plus/minus icon on the left.'
+      enum: ['background-active', 'background-hover', 'left-icon']
+    attributes:
+      type: object
+      title: 'HTML Attributes'
+      description: 'Drupal Attribute object for the .accordion wrapper.'
+  required:
+    - id
+stylesheets:
+  - accordion.css
+scripts:
+  - accordion.js
