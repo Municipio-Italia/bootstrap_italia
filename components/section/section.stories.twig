@@ -1,0 +1,58 @@
+{% stories section with { title: 'Bootstrap Italia/Components/Section' } %}
+
+  {% story default with { name: '1. Default' } %}
+    {% embed 'bootstrap_italia:section' %}
+      {% block content %}
+        <div class="container">
+          <h2>Sezione default</h2>
+          <p>Background trasparente con padding verticale standard.</p>
+        </div>
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story muted with { name: '2. Muted' } %}
+    {% embed 'bootstrap_italia:section' with { variant: 'muted' } %}
+      {% block content %}
+        <div class="container">
+          <h2>Sezione muted</h2>
+          <p>Background neutro leggermente colorato.</p>
+        </div>
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story primary with { name: '3. Primary' } %}
+    {% embed 'bootstrap_italia:section' with { variant: 'primary', white_color: true } %}
+      {% block content %}
+        <div class="container">
+          <h2>Sezione primary</h2>
+          <p>Background con il colore primario. Testo bianco tramite white-color.</p>
+        </div>
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story emphasis with { name: '4. Emphasis' } %}
+    {% embed 'bootstrap_italia:section' with { variant: 'emphasis', white_color: true } %}
+      {% block content %}
+        <div class="container">
+          <h2>Sezione emphasis</h2>
+          <p>Background di enfasi.</p>
+        </div>
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story inset_shadow with { name: '5. Inset Shadow' } %}
+    {% embed 'bootstrap_italia:section' with { variant: 'inset-shadow' } %}
+      {% block content %}
+        <div class="container">
+          <h2>Sezione con ombra inset</h2>
+          <p>Ombra interna in cima alla sezione.</p>
+        </div>
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+{% endstories %}

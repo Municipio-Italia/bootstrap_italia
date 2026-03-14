@@ -1,0 +1,62 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Section component.
+ *
+ * Full-width page section with vertical padding and optional background.
+ * The .section-content inner wrapper is always rendered.
+ *
+ * Props:
+ *   - id          (string): HTML id for the <section>. Pair with aria-labelledby on an inner heading.
+ *   - variant     (string): muted | primary | emphasis | image | inset-shadow
+ *   - image_url   (string): background-image URL. Only applied when variant is "image".
+ *   - white_color (bool):   adds .white-color to .section-content (for dark/image backgrounds).
+ *   - attributes  (object): Drupal Attribute object for the <section> element.
+ *
+ * Blocks:
+ *   - content: arbitrary HTML inside .section-content.
+ *
+ * Usage — default:
+ *   {% embed 'bootstrap_italia:section' %}
+ *     {% block content %}<p>Contenuto della sezione.</p>{% endblock %}
+ *   {% endembed %}
+ *
+ * Usage — muted background:
+ *   {% embed 'bootstrap_italia:section' with { variant: 'muted' } %}
+ *     {% block content %}...{% endblock %}
+ *   {% endembed %}
+ *
+ * Usage — background image:
+ *   {% embed 'bootstrap_italia:section' with {
+ *     variant: 'image',
+ *     image_url: '/path/to/image.jpg',
+ *     white_color: true,
+ *   } %}
+ *     {% block content %}...{% endblock %}
+ *   {% endembed %}
+ *
+ * Usage — primary with accessible heading:
+ *   {% embed 'bootstrap_italia:section' with {
+ *     id: 'sec-highlights',
+ *     variant: 'primary',
+ *     white_color: true,
+ *   } %}
+ *     {% block content %}
+ *       <h2 id="sec-highlights-title" class="..." aria-labelledby="sec-highlights-title">...</h2>
+ *     {% endblock %}
+ *   {% endembed %}
+ */
+#}
+{% set _section_classes = ['section', variant ? 'section-' ~ variant] | filter(v => v) %}
+{% set _content_classes = ['section-content', white_color ? 'white-color'] | filter(v => v) %}
+
+<section
+  {% if id %}id="{{ id }}"{% endif %}
+  class="{{ _section_classes | join(' ') }}"
+  {% if variant == 'image' and image_url %}style="background-image: url('{{ image_url }}')"{% endif %}
+  {{ attributes }}
+>
+  <div class="{{ _content_classes | join(' ') }}">
+    {% block content %}{% endblock %}
+  </div>
+</section>

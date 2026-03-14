@@ -1,0 +1,30 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Section
+status: experimental
+description: 'Full-width page section with vertical padding and optional background variants. CSS-only.'
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'ID'
+      description: 'HTML id for the <section> element. Use with aria-labelledby on a heading inside the content block.'
+    variant:
+      type: string
+      title: 'Variant'
+      description: 'Background variant. muted=subtle bg, primary=primary color bg, emphasis=emphasis color bg, image=background image with overlay, inset-shadow=inner top shadow.'
+      enum: ['muted', 'primary', 'emphasis', 'image', 'inset-shadow']
+    image_url:
+      type: string
+      title: 'Background image URL'
+      description: 'Inline background-image URL. Only used when variant is "image".'
+    white_color:
+      type: boolean
+      title: 'White color'
+      description: 'Adds .white-color to .section-content for readability on dark/image backgrounds.'
+    attributes:
+      type: object
+      title: 'HTML Attributes'
+      description: 'Drupal Attribute object for the <section> element.'
+stylesheets:
+  - section.css
