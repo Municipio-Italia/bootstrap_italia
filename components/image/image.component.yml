@@ -1,0 +1,40 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Image
+status: experimental
+description: 'Thin <img> wrapper. Caller controls classes (img-fluid, rounded, float-*) via the attributes prop. Supports figure/caption and picture element via {% embed %}.'
+props:
+  type: object
+  properties:
+    src:
+      type: string
+      title: 'Source URL'
+      description: 'The src attribute of the <img> element.'
+    alt:
+      type: string
+      title: 'Alt text'
+      description: 'Alternative text for accessibility. Empty string for decorative images.'
+    caption:
+      type: string
+      title: 'Caption'
+      description: 'If provided, wraps the image in <figure> with a <figcaption>. Automatically adds .figure-img to the <img>.'
+    caption_align:
+      type: string
+      title: 'Caption alignment'
+      description: 'Alignment of the caption text. "end" adds .text-end to the <figcaption>.'
+      enum: ['end']
+    figure_full:
+      type: boolean
+      title: 'Full figure'
+      description: 'Adds .img-full to the <figure> — image fills width/height with object-fit: cover (max-height: 600px).'
+    attributes:
+      type: object
+      title: 'Image attributes'
+      description: 'Drupal Attribute object for the <img> element. Use to set class (img-fluid, rounded, float-start, etc.), width, height, loading, etc.'
+    figure_attributes:
+      type: object
+      title: 'Figure attributes'
+      description: 'Drupal Attribute object for the <figure> element. Only applied when caption is provided.'
+  required:
+    - alt
+stylesheets:
+  - image.css

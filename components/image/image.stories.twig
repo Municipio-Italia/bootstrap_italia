@@ -1,0 +1,55 @@
+{% stories image with { title: 'Bootstrap Italia/Primitives/Image' } %}
+
+  {% story fluid with { name: '1. Responsive (img-fluid)' } %}
+    {% include 'bootstrap_italia:image' with {
+      src: 'https://placehold.co/400x200/ebebeb/808080?text=img-fluid',
+      alt: 'Immagine responsive',
+      attributes: create_attribute({'class': ['img-fluid']}),
+    } only %}
+  {% endstory %}
+
+  {% story thumbnail with { name: '2. Thumbnail' } %}
+    {% include 'bootstrap_italia:image' with {
+      src: 'https://placehold.co/120x120/ebebeb/808080?text=thumbnail',
+      alt: 'Immagine thumbnail',
+      attributes: create_attribute({'class': ['img-thumbnail']}),
+    } only %}
+  {% endstory %}
+
+  {% story rounded with { name: '3. Rounded' } %}
+    {% include 'bootstrap_italia:image' with {
+      src: 'https://placehold.co/200x200/ebebeb/808080?text=rounded',
+      alt: 'Immagine con angoli arrotondati',
+      attributes: create_attribute({'class': ['img-fluid', 'rounded']}),
+    } only %}
+  {% endstory %}
+
+  {% story figure with { name: '4. Figure with Caption' } %}
+    {% include 'bootstrap_italia:image' with {
+      src: 'https://placehold.co/400x200/ebebeb/808080?text=figure',
+      alt: 'Immagine con didascalia',
+      caption: 'Didascalia dell\'immagine.',
+      attributes: create_attribute({'class': ['img-fluid']}),
+    } only %}
+  {% endstory %}
+
+  {% story figure_caption_end with { name: '5. Figure Caption End' } %}
+    {% include 'bootstrap_italia:image' with {
+      src: 'https://placehold.co/400x200/ebebeb/808080?text=figure',
+      alt: 'Immagine con didascalia a destra',
+      caption: 'Didascalia allineata a destra.',
+      caption_align: 'end',
+      attributes: create_attribute({'class': ['img-fluid']}),
+    } only %}
+  {% endstory %}
+
+  {% story figure_full with { name: '6. Figure Full (object-fit cover)' } %}
+    {% include 'bootstrap_italia:image' with {
+      src: 'https://placehold.co/800x400/ebebeb/808080?text=img-full',
+      alt: 'Immagine full width',
+      caption: 'Immagine a larghezza piena con object-fit cover.',
+      figure_full: true,
+    } only %}
+  {% endstory %}
+
+{% endstories %}

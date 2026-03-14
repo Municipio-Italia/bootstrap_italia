@@ -1,0 +1,92 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Image component.
+ *
+ * Thin <img> wrapper. The caller controls all classes via the attributes prop.
+ * When a caption is provided the component automatically wraps in <figure> and
+ * adds .figure-img to the <img>.
+ *
+ * Props:
+ *   - src               (string): <img> src. Not required when overriding {% block image %}.
+ *   - alt               (string, required): alt text. Use empty string for decorative images.
+ *   - caption           (string): caption text → wraps in <figure><figcaption>.
+ *   - caption_align     (string): "end" → adds .text-end to <figcaption>.
+ *   - figure_full       (bool):   adds .img-full to <figure> (object-fit: cover, max-height 600px).
+ *   - attributes        (object): Drupal Attribute object for the <img>.
+ *                                 Pass class: [img-fluid], [img-thumbnail], [rounded],
+ *                                 [float-start], [float-end], [mx-auto d-block], etc.
+ *   - figure_attributes (object): Drupal Attribute object for the <figure>.
+ *
+ * Blocks:
+ *   - image: the <img> element. Override via {% embed %} to use <picture> with <source>.
+ *
+ * ── Usage: responsive image ───────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:image' with {
+ *     src: '/path/to/photo.jpg',
+ *     alt: 'Descrizione immagine',
+ *     attributes: create_attribute({'class': ['img-fluid', 'rounded']}),
+ *   } only %}
+ *
+ * ── Usage: figure with caption ────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:image' with {
+ *     src: '/path/to/photo.jpg',
+ *     alt: 'Descrizione',
+ *     caption: 'Didascalia destra',
+ *     caption_align: 'end',
+ *     attributes: create_attribute({'class': ['img-fluid']}),
+ *   } only %}
+ *
+ * ── Usage: full figure (object-fit cover) ─────────────────────────────────
+ *   {% include 'bootstrap_italia:image' with {
+ *     src: '/path/to/photo.jpg',
+ *     alt: 'Descrizione',
+ *     caption: 'Foto',
+ *     figure_full: true,
+ *   } only %}
+ *
+ * ── Usage: picture element via embed ──────────────────────────────────────
+ *   {% embed 'bootstrap_italia:image' with {
+ *     alt: 'Descrizione',
+ *     caption: 'Didascalia',
+ *     attributes: create_attribute({'class': ['img-fluid', 'img-thumbnail']}),
+ *   } only %}
+ *     {% block image %}
+ *       <picture>
+ *         <source srcset="/path/to/photo.webp" type="image/webp">
+ *         <img src="/path/to/photo.jpg" alt="{{ alt }}"{{ attributes }}>
+ *       </picture>
+ *     {% endblock %}
+ *   {% endembed %}
+ */
+#}
+
+{# When inside a figure, automatically add .figure-img to the <img> attributes. #}
+{% if caption %}
+  {% if attributes %}
+    {% set _img_attr = attributes.addClass('figure-img') %}
+  {% else %}
+    {% set _img_attr = create_attribute().addClass('figure-img') %}
+  {% endif %}
+{% else %}
+  {% set _img_attr = attributes %}
+{% endif %}
+
+{% set _figure_classes = ['figure', figure_full ? 'img-full'] | filter(v => v) %}
+{% set _caption_classes = ['figure-caption', caption_align == 'end' ? 'text-end'] | filter(v => v) %}
+
+{% if caption %}
+<figure class="{{ _figure_classes | join(' ') }}"{{ figure_attributes }}>
+{% endif %}
+
+  {% block image %}
+    <img src="{{ src }}" alt="{{ alt }}"{{ _img_attr }}>
+  {% endblock %}
+
+  {% if caption %}
+  <figcaption class="{{ _caption_classes | join(' ') }}">{{ caption }}</figcaption>
+  {% endif %}
+
+{% if caption %}
+</figure>
+{% endif %}
