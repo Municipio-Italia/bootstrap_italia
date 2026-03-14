@@ -1,0 +1,58 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Progress Bar component.
+ *
+ * Props:
+ *   - value        (number): progress percentage 0–100. Required unless indeterminate.
+ *   - label        (string): visible percentage label above the bar (e.g. "35%").
+ *                            When provided, wraps in .progress-bar-wrapper.
+ *   - color        (string): success | info | warning | danger — adds .bg-{color} to the bar.
+ *   - indeterminate (bool):  animated bar with unknown progress. Adds .progress-indeterminate.
+ *   - sr_text      (string): visually-hidden text for screen readers (for indeterminate bars).
+ *
+ * Usage — standard:
+ *   {% include 'bootstrap_italia:progress-bar' with { value: 50 } only %}
+ *
+ * Usage — labeled:
+ *   {% include 'bootstrap_italia:progress-bar' with { value: 35, label: '35%' } only %}
+ *
+ * Usage — colored:
+ *   {% include 'bootstrap_italia:progress-bar' with { value: 75, color: 'success' } only %}
+ *
+ * Usage — indeterminate:
+ *   {% include 'bootstrap_italia:progress-bar' with {
+ *     indeterminate: true,
+ *     sr_text: 'In elaborazione...',
+ *   } only %}
+ */
+#}
+{% set _bar_classes = ['progress-bar', color ? 'bg-' ~ color] | filter(v => v) %}
+{% set _progress_classes = ['progress', indeterminate ? 'progress-indeterminate'] | filter(v => v) %}
+
+{% if label %}
+<div class="progress-bar-wrapper">
+  <div class="progress-bar-label">
+    <span class="visually-hidden">Progresso </span>{{ label }}
+  </div>
+{% endif %}
+
+  <div class="{{ _progress_classes | join(' ') }}">
+    {% if indeterminate %}
+      <span class="visually-hidden">{{ sr_text }}</span>
+    {% endif %}
+    <div
+      class="{{ _bar_classes | join(' ') }}"
+      role="progressbar"
+      {% if not indeterminate %}
+        style="width: {{ value | default(0) }}%"
+        aria-valuenow="{{ value | default(0) }}"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      {% endif %}
+    ></div>
+  </div>
+
+{% if label %}
+</div>
+{% endif %}

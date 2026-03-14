@@ -1,0 +1,30 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Progress Bar
+status: experimental
+description: 'Horizontal progress bar. Supports labeled, colored, and indeterminate variants. CSS-only.'
+props:
+  type: object
+  properties:
+    value:
+      type: number
+      title: 'Value'
+      description: 'Current progress percentage (0–100). Ignored when indeterminate is true.'
+    label:
+      type: string
+      title: 'Label'
+      description: 'Percentage label shown above the bar (e.g. "35%"). Enables the .progress-bar-wrapper layout.'
+    color:
+      type: string
+      title: 'Color'
+      description: 'Fill color variant. Maps to .bg-{color}.'
+      enum: ['success', 'info', 'warning', 'danger']
+    indeterminate:
+      type: boolean
+      title: 'Indeterminate'
+      description: 'Animated bar with no defined value. Adds .progress-indeterminate.'
+    sr_text:
+      type: string
+      title: 'Screen reader text'
+      description: 'Visually hidden text for indeterminate bars (e.g. "In elaborazione...").'
+stylesheets:
+  - progress-bar.css

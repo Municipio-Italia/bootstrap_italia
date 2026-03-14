@@ -1,0 +1,11 @@
+// Bootstrap Italia v3 – Progress Spinner component
+//
+// Sass infrastructure (no CSS output — definitions only):
+@import 'base/functions';
+@import 'base/variables';
+@import 'base/mixins';
+@import 'base/maps';
+// Component styles:
+// progress-spinners uses @extend %progress defined in progress-bars — import both.
+@import 'components/progress-bars';
+@import 'components/progress-spinners';

@@ -1,0 +1,30 @@
+{% stories progress_donut with { title: 'Bootstrap Italia/Components/Progress Donut' } %}
+
+  {% story default with { name: '1. Default (75%)' } %}
+    {% include 'bootstrap_italia:progress-donut' with {
+      id: 'story-donut-1',
+      value: 0.75,
+      sr_text: '75% completato',
+    } only %}
+  {% endstory %}
+
+  {% story custom_color with { name: '2. Custom Color' } %}
+    {% include 'bootstrap_italia:progress-donut' with {
+      id: 'story-donut-2',
+      value: 0.5,
+      color: '#00CF86',
+      trail_color: '#C8F0E4',
+      sr_text: '50% completato',
+    } only %}
+  {% endstory %}
+
+  {% story multiple with { name: '3. Multiple Donuts' } %}
+    <div class="d-flex gap-4">
+      {% include 'bootstrap_italia:progress-donut' with { id: 'story-donut-3a', value: 0.25, sr_text: '25%' } only %}
+      {% include 'bootstrap_italia:progress-donut' with { id: 'story-donut-3b', value: 0.5, sr_text: '50%' } only %}
+      {% include 'bootstrap_italia:progress-donut' with { id: 'story-donut-3c', value: 0.75, sr_text: '75%' } only %}
+      {% include 'bootstrap_italia:progress-donut' with { id: 'story-donut-3d', value: 1.0, sr_text: '100%' } only %}
+    </div>
+  {% endstory %}
+
+{% endstories %}

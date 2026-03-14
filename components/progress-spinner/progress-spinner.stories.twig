@@ -1,0 +1,27 @@
+{% stories progress_spinner with { title: 'Bootstrap Italia/Components/Progress Spinner' } %}
+
+  {% story default with { name: '1. Standard' } %}
+    {% include 'bootstrap_italia:progress-spinner' with {
+      active: true,
+      sr_text: 'Caricamento...',
+    } only %}
+  {% endstory %}
+
+  {% story double with { name: '2. Double' } %}
+    {% include 'bootstrap_italia:progress-spinner' with {
+      double: true,
+      active: true,
+      sr_text: 'Caricamento...',
+    } only %}
+  {% endstory %}
+
+  {% story sizes with { name: '3. Sizes' } %}
+    <div class="d-flex align-items-center gap-4">
+      {% include 'bootstrap_italia:progress-spinner' with { active: true, size: 'sm', sr_text: 'SM' } only %}
+      {% include 'bootstrap_italia:progress-spinner' with { active: true, sr_text: 'Default' } only %}
+      {% include 'bootstrap_italia:progress-spinner' with { active: true, size: 'lg', sr_text: 'LG' } only %}
+      {% include 'bootstrap_italia:progress-spinner' with { active: true, size: 'xl', sr_text: 'XL' } only %}
+    </div>
+  {% endstory %}
+
+{% endstories %}

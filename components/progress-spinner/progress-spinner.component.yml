@@ -1,0 +1,26 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Progress Spinner
+status: experimental
+description: 'Circular loading spinner. Standard (single ring) or double variant. CSS-only.'
+props:
+  type: object
+  properties:
+    double:
+      type: boolean
+      title: 'Double'
+      description: 'Two concentric rings. Adds .progress-spinner-double with two .progress-spinner-inner elements.'
+    size:
+      type: string
+      title: 'Size'
+      description: 'Spinner size modifier.'
+      enum: ['sm', 'lg', 'xl']
+    active:
+      type: boolean
+      title: 'Active'
+      description: 'Adds .progress-spinner-active to start the animation immediately.'
+    sr_text:
+      type: string
+      title: 'Screen reader text'
+      description: 'Visually hidden label (e.g. "Caricamento..."). Defaults to "Caricamento...".'
+stylesheets:
+  - progress-spinner.css

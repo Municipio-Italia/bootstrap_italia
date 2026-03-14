@@ -1,0 +1,27 @@
+{% stories progress_bar with { title: 'Bootstrap Italia/Components/Progress Bar' } %}
+
+  {% story default with { name: '1. Default' } %}
+    {% include 'bootstrap_italia:progress-bar' with { value: 50 } only %}
+  {% endstory %}
+
+  {% story labeled with { name: '2. With Label' } %}
+    {% include 'bootstrap_italia:progress-bar' with { value: 35, label: '35%' } only %}
+  {% endstory %}
+
+  {% story colored with { name: '3. Colored' } %}
+    <div class="d-flex flex-column gap-3">
+      {% include 'bootstrap_italia:progress-bar' with { value: 60, color: 'success' } only %}
+      {% include 'bootstrap_italia:progress-bar' with { value: 45, color: 'info' } only %}
+      {% include 'bootstrap_italia:progress-bar' with { value: 70, color: 'warning' } only %}
+      {% include 'bootstrap_italia:progress-bar' with { value: 30, color: 'danger' } only %}
+    </div>
+  {% endstory %}
+
+  {% story indeterminate with { name: '4. Indeterminate' } %}
+    {% include 'bootstrap_italia:progress-bar' with {
+      indeterminate: true,
+      sr_text: 'In elaborazione...',
+    } only %}
+  {% endstory %}
+
+{% endstories %}

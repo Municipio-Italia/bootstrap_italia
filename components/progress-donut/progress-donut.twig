@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Progress Donut component.
+ *
+ * Circular progress indicator powered by the ProgressDonut JS plugin.
+ * The plugin is auto-initialized via the data-bs-progress-donut attribute.
+ *
+ * Props:
+ *   - id          (string, required): unique HTML id for JS targeting.
+ *   - value       (number): progress from 0 to 1.0. Passed as data-bs-value.
+ *   - sr_text     (string): visually-hidden label for screen readers.
+ *   - color       (string): CSS color for the arc (e.g. '#0073E6'). Passed as data-bs-color.
+ *   - trail_color (string): CSS color for the trail (e.g. '#D4E9FF'). Passed as data-bs-trail-color.
+ *
+ * Usage:
+ *   {% include 'bootstrap_italia:progress-donut' with {
+ *     id: 'donut-1',
+ *     value: 0.75,
+ *     sr_text: '75% completato',
+ *   } only %}
+ *
+ * Usage — custom colors:
+ *   {% include 'bootstrap_italia:progress-donut' with {
+ *     id: 'donut-2',
+ *     value: 0.5,
+ *     color: '#00CF86',
+ *     trail_color: '#C8F0E4',
+ *     sr_text: '50% completato',
+ *   } only %}
+ */
+#}
+<div class="progress-donut-wrapper">
+  <div
+    class="progress-donut"
+    id="{{ id }}"
+    data-bs-progress-donut
+    {% if value is not null %}data-bs-value="{{ value }}"{% endif %}
+    {% if color %}data-bs-color="{{ color }}"{% endif %}
+    {% if trail_color %}data-bs-trail-color="{{ trail_color }}"{% endif %}
+  ></div>
+  {% if sr_text %}
+    <span class="visually-hidden">{{ sr_text }}</span>
+  {% endif %}
+</div>

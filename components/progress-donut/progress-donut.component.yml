@@ -1,0 +1,33 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Progress Donut
+status: experimental
+description: 'Circular donut progress indicator. Initialized via the ProgressDonut JS plugin.'
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'ID'
+      description: 'Unique HTML id for the donut element. Required for JS initialization.'
+    value:
+      type: number
+      title: 'Value'
+      description: 'Progress value from 0 to 1.0 (e.g. 0.75 = 75%). Passed as data-bs-value.'
+    sr_text:
+      type: string
+      title: 'Screen reader text'
+      description: 'Visually hidden label describing the progress for screen readers.'
+    color:
+      type: string
+      title: 'Bar color'
+      description: 'CSS color value for the progress arc (e.g. #0073E6). Passed as data-bs-color.'
+    trail_color:
+      type: string
+      title: 'Trail color'
+      description: 'CSS color value for the background arc (e.g. #D4E9FF). Passed as data-bs-trail-color.'
+  required:
+    - id
+stylesheets:
+  - progress-donut.css
+scripts:
+  - progress-donut.js

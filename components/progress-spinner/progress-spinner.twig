@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Progress Spinner component.
+ *
+ * CSS-only circular loading indicator. Two variants: standard (single ring)
+ * and double (two concentric rings).
+ *
+ * Props:
+ *   - double   (bool):   two concentric rings. Adds .progress-spinner-double.
+ *   - size     (string): sm | lg | xl — adds .size-{size}.
+ *   - active   (bool):   adds .progress-spinner-active to start the CSS animation immediately.
+ *   - sr_text  (string): visually-hidden label. Defaults to "Caricamento...".
+ *
+ * Usage — standard:
+ *   {% include 'bootstrap_italia:progress-spinner' with {
+ *     active: true,
+ *     sr_text: 'Caricamento...',
+ *   } only %}
+ *
+ * Usage — double, large:
+ *   {% include 'bootstrap_italia:progress-spinner' with {
+ *     double: true,
+ *     size: 'lg',
+ *     active: true,
+ *   } only %}
+ */
+#}
+{% set _classes = [
+  'progress-spinner',
+  double ? 'progress-spinner-double',
+  active ? 'progress-spinner-active',
+  size ? 'size-' ~ size,
+] | filter(v => v) %}
+
+<div class="{{ _classes | join(' ') }}">
+  {% if double %}
+    <div class="progress-spinner-inner"></div>
+    <div class="progress-spinner-inner"></div>
+  {% endif %}
+  <span class="visually-hidden">{{ sr_text | default('Caricamento...') }}</span>
+</div>
