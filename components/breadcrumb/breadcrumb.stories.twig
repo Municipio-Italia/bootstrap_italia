@@ -1,0 +1,75 @@
+{% stories breadcrumb with { title: 'Bootstrap Italia/Navigation/Breadcrumb' } %}
+
+  {% story basic with {
+    name: '1. Basic',
+    args: { url_home: '/', url_section: '/section' },
+  } %}
+    {% include 'bootstrap_italia:breadcrumb' with {
+      items: [
+        { url: url_home, label: 'Home' },
+        { url: url_section, label: 'Section' },
+        { label: 'Current page' },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story with_icons with { name: '2. With icon items' } %}
+    {% include 'bootstrap_italia:breadcrumb' with {
+      items: [
+        { url: '/', label: 'Home', icon: { name: 'it-pa', size: 'sm' } },
+        { url: '/section', label: 'Section', icon: { name: 'it-folder', size: 'sm' } },
+        { label: 'Current page' },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story custom_separator with { name: '3. Custom separator' } %}
+    {% include 'bootstrap_italia:breadcrumb' with {
+      separator: '>',
+      items: [
+        { url: '/', label: 'Home' },
+        { url: '/section', label: 'Section' },
+        { label: 'Current page' },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story icon_separator with { name: '4. Icon separator' } %}
+    {% include 'bootstrap_italia:breadcrumb' with {
+      separator_icon: { name: 'it-chevron-right', size: 'sm' },
+      items: [
+        { url: '/', label: 'Home' },
+        { url: '/section', label: 'Section' },
+        { label: 'Current page' },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story dark with { name: '5. Dark variant' } %}
+    <div class="bg-dark p-4">
+      {% include 'bootstrap_italia:breadcrumb' with {
+        dark: true,
+        items: [
+          { url: '/', label: 'Home' },
+          { url: '/section', label: 'Section' },
+          { label: 'Current page' },
+        ],
+      } only %}
+    </div>
+  {% endstory %}
+
+  {% story dark_icon_separator with { name: '6. Dark + icon separator' } %}
+    <div class="bg-dark p-4">
+      {% include 'bootstrap_italia:breadcrumb' with {
+        dark: true,
+        separator_icon: { name: 'it-chevron-right', size: 'sm', color: 'white' },
+        items: [
+          { url: '/', label: 'Home' },
+          { url: '/section', label: 'Section' },
+          { label: 'Current page' },
+        ],
+      } only %}
+    </div>
+  {% endstory %}
+
+{% endstories %}

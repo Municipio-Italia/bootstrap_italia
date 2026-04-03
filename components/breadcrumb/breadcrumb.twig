@@ -1,0 +1,114 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Breadcrumb component.
+ *
+ * Semantic <nav><ol><li> breadcrumb trail. The separator is rendered via the
+ * CSS custom property --bs-breadcrumb-divider by default (no DOM element).
+ * When separator_icon is provided, the icon is rendered as an aria-hidden DOM
+ * element inside each non-last <li> and the CSS divider is suppressed.
+ *
+ * Refs:
+ *  - https://italia.github.io/dev-kit-italia/?path=/docs/componenti-breadcrumbs--documentazione
+ *
+ * Last revision: v3.0.0-alpha.6
+ *
+ * Props:
+ *   - items          (array, required): Breadcrumb trail items.
+ *                    Each item: { url?, label, icon?: { name, size?, color? } }
+ *                    The last item receives aria-current="page" automatically.
+ *                    If url is empty, the item is rendered without a link.
+ *   - aria_label     (string): aria-label on <nav>.
+ *                    Defaults to "Breadcrumb".
+ *   - dark           (bool):   Adds dark class to <ol>. Defaults to false.
+ *   - separator      (string): CSS divider character. Defaults to "/".
+ *                    Ignored when separator_icon is set.
+ *   - separator_icon (object): Icon props { name, size?, color? } used as separator.
+ *                    When set, overrides separator string.
+ *
+ * Slots: none.
+ *
+ * ── Usage: basic ──────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:breadcrumb' with {
+ *     items: [
+ *       { url: '/', label: 'Home' },
+ *       { url: '/section', label: 'Section' },
+ *       { label: 'Current page' },
+ *     ],
+ *   } only %}
+ *
+ * ── Usage: dark + icon separator ──────────────────────────────────────────
+ *   {% include 'bootstrap_italia:breadcrumb' with {
+ *     dark: true,
+ *     separator_icon: { name: 'it-chevron-right', size: 'sm', color: 'white' },
+ *     items: [
+ *       { url: '/', label: 'Home', icon: { name: 'it-pa', size: 'sm' } },
+ *       { label: 'Current page' },
+ *     ],
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _items = items|default([]) %}
+  {% set _aria_label = aria_label|default('Breadcrumb'|t) %}
+  {% set _dark = dark ?? false %}
+  {% set _separator = separator|default('/') %}
+  {% set _separator_icon = separator_icon|default(null) %}
+
+  {# Configuration #}
+  {% set _ol_classes = ['breadcrumb', _dark ? 'dark'] %}
+
+  {% if _separator_icon %}
+    {% set _nav_style = "--bs-breadcrumb-divider: ''" %}
+  {% else %}
+    {% set _nav_style = "--bs-breadcrumb-divider: '" ~ _separator|e('css') ~ "'" %}
+  {% endif %}
+
+  {# Component #}
+  <nav aria-label="{{ _aria_label }}" style="{{ _nav_style }}">
+    <ol class="{{ _ol_classes|filter|join(' ') }}">
+      {% for item in _items %}
+        {% set _is_last = loop.last %}
+        {% set _li_classes = ['breadcrumb-item', _is_last ? 'active'] %}
+
+        <li class="{{ _li_classes|filter|join(' ') }}"{{ _is_last ? ' aria-current="page"' }}>
+          {% if item.url %}
+            <a href="{{ item.url }}">
+              {% if item.icon.name is defined %}
+                {% include 'bootstrap_italia:icon' with {
+                  name:       item.icon.name,
+                  size:       item.icon.size|default('sm'),
+                  color:      item.icon.color|default(''),
+                  decorative: true,
+                } only %}
+              {% endif %}
+              <span>{{ item.label }}</span>
+            </a>
+          {% else %}
+            {% if item.icon.name is defined %}
+              {% include 'bootstrap_italia:icon' with {
+                name:       item.icon.name,
+                size:       item.icon.size|default('sm'),
+                color:      item.icon.color|default(''),
+                decorative: true,
+              } only %}
+            {% endif %}
+            <span>{{ item.label }}</span>
+          {% endif %}
+
+          {% if not _is_last and _separator_icon %}
+            <span aria-hidden="true">
+              {% include 'bootstrap_italia:icon' with {
+                name:       _separator_icon.name,
+                size:       _separator_icon.size|default('sm'),
+                color:      _separator_icon.color|default(''),
+                decorative: true,
+              } only %}
+            </span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endapply %}

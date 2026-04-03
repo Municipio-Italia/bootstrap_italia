@@ -1,0 +1,92 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Breadcrumb
+status: experimental
+description: 'Hierarchical navigation breadcrumb trail. Semantic nav/ol/li markup styled by Bootstrap Italia v3.'
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      title: 'Items'
+      description: 'Breadcrumb trail items. The last item receives aria-current="page" automatically. Set url to empty to render the item without a link.'
+      items:
+        type: object
+        properties:
+          url:
+            type: string
+            title: 'URL'
+            description: 'Link href. Omit or leave empty for the current page (no <a> rendered).'
+          label:
+            type: string
+            title: 'Label'
+            description: 'Visible and accessible item text.'
+          icon:
+            type: object
+            title: 'Icon'
+            description: 'Optional leading icon. Accepts name, size, color — passed directly to bootstrap_italia:icon.'
+            properties:
+              name:
+                type: string
+              size:
+                type: string
+                enum:
+                  - xs
+                  - sm
+                  - ''
+                  - lg
+                  - xl
+              color:
+                type: string
+                enum:
+                  - ''
+                  - primary
+                  - secondary
+                  - success
+                  - warning
+                  - danger
+                  - light
+                  - white
+                  - disabled
+                  - inverse
+    aria_label:
+      type: string
+      title: 'Accessible label'
+      description: 'aria-label on the <nav> element. Defaults to "Breadcrumb".'
+    dark:
+      type: boolean
+      title: 'Dark variant'
+      description: 'Adds the dark class to the breadcrumb list for use on dark backgrounds.'
+    separator:
+      type: string
+      title: 'Separator'
+      description: 'Text character used as CSS divider between items. Defaults to "/". Ignored when separator_icon is set.'
+    separator_icon:
+      type: object
+      title: 'Separator icon'
+      description: 'Subset of bootstrap_italia:icon props (name, size, color) used as separator. When set, overrides the separator string and renders an icon element between each item.'
+      properties:
+        name:
+          type: string
+        size:
+          type: string
+          enum:
+            - xs
+            - sm
+            - ''
+            - lg
+            - xl
+        color:
+          type: string
+          enum:
+            - ''
+            - primary
+            - secondary
+            - success
+            - warning
+            - danger
+            - light
+            - white
+            - disabled
+            - inverse
+  required:
+    - items
