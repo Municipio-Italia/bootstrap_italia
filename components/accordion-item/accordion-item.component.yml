@@ -1,0 +1,31 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+name: Accordion Item
+status: experimental
+description: 'Single accordion panel. Always embed inside bootstrap_italia:accordion.'
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'Panel ID'
+      description: 'Unique HTML id for the collapse panel (data-bs-target and aria-controls reference it).'
+    parent_id:
+      type: string
+      title: 'Parent accordion ID'
+      description: 'ID of the parent .accordion element. Used for data-bs-parent to close other items on open.'
+    heading:
+      type: string
+      title: 'Heading'
+      description: 'Text shown in the accordion button / header.'
+    expanded:
+      type: boolean
+      title: 'Expanded'
+      description: 'Whether this panel starts open. Adds .show to the collapse and sets aria-expanded="true".'
+    attributes:
+      type: object
+      title: 'HTML Attributes'
+      description: 'Drupal Attribute object for the .accordion-item element.'
+  required:
+    - id
+    - parent_id
+    - heading

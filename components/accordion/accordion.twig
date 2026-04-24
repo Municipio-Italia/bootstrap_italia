@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Accordion wrapper component.
+ *
+ * Props:
+ *   - id       (string, required): unique HTML id for the wrapper.
+ *   - variant  (string): background-active | background-hover | left-icon
+ *   - attributes (object): Drupal Attribute object for the .accordion element.
+ *
+ * Blocks:
+ *   - items: one or more accordion-item embeds.
+ *
+ * Usage:
+ *   {% embed 'bootstrap_italia:accordion' with { id: 'acc-example', variant: 'background-active' } %}
+ *     {% block items %}
+ *       {% embed 'bootstrap_italia:accordion-item' with {
+ *         id: 'acc-example-1',
+ *         parent_id: 'acc-example',
+ *         heading: 'Primo pannello',
+ *         expanded: true,
+ *       } %}
+ *         {% block body %}<p>Contenuto del primo pannello.</p>{% endblock %}
+ *       {% endembed %}
+ *       {% embed 'bootstrap_italia:accordion-item' with {
+ *         id: 'acc-example-2',
+ *         parent_id: 'acc-example',
+ *         heading: 'Secondo pannello',
+ *       } %}
+ *         {% block body %}<p>Contenuto del secondo pannello.</p>{% endblock %}
+ *       {% endembed %}
+ *     {% endblock %}
+ *   {% endembed %}
+ */
+#}
+{% set _classes = ['accordion', variant ? 'accordion-' ~ variant] | filter(v => v) %}
+
+<div id="{{ id }}" class="{{ _classes | join(' ') }}"{{ attributes }}>
+  {% block items %}{% endblock %}
+</div>

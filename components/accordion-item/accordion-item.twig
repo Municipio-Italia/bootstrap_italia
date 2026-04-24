@@ -1,0 +1,58 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Accordion Item component.
+ *
+ * Always use inside {% embed 'bootstrap_italia:accordion' %}.
+ *
+ * Props:
+ *   - id        (string, required): unique id for the collapse panel.
+ *   - parent_id (string, required): id of the parent accordion wrapper.
+ *   - heading   (string, required): text in the accordion button.
+ *   - expanded  (bool): true to start this panel open.
+ *   - attributes (object): Drupal Attribute object for the .accordion-item element.
+ *
+ * Blocks:
+ *   - body: arbitrary content inside .accordion-body.
+ *
+ * Usage (inside accordion items block):
+ *   {% embed 'bootstrap_italia:accordion-item' with {
+ *     id: 'panel-1',
+ *     parent_id: 'my-accordion',
+ *     heading: 'Titolo pannello',
+ *     expanded: true,
+ *   } %}
+ *     {% block body %}
+ *       <p>Contenuto del pannello.</p>
+ *     {% endblock %}
+ *   {% endembed %}
+ */
+#}
+{% set _collapse_classes = ['accordion-collapse', 'collapse', expanded ? 'show'] | filter(v => v) %}
+{% set _button_classes = ['accordion-button', expanded ? '' : 'collapsed'] | filter(v => v) %}
+
+<div class="accordion-item"{{ attributes }}>
+  <h2 class="accordion-header" id="{{ id }}-heading">
+    <button
+      class="{{ _button_classes | join(' ') }}"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#{{ id }}"
+      aria-expanded="{{ expanded ? 'true' : 'false' }}"
+      aria-controls="{{ id }}"
+    >
+      {{ heading }}
+    </button>
+  </h2>
+  <div
+    id="{{ id }}"
+    class="{{ _collapse_classes | join(' ') }}"
+    data-bs-parent="#{{ parent_id }}"
+    role="region"
+    aria-labelledby="{{ id }}-heading"
+  >
+    <div class="accordion-body">
+      {% block body %}{% endblock %}
+    </div>
+  </div>
+</div>

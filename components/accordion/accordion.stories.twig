@@ -1,0 +1,58 @@
+{% stories accordion with { title: 'Bootstrap Italia/Components/Accordion' } %}
+
+  {% story default with { name: '1. Default' } %}
+    {% embed 'bootstrap_italia:accordion' with { id: 'acc-default' } %}
+      {% block items %}
+        {% embed 'bootstrap_italia:accordion-item' with { id: 'acc-default-1', parent_id: 'acc-default', heading: 'Primo pannello', expanded: true } %}
+          {% block body %}<p>Contenuto del primo pannello. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>{% endblock %}
+        {% endembed %}
+        {% embed 'bootstrap_italia:accordion-item' with { id: 'acc-default-2', parent_id: 'acc-default', heading: 'Secondo pannello' } %}
+          {% block body %}<p>Contenuto del secondo pannello.</p>{% endblock %}
+        {% endembed %}
+        {% embed 'bootstrap_italia:accordion-item' with { id: 'acc-default-3', parent_id: 'acc-default', heading: 'Terzo pannello' } %}
+          {% block body %}<p>Contenuto del terzo pannello.</p>{% endblock %}
+        {% endembed %}
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story background_active with { name: '2. Background Active' } %}
+    {% embed 'bootstrap_italia:accordion' with { id: 'acc-bg-active', variant: 'background-active' } %}
+      {% block items %}
+        {% embed 'bootstrap_italia:accordion-item' with { id: 'acc-bg-active-1', parent_id: 'acc-bg-active', heading: 'Primo pannello', expanded: true } %}
+          {% block body %}<p>L'header attivo ha sfondo con il colore primario.</p>{% endblock %}
+        {% endembed %}
+        {% embed 'bootstrap_italia:accordion-item' with { id: 'acc-bg-active-2', parent_id: 'acc-bg-active', heading: 'Secondo pannello' } %}
+          {% block body %}<p>Contenuto del secondo pannello.</p>{% endblock %}
+        {% endembed %}
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story background_hover with { name: '3. Background Hover' } %}
+    {% embed 'bootstrap_italia:accordion' with { id: 'acc-bg-hover', variant: 'background-hover' } %}
+      {% block items %}
+        {% embed 'bootstrap_italia:accordion-item' with { id: 'acc-bg-hover-1', parent_id: 'acc-bg-hover', heading: 'Primo pannello', expanded: true } %}
+          {% block body %}<p>L'header acquisisce sfondo primario al passaggio del mouse.</p>{% endblock %}
+        {% endembed %}
+        {% embed 'bootstrap_italia:accordion-item' with { id: 'acc-bg-hover-2', parent_id: 'acc-bg-hover', heading: 'Secondo pannello' } %}
+          {% block body %}<p>Contenuto del secondo pannello.</p>{% endblock %}
+        {% endembed %}
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story left_icon with { name: '4. Left Icon' } %}
+    {% embed 'bootstrap_italia:accordion' with { id: 'acc-left-icon', variant: 'left-icon' } %}
+      {% block items %}
+        {% embed 'bootstrap_italia:accordion-item' with { id: 'acc-left-icon-1', parent_id: 'acc-left-icon', heading: 'Primo pannello', expanded: true } %}
+          {% block body %}<p>L'icona +/- è allineata a sinistra invece che a destra.</p>{% endblock %}
+        {% endembed %}
+        {% embed 'bootstrap_italia:accordion-item' with { id: 'acc-left-icon-2', parent_id: 'acc-left-icon', heading: 'Secondo pannello' } %}
+          {% block body %}<p>Contenuto del secondo pannello.</p>{% endblock %}
+        {% endembed %}
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+{% endstories %}
