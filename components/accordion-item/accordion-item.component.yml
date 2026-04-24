@@ -1,7 +1,7 @@
-$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Accordion Item
 status: experimental
-description: 'Single accordion panel. Always embed inside bootstrap_italia:accordion.'
+description: 'Single collapsible panel. Always rendered inside a bootstrap_italia:accordion via the items slot.'
 props:
   type: object
   properties:
@@ -22,10 +22,14 @@ props:
       title: 'Expanded'
       description: 'Whether this panel starts open. Adds .show to the collapse and sets aria-expanded="true".'
     attributes:
-      type: object
+      type: Drupal\Core\Template\Attribute
       title: 'HTML Attributes'
       description: 'Drupal Attribute object for the .accordion-item element.'
   required:
     - id
     - parent_id
     - heading
+slots:
+  body:
+    title: Body
+    description: Content rendered inside .accordion-body.

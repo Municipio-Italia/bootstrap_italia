@@ -1,40 +1,72 @@
 {#
 /**
  * @file
- * Bootstrap Italia v3 – Accordion wrapper component.
+ * Bootstrap Italia v3 – Accordion component.
+ *
+ * Collapsible panel group. Compose with one or more `accordion-item`
+ * components passed via the `items` slot.
+ *
+ * Last revision: v3.0.0-alpha.8
  *
  * Props:
- *   - id       (string, required): unique HTML id for the wrapper.
- *   - variant  (string): background-active | background-hover | left-icon
- *   - attributes (object): Drupal Attribute object for the .accordion element.
+ *   - id         (string, required):                         Unique HTML id for the
+ *                                                            accordion wrapper. Required
+ *                                                            for data-bs-parent wiring
+ *                                                            in accordion items.
+ *   - variant    (string, optional):                         Visual variant:
+ *                                                            `background-active`,
+ *                                                            `background-hover`, or
+ *                                                            `left-icon`.
+ *   - attributes (Drupal\Core\Template\Attribute, optional): Attributes applied to
+ *                                                            the root `.accordion`
+ *                                                            element.
  *
- * Blocks:
- *   - items: one or more accordion-item embeds.
+ * Slots:
+ *   - items: One or more accordion-item components.
  *
- * Usage:
- *   {% embed 'bootstrap_italia:accordion' with { id: 'acc-example', variant: 'background-active' } %}
- *     {% block items %}
- *       {% embed 'bootstrap_italia:accordion-item' with {
- *         id: 'acc-example-1',
- *         parent_id: 'acc-example',
- *         heading: 'Primo pannello',
- *         expanded: true,
- *       } %}
- *         {% block body %}<p>Contenuto del primo pannello.</p>{% endblock %}
- *       {% endembed %}
- *       {% embed 'bootstrap_italia:accordion-item' with {
- *         id: 'acc-example-2',
- *         parent_id: 'acc-example',
- *         heading: 'Secondo pannello',
- *       } %}
- *         {% block body %}<p>Contenuto del secondo pannello.</p>{% endblock %}
- *       {% endembed %}
- *     {% endblock %}
- *   {% endembed %}
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% set body_1 %}<p>Contenuto del primo pannello.</p>{% endset %}
+ *   {% set body_2 %}<p>Contenuto del secondo pannello.</p>{% endset %}
+ *   {% set items %}
+ *     {% include 'bootstrap_italia:accordion-item' with {
+ *       id: 'acc-1-item-1',
+ *       parent_id: 'acc-1',
+ *       heading: 'Primo pannello',
+ *       expanded: true,
+ *       body: body_1,
+ *     } only %}
+ *     {% include 'bootstrap_italia:accordion-item' with {
+ *       id: 'acc-1-item-2',
+ *       parent_id: 'acc-1',
+ *       heading: 'Secondo pannello',
+ *       body: body_2,
+ *     } only %}
+ *   {% endset %}
+ *   {% include 'bootstrap_italia:accordion' with {
+ *     id: 'acc-1',
+ *     variant: 'background-active',
+ *     items: items,
+ *   } only %}
  */
 #}
-{% set _classes = ['accordion', variant ? 'accordion-' ~ variant] | filter(v => v) %}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _attributes = attributes|default(create_attribute()) %}
 
-<div id="{{ id }}" class="{{ _classes | join(' ') }}"{{ attributes }}>
-  {% block items %}{% endblock %}
-</div>
+  {# Configuration #}
+  {% set _classes = [
+    'accordion',
+    _variant is not empty ? 'accordion-' ~ _variant,
+  ] %}
+
+  {% set _attributes = _attributes
+    .setAttribute('id', id)
+    .setAttribute('class', _classes|merge(_attributes.class|default([])))
+  %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    {{ items }}
+  </div>
+{% endapply %}

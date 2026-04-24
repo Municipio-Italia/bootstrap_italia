@@ -1,26 +1,26 @@
-$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json'
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Accordion
 status: experimental
-description: 'Accordion wrapper. Compose with accordion-item via {% embed %} blocks.'
+description: 'Collapsible panel group. Compose with accordion-item components via the items slot.'
 props:
   type: object
   properties:
     id:
       type: string
       title: 'ID'
-      description: 'Unique HTML id for the accordion container. Required for data-bs-parent wiring.'
+      description: 'Unique HTML id for the accordion container. Required for data-bs-parent wiring in accordion items.'
     variant:
       type: string
       title: 'Variant'
       description: 'Visual variant. background-active colors active headers, background-hover colors on hover, left-icon shows plus/minus icon on the left.'
       enum: ['background-active', 'background-hover', 'left-icon']
     attributes:
-      type: object
+      type: Drupal\Core\Template\Attribute
       title: 'HTML Attributes'
       description: 'Drupal Attribute object for the .accordion wrapper.'
   required:
     - id
-stylesheets:
-  - accordion.css
-scripts:
-  - accordion.js
+slots:
+  items:
+    title: Items
+    description: One or more accordion-item components.
