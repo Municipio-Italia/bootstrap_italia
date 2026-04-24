@@ -1,0 +1,187 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Callout component.
+ *
+ * Highlighted content block in three structural variants: standard (default,
+ * with `callout-inner` wrapper), highlight (border-left only, no inner
+ * wrapper), and more (collapsible in-depth section via Bootstrap Collapse).
+ * Color variants are orthogonal and combinable with all structural variants.
+ *
+ * Last revision: v3.0.0-alpha.8
+ *
+ * Props:
+ *   - title          (string, required):                        Title text shown
+ *                                                               in the callout header.
+ *   - variant        (string, optional):                        Color modifier:
+ *                                                               `primary`, `success`,
+ *                                                               `warning`, or `danger`.
+ *   - highlight      (boolean, optional):                       Renders as
+ *                                                               callout-highlight:
+ *                                                               border-left only, no
+ *                                                               callout-inner, no icon.
+ *   - more           (boolean, optional):                       Renders as callout-more
+ *                                                               with collapsible section.
+ *                                                               Requires `collapse_id`.
+ *   - icon            (object, optional):                        Optional context
+ *                                                               forwarded to the
+ *                                                               `bootstrap_italia:icon`
+ *                                                               component. The icon SVG
+ *                                                               is always decorative
+ *                                                               (`aria-hidden`). Set
+ *                                                               `icon.label` to render a
+ *                                                               `<span class="visually-hidden">`
+ *                                                               adjacent to the icon.
+ *   - big_text       (boolean, optional):                       When `true`, signals the
+ *                                                               consumer to apply
+ *                                                               `.callout-big-text` to
+ *                                                               body content.
+ *   - collapse_id    (string, optional):                        Unique HTML id for
+ *                                                               collapse wiring. Required
+ *                                                               when `more` is `true`.
+ *   - toggle_label   (string, optional):                        Expand/collapse button
+ *                                                               label. Defaults to
+ *                                                               `Read more`.
+ *   - download_url   (string, optional):                        Optional download link
+ *                                                               shown in the more variant
+ *                                                               collapse header.
+ *   - download_label (string, optional):                        Download link text.
+ *                                                               Defaults to `Download PDF`.
+ *   - attributes     (Drupal\Core\Template\Attribute, optional): Attributes applied to
+ *                                                               the root `.callout`
+ *                                                               element.
+ *
+ * Slots:
+ *   - body:      Main visible content.
+ *   - more_body: Collapsible in-depth content. Only rendered in the more variant.
+ *
+ * ── Usage: standard callout ──────────────────────────────────────────────
+ *   {% set body %}<p>Testo di esempio.</p>{% endset %}
+ *   {% include 'bootstrap_italia:callout' with {
+ *     title: 'Titolo',
+ *     variant: 'primary',
+ *     icon: { name: 'it-info-circle', label: 'Informazione' },
+ *     body: body,
+ *   } only %}
+ *
+ * ── Usage: highlight callout ─────────────────────────────────────────────
+ *   {% set body %}<p>Testo evidenziato.</p>{% endset %}
+ *   {% include 'bootstrap_italia:callout' with {
+ *     title: 'Nota',
+ *     highlight: true,
+ *     variant: 'success',
+ *     body: body,
+ *   } only %}
+ *
+ * ── Usage: more / in-depth callout ───────────────────────────────────────
+ *   {% set body %}<p>Testo introduttivo.</p>{% endset %}
+ *   {% set more_body %}<p>Contenuto esteso.</p>{% endset %}
+ *   {% include 'bootstrap_italia:callout' with {
+ *     title: 'Approfondimento',
+ *     more: true,
+ *     icon: { name: 'it-info-circle', label: 'Approfondimento' },
+ *     collapse_id: 'callout-more-1',
+ *     body: body,
+ *     more_body: more_body,
+ *   } only %}
+ */
+#}
+
+{# Build root classes. #}
+{% set _classes = ['callout'] %}
+{% if more %}
+  {% set _classes = _classes | merge(['callout-more']) %}
+{% elseif highlight %}
+  {% set _classes = _classes | merge(['callout-highlight']) %}
+{% endif %}
+{% if variant in ['primary', 'success', 'warning', 'danger'] %}
+  {% set _classes = _classes | merge(['callout-' ~ variant]) %}
+{% endif %}
+
+{% if attributes %}
+  {% set _attr = attributes.addClass(_classes) %}
+{% else %}
+  {% set _attr = create_attribute({'class': _classes}) %}
+{% endif %}
+
+{# Collapse IDs derived from collapse_id prop. #}
+{% set _header_id = collapse_id ~ '-header' %}
+{% set _body_id   = collapse_id ~ '-body' %}
+
+{# ── Highlight variant ──────────────────────────────────────────────────── #}
+{% if highlight %}
+  <div{{ _attr }}>
+    <div class="callout-title">{{ title }}</div>
+    {{ body }}
+  </div>
+
+{# ── More / in-depth variant ────────────────────────────────────────────── #}
+{% elseif more %}
+  <div{{ _attr }}>
+    <div class="callout-title">
+      {% if icon is not empty %}
+        {% set _icon_label = icon.label|default('') %}
+        {% include 'bootstrap_italia:icon' with icon|merge({
+          label: '',
+          decorative: true,
+          wrapper_attributes: icon.wrapper_attributes|default(create_attribute()),
+          attributes: icon.attributes|default(create_attribute()),
+        }) only %}
+        {% if _icon_label %}<span class="visually-hidden">{{ _icon_label }}</span>{% endif %}
+      {% endif %}
+      <span class="text">{{ title }}</span>
+    </div>
+    {{ body }}
+    <div class="collapse-div" id="{{ collapse_id }}">
+      <div class="collapse-header" id="{{ _header_id }}">
+        <button
+          class="callout-more-toggle"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#{{ _body_id }}"
+          aria-expanded="false"
+          aria-controls="{{ _body_id }}">
+          {{- toggle_label | default('Read more'|t) -}}<span></span>
+        </button>
+        {% if download_url %}
+          <a class="callout-more-download" href="{{ download_url }}">
+            {% include 'bootstrap_italia:icon' with {
+              name: 'download',
+              label: '',
+              attributes: create_attribute({'aria-hidden': 'true'}),
+            } only %}
+            {{- download_label | default('Download PDF'|t) -}}
+          </a>
+        {% endif %}
+      </div>
+      <div
+        class="collapse-body collapse"
+        id="{{ _body_id }}"
+        role="region"
+        aria-labelledby="{{ _header_id }}">
+        {{ more_body }}
+      </div>
+    </div>
+  </div>
+
+{# ── Standard variant (default) ─────────────────────────────────────────── #}
+{% else %}
+  <div{{ _attr }}>
+    <div class="callout-inner">
+      <div class="callout-title">
+        {% if icon is not empty %}
+          {% set _icon_label = icon.label|default('') %}
+          {% include 'bootstrap_italia:icon' with icon|merge({
+            label: '',
+            decorative: true,
+            wrapper_attributes: icon.wrapper_attributes|default(create_attribute()),
+            attributes: icon.attributes|default(create_attribute()),
+          }) only %}
+          {% if _icon_label %}<span class="visually-hidden">{{ _icon_label }}</span>{% endif %}
+        {% endif %}
+        <span class="text">{{ title }}</span>
+      </div>
+      {{ body }}
+    </div>
+  </div>
+{% endif %}

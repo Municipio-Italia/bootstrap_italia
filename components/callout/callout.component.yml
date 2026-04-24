@@ -1,0 +1,64 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Callout
+status: experimental
+description: >
+  Highlighted content block. Three structural variants controlled by boolean props:
+  standard (default, with callout-inner), highlight (border-left only, no callout-inner),
+  more (callout-more with collapsible in-depth section via Collapse plugin).
+  Color variants (primary/success/warning/danger) are orthogonal and combinable with all structures.
+props:
+  type: object
+  properties:
+    title:
+      type: string
+      title: 'Title'
+    variant:
+      type: string
+      title: 'Color variant'
+      description: 'Applies callout-COLOR modifier. Combinable with highlight and more.'
+      enum: ['primary', 'success', 'warning', 'danger']
+    highlight:
+      type: boolean
+      title: 'Highlight'
+      description: 'Renders as callout-highlight: border-left only, no callout-inner, no icon.'
+    more:
+      type: boolean
+      title: 'More (in-depth)'
+      description: 'Renders as callout-more with collapsible section. Requires collapse_id.'
+    icon:
+      type: object
+      title: 'Icon'
+      description: 'Optional context forwarded to bootstrap_italia:icon. The SVG is always decorative (aria-hidden). Set icon.label to add a visually-hidden accessible text span adjacent to the icon.'
+    big_text:
+      type: boolean
+      title: 'Big text'
+      description: 'Adds .callout-big-text to body paragraph for larger font size.'
+    collapse_id:
+      type: string
+      title: 'Collapse ID'
+      description: 'Unique HTML id used to wire the collapse toggle. Required when more=true.'
+    toggle_label:
+      type: string
+      title: 'Toggle label'
+      description: 'Label for the collapse toggle button. Defaults to "Read more".'
+    download_url:
+      type: string
+      title: 'Download URL'
+      description: 'Optional PDF download link shown in the more variant collapse header.'
+    download_label:
+      type: string
+      title: 'Download label'
+      description: 'Text for the download link. Defaults to "Download PDF".'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Drupal Attribute object for the root .callout element.'
+  required:
+    - title
+slots:
+  body:
+    title: Body
+    description: Main visible content.
+  more_body:
+    title: More / in-depth body
+    description: Collapsible in-depth content. Only rendered in the more variant.
