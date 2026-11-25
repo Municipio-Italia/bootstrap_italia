@@ -45,7 +45,8 @@
  *                                       Example: `sm`, `lg`.
  *   - color         (string, optional): Color variant appended as `.btn-{color}`
  *                                       or `.btn-outline-{color}`. Default:
- *                                       `primary`.
+ *                                       `primary`; an explicit empty value
+ *                                       renders no color class.
  *   - outline       (boolean, optional): When true, uses the outline color
  *                                       variant.
  *   - disabled      (boolean, optional): Disables the button. On links, sets
@@ -144,7 +145,7 @@
   {% set _label = label|default('') %}
   {% set _url = url|default('') %}
   {% set _size = size ?? _variant_size %}
-  {% set _color = color|default(_variant_color ?: 'primary') %}
+  {% set _color = color ?? (_variant_color ?: 'primary') %}
   {% set _outline = outline ?? _variant_outline %}
   {% set _progress = progress is not null and url is empty ? max(0, min(100, progress)) : null %}
   {% set _progress_label = progress_label|default('Loading…'|t) %}
@@ -194,7 +195,7 @@
         <span class="rounded-icon">
           {% include 'bootstrap_italia:icon' with _icon|merge({
             size: _outline and _size == 'lg' ? 'sm' : 'xs',
-            color: _color,
+            color: _color ?: 'primary',
             attributes: create_attribute(_icon.attributes|default({})),
           }) only %}
         </span>
@@ -211,7 +212,7 @@
       {% if _icon is not empty and _icon_position == 'after' %}
         {% include 'bootstrap_italia:icon' with _icon|merge({
           size: _size == 'xs' ? 'xs' : 'sm',
-          color: not _outline ? 'inverse' : _color,
+          color: _color is empty ? 'primary' : (not _outline ? 'inverse' : _color),
           attributes: create_attribute(_icon.attributes|default({})),
         }) only %}
       {% endif %}

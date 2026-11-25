@@ -436,4 +436,11 @@
     </div>
   {% endstory %}
 
+  {% story no_color with { name: '15. Senza colore (colore vuoto esplicito)' } %}
+    <div class="d-flex gap-2 align-items-center flex-wrap mb-3">
+      {% include 'bootstrap_italia:button' with { label: 'Senza colore', color: '', attributes: create_attribute({ id: 'btn-no-color' }) } only %}
+      {% include 'bootstrap_italia:button' with { label: 'Variante primary, colore vuoto', variant: 'primary', color: '', icon: { name: 'it-expand', decorative: true }, attributes: create_attribute({ id: 'btn-no-color-variant' }) } only %}
+    </div>
+  {% endstory %}
+
 {% endstories %}

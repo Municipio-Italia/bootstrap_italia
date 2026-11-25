@@ -182,8 +182,9 @@ props:
     color:
       type: string
       title: 'Color'
-      description: 'Color variant appended as `.btn-{color}` or `.btn-outline-{color}`.'
+      description: 'Color variant appended as `.btn-{color}` or `.btn-outline-{color}`. An explicit empty value renders no color class (e.g. the AGID `.btn-dropdown` trigger).'
       enum:
+        - ''
         - primary
         - secondary
         - success
