@@ -1,0 +1,49 @@
+{% stories overlay with { title: 'Bootstrap Italia/Components/Overlay' } %}
+
+  {% story default with { name: '1. Etichetta in basso, a tutta altezza, nero' } %}
+    <div class="row">
+      <div class="col-12 col-md-4">
+        {% include 'bootstrap_italia:overlay' with {
+          src: 'https://picsum.photos/240/160?image=1056', alt: 'Paesaggio marino', label: 'Label immagine',
+          attributes: create_attribute({ id: 'ov-base' }),
+        } only %}
+      </div>
+      <div class="col-12 col-md-4">
+        {% include 'bootstrap_italia:overlay' with {
+          variant: 'fullheight',
+          src: 'https://picsum.photos/240/160?image=1056', alt: 'Paesaggio marino', label: 'Label immagine',
+          attributes: create_attribute({ id: 'ov-full' }),
+        } only %}
+      </div>
+      <div class="col-12 col-md-4">
+        {% include 'bootstrap_italia:overlay' with {
+          variant: 'black__fullheight',
+          fullheight: false,
+          src: 'https://picsum.photos/240/160?image=1056', alt: 'Paesaggio marino', label: 'Nero, fullheight falso esplicito',
+          attributes: create_attribute({ id: 'ov-black' }),
+        } only %}
+      </div>
+    </div>
+  {% endstory %}
+
+  {% story icon with { name: '2. Con icona (primary e nero)' } %}
+    <div class="row">
+      <div class="col-6 col-md-3">
+        {% include 'bootstrap_italia:overlay' with {
+          src: 'https://picsum.photos/240/160?image=1057', alt: 'Scogliera',
+          icon: { name: 'it-star-outline', label: 'Immagine preferita' },
+          attributes: create_attribute({ id: 'ov-icon' }),
+        } only %}
+      </div>
+      <div class="col-6 col-md-3">
+        {% include 'bootstrap_italia:overlay' with {
+          variant: 'black',
+          src: 'https://picsum.photos/240/160?image=1057', alt: 'Scogliera',
+          icon: { name: 'it-star-outline', label: 'Immagine preferita' },
+          attributes: create_attribute({ id: 'ov-icon-black' }),
+        } only %}
+      </div>
+    </div>
+  {% endstory %}
+
+{% endstories %}

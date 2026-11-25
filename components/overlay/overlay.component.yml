@@ -1,0 +1,52 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Overlay
+status: experimental
+description: 'AGID image overlay: `figure.overlay-wrapper` with an image and a `figcaption.overlay-panel` showing a label or an icon, at the foot or full height, primary or black.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/overlay/"
+variants:
+  black:
+    title: 'Black'
+    description: 'Preconfigures black (overlay-black).'
+  fullheight:
+    title: 'Full height'
+    description: 'Preconfigures full height (overlay-panel-fullheight).'
+props:
+  type: object
+  properties:
+    src:
+      type: string
+      title: 'Image source'
+      description: 'Image URL (bootstrap_italia:image). Required unless the image slot is used.'
+    alt:
+      type: string
+      title: 'Alternative text'
+    label:
+      type: string
+      title: 'Label'
+      description: 'Visible overlay text (truncated with ellipsis by the library).'
+    icon:
+      type: object
+      title: 'Icon'
+      description: 'Icon overlay (overlay-icon): name and label (visually hidden text, required for meaning).'
+      properties:
+        name:
+          type: string
+        label:
+          type: string
+      required: [name]
+    black:
+      type: boolean
+      title: 'Black'
+    fullheight:
+      type: boolean
+      title: 'Full height'
+      description: 'Panel covers the whole image (ignored with icon: the icon panel is always centered full height).'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `<figure>`.'
+slots:
+  image:
+    title: 'Image'
+    description: 'Caller-owned `<img>`/`<picture>` (e.g. a Drupal image formatter) used instead of src/alt.'

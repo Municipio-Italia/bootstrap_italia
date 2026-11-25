@@ -1,0 +1,91 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Overlay component.
+ *
+ * `figure.overlay-wrapper > img + figcaption.overlay-panel(.overlay-black)
+ * (.overlay-panel-fullheight | .overlay-icon)`. The image is rendered by
+ * bootstrap_italia:image. CSS only, no JS.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/overlay/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant    (string): `black`, `fullheight` (joined by `__`).
+ *   - src, alt   (string): image (bootstrap_italia:image, img-fluid).
+ *   - label      (string): visible panel text.
+ *   - icon       (object): `{ name, label }`: icon panel, `label` as
+ *                          visually hidden text.
+ *   - black      (bool): `overlay-black`.
+ *   - fullheight (bool): `overlay-panel-fullheight`.
+ *   - attributes (Attribute): attributes of the `<figure>`.
+ *
+ * Slots:
+ *   - image: caller-owned image markup.
+ *
+ * Accessibility:
+ *   - the panel is a `<figcaption>`: its text (or the icon label) is the
+ *     figure caption, announced with the image;
+ *   - an icon panel needs a text equivalent (AGID: visually hidden span,
+ *     e.g. "Immagine preferita"); the icon itself is decorative;
+ *   - long labels are truncated visually with an ellipsis: keep them short,
+ *     the full text stays available to screen readers;
+ *   - `alt` describes the image, not the overlay label.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:overlay' with {
+ *     src: '/foto.jpg', alt: 'Ponte Vecchio', label: 'Ponte Vecchio',
+ *     variant: 'black',
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+
+  {% set _src = src|default('') %}
+  {% set _alt = alt|default('') %}
+  {% set _label = label|default('') %}
+  {% set _icon = icon|default({}) %}
+  {% set _black = black ?? ('black' in _variant_parts) %}
+  {% set _fullheight = fullheight ?? ('fullheight' in _variant_parts) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _has_icon = _icon.name is defined and _icon.name is not empty %}
+  {% set _attributes = _attributes.setAttribute('class', ['overlay-wrapper']|merge(_attributes.class|default([]))) %}
+  {% set _panel_classes = [
+    'overlay-panel',
+    _fullheight and not _has_icon ? 'overlay-panel-fullheight',
+    _black ? 'overlay-black',
+    _has_icon ? 'overlay-icon',
+  ]|filter(c => c) %}
+
+  {# Component #}
+  <figure{{ _attributes }}>
+    {% if image is not empty %}
+      {{ image }}
+    {% else %}
+      {% include 'bootstrap_italia:image' with {
+        src: _src,
+        alt: _alt,
+        attributes: create_attribute(),
+      } only %}
+    {% endif %}
+    <figcaption{{ create_attribute({class: _panel_classes}) }}>
+      {% if _has_icon %}
+        {% if _icon.label|default('') is not empty %}<span class="visually-hidden">{{ _icon.label }}</span>{% endif %}
+        {% include 'bootstrap_italia:icon' with {
+          name: _icon.name,
+          decorative: true,
+          attributes: create_attribute(),
+        } only %}
+      {% else %}
+        <span>{{ _label }}</span>
+      {% endif %}
+    </figcaption>
+  </figure>
+{% endapply %}
