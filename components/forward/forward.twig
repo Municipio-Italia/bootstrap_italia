@@ -1,0 +1,72 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Forward component.
+ *
+ * `a.forward[href=#target][data-bs-toggle=forward][aria-label] > svg`.
+ * The library Forward plugin is delegated on document: the click scrolls
+ * (animated) to the target, AJAX content included. Without JS the link is
+ * a plain in-page anchor.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/forward/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - target       (string, required): destination anchor (`#id`).
+ *   - target_label (string): destination name, "Vai a: {target_label}".
+ *   - label        (string): full accessible name (overrides the above).
+ *   - icon         (string): sprite icon (default `it-expand`).
+ *   - duration     (int): scroll duration in ms (`data-bs-duration`).
+ *   - attributes   (Attribute): attributes of the link.
+ *
+ * Accessibility:
+ *   - icon-only link named by `aria-label` (AGID "Vai a: …"); the icon is
+ *     decorative;
+ *   - library limit (beta.9): the plugin prevents the default action and
+ *     only scrolls, so the keyboard focus stays on the link and the URL
+ *     fragment is not updated; a keyboard or screen reader user is not
+ *     moved to the target. Make the target easy to reach (heading) and see
+ *     the project document.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:forward' with {
+ *     target: '#contenuti', target_label: 'Contenuti',
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _target = target|default('') %}
+  {% set _target = _target starts with '#' ? _target : '#' ~ _target %}
+  {% set _target_label = target_label|default('') %}
+  {% set _label = label|default('') ?: (_target_label is not empty ? 'Go to: @target'|t({'@target': _target_label}, {'context': 'Bootstrap Italia forward'}) : '') %}
+  {% set _icon = icon|default('it-expand') %}
+  {% set _duration = duration|default(0) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes
+    .setAttribute('class', ['forward']|merge(_attributes.class|default([])))
+    .setAttribute('href', _target)
+    .setAttribute('data-bs-toggle', 'forward')
+  %}
+  {% if _label is not empty %}
+    {% set _attributes = _attributes.setAttribute('aria-label', _label) %}
+  {% endif %}
+  {% if _duration > 0 %}
+    {% set _attributes = _attributes.setAttribute('data-bs-duration', _duration) %}
+  {% endif %}
+
+  {# Component #}
+  <a{{ _attributes }}>
+    {% include 'bootstrap_italia:icon' with {
+      name: _icon,
+      size: 'lg',
+      color: 'primary',
+      decorative: true,
+      attributes: create_attribute(),
+    } only %}
+  </a>
+{% endapply %}

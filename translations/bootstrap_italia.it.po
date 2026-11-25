@@ -89,3 +89,7 @@ msgstr "Successiva"
 msgctxt "Bootstrap Italia notification"
 msgid "Close notification"
 msgstr "Chiudi notifica"
+
+msgctxt "Bootstrap Italia forward"
+msgid "Go to: @target"
+msgstr "Vai a: @target"

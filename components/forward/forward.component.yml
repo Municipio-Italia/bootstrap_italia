@@ -1,0 +1,34 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Forward
+status: experimental
+description: 'AGID forward link: icon-only `a.forward[data-bs-toggle=forward]` that scrolls smoothly to an anchor of the same page.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/forward/"
+props:
+  type: object
+  properties:
+    target:
+      type: string
+      title: 'Target'
+      description: 'Anchor of the destination, with or without `#` (e.g. `#sezione`).'
+    target_label:
+      type: string
+      title: 'Target label'
+      description: 'Name of the destination, announced as "Vai a: {target_label}".'
+    label:
+      type: string
+      title: 'Accessible name'
+      description: 'Full accessible name; overrides "Vai a: {target_label}".'
+    icon:
+      type: string
+      title: 'Icon'
+      description: 'Sprite icon name. Default: it-expand.'
+    duration:
+      type: integer
+      title: 'Duration'
+      description: 'Scroll duration in ms (library default 800).'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+  required:
+    - target

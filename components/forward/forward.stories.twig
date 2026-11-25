@@ -1,0 +1,15 @@
+{% stories forward with { title: 'Bootstrap Italia/Components/Forward' } %}
+
+  {% story default with { name: '1. Forward verso una sezione della pagina' } %}
+    {% include 'bootstrap_italia:forward' with {
+      target: '#sezione-di-esempio',
+      target_label: 'Sezione di esempio',
+      attributes: create_attribute({ id: 'fw-base' }),
+    } only %}
+    <div style="height: 1400px"></div>
+    <h3 id="sezione-di-esempio">Sezione di esempio</h3>
+    <p>Contenuto della sezione di destinazione.</p>
+    <div style="height: 1400px"></div>
+  {% endstory %}
+
+{% endstories %}
