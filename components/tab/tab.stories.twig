@@ -1,0 +1,78 @@
+{% stories tab with { title: 'Bootstrap Italia/Components/Tab' } %}
+
+  {% story default with { name: '1. Orizzontale con tab disabilitato' } %}
+    {% include 'bootstrap_italia:tab' with {
+      id: 'tb-base',
+      items: [
+        { label: 'Tab 1', content: 'Contenuto 1' },
+        { label: 'Tab 2', content: 'Contenuto 2' },
+        { label: 'Tab 3', content: 'Contenuto 3' },
+        { label: 'Tab 4 Disabilitato', content: 'Contenuto 4 (non raggiungibile, il tab relativo è disabilitato)', disabled: true },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story icons with { name: '2. Larghezza piena, icona e testo, secondo attivo' } %}
+    {% include 'bootstrap_italia:tab' with {
+      id: 'tb-icons',
+      variant: 'full_width',
+      label: 'Tab con icone',
+      items: [
+        { label: 'Tab 1', icon: { name: 'it-link' }, content: 'Contenuto 1' },
+        { label: 'Tab 2', icon: { name: 'it-calendar' }, content: 'Contenuto 2', active: true },
+        { label: 'Tab 3', icon: { name: 'it-comment' }, content: 'Contenuto 3' },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story vertical with { name: '3. Verticale con sfondo, solo icona' } %}
+    {% include 'bootstrap_italia:tab' with {
+      id: 'tb-vert',
+      variant: 'background__icon_only',
+      items: [
+        { label: 'Tab titolo 1', icon: { name: 'it-link' }, content: 'Contenuto 1' },
+        { label: 'Tab titolo 2', icon: { name: 'it-calendar' }, content: 'Contenuto 2' },
+        { label: 'Tab titolo 3', icon: { name: 'it-comment' }, content: 'Contenuto 3' },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story cards with { name: '4. Card, tab sotto al contenuto' } %}
+    {% include 'bootstrap_italia:tab' with {
+      id: 'tb-cards',
+      variant: 'cards__reverse',
+      items: [
+        { label: 'Tab 1', content: 'Contenuto 1' },
+        { label: 'Tab 2', content: 'Contenuto 2' },
+        { label: 'Tab 3', content: 'Contenuto 3' },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story vertical_right with { name: '5. Verticale a destra, scuro' } %}
+    <div class="bg-dark p-3">
+    {% include 'bootstrap_italia:tab' with {
+      id: 'tb-right',
+      variant: 'vertical__reverse__dark',
+      items: [
+        { label: 'Tab 1', content: 'Contenuto 1' },
+        { label: 'Tab 2', content: 'Contenuto 2' },
+      ],
+    } only %}
+    </div>
+  {% endstory %}
+
+  {% story empty_wins with { name: '6. Valore vuoto esplicito: variant full_width + full_width false' } %}
+    {% include 'bootstrap_italia:tab' with {
+      id: 'tb-empty',
+      variant: 'full_width',
+      full_width: false,
+      fade: false,
+      items: [
+        { label: 'Tab 1', content: 'Contenuto 1' },
+        { label: 'Tab 2', content: 'Contenuto 2' },
+      ],
+    } only %}
+  {% endstory %}
+
+{% endstories %}

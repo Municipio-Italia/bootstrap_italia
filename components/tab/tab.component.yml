@@ -1,0 +1,90 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Tab
+status: experimental
+description: 'AGID tabs with panels (.nav-tabs[role=tablist] + .tab-content): horizontal or vertical, full width, icons, cards, dark, tabs after the content. Switching, arrow keys and roving tabindex come from the library Tab plugin, initialized by the theme behavior also on AJAX content.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/tab/"
+variants:
+  full_width:
+    title: 'Full width'
+    description: 'Tabs share the full width (.auto).'
+  vertical:
+    title: 'Vertical'
+    description: 'Vertical tab list beside the panels (.nav-tabs-vertical).'
+  background:
+    title: 'Vertical with background'
+    description: 'Vertical list with background (.nav-tabs-vertical-background); implies vertical.'
+  cards:
+    title: 'Cards'
+    description: 'Card-style tabs (.nav-tabs-cards), horizontal only.'
+  dark:
+    title: 'Dark'
+    description: 'Tabs for dark backgrounds (.nav-dark).'
+  reverse:
+    title: 'Tabs after content'
+    description: 'Horizontal: tabs below the panels; vertical: tabs on the right. The tab list stays first in the DOM (AGID).'
+  icon_only:
+    title: 'Icon only'
+    description: 'Only the icon is visible, the label is visually hidden.'
+props:
+  type: object
+  required:
+    - items
+  properties:
+    id:
+      type: string
+      title: 'Base id'
+      description: 'Prefix of tab and panel ids (`{id}-{n}` panel, `{id}-{n}-tab` tab). Generated when empty.'
+    label:
+      type: string
+      title: 'Accessible name'
+      description: 'Optional aria-label of the tab list, recommended when the page has more than one tab set.'
+    items:
+      type: array
+      title: 'Tabs'
+      description: 'One object per tab: `label` (required), `content` (panel content: string or render array), `icon` (bootstrap_italia:icon props, decorative), `active`, `disabled`, `id` (panel id).'
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+          id:
+            type: string
+          icon:
+            type: object
+          active:
+            type: boolean
+          disabled:
+            type: boolean
+        required:
+          - label
+    full_width:
+      type: boolean
+      title: 'Full width'
+    vertical:
+      type: boolean
+      title: 'Vertical'
+    background:
+      type: boolean
+      title: 'Vertical background'
+    cards:
+      type: boolean
+      title: 'Cards'
+    dark:
+      type: boolean
+      title: 'Dark'
+    reverse:
+      type: boolean
+      title: 'Tabs after content'
+    icon_only:
+      type: boolean
+      title: 'Icon only'
+      description: 'Every tab needs an `icon`; the label becomes visually hidden text.'
+    fade:
+      type: boolean
+      title: 'Fade'
+      description: 'Fade effect on panels. Default true.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes of the wrapper element.'

@@ -1,0 +1,213 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Tab component.
+ *
+ * Horizontal: `ul.nav.nav-tabs[role=tablist] > li.nav-item > a.nav-link`
+ * followed by `div.tab-content > div.tab-pane[role=tabpanel]`, inside a
+ * wrapper `div` (`.d-flex.flex-column-reverse` when the tabs go below).
+ * Vertical: `div.row > div.col > div.nav.nav-tabs.nav-tabs-vertical
+ * [aria-orientation=vertical] > a.nav-link` beside the panels
+ * (`.flex-row-reverse` when the tabs go on the right). The tab list always
+ * comes first in the DOM (AGID).
+ *
+ * The library Tab plugin handles click (delegated), Enter/Space, arrow keys
+ * and the roving tabindex; arrow keys and tabindex need an instance per tab,
+ * which the library creates only on window load: the theme behavior
+ * `bootstrap_italia/plugins` (map entry `Tab`) creates them also on AJAX
+ * content.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/tab/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant    (string): Optional SDC variant, tokens joined by `__`:
+ *                          `full_width`, `vertical`, `background`, `cards`,
+ *                          `dark`, `reverse`, `icon_only`.
+ *   - id         (string): Base id, generated when empty.
+ *   - label      (string): aria-label of the tab list.
+ *   - items      (array, required): { label, content, icon, active,
+ *                          disabled, id }. Default active: first enabled.
+ *   - full_width (boolean): `.auto`.
+ *   - vertical   (boolean): Vertical list.
+ *   - background (boolean): Vertical list with background.
+ *   - cards      (boolean): Card-style tabs (horizontal).
+ *   - dark       (boolean): `.nav-dark`.
+ *   - reverse    (boolean): Tabs below / on the right.
+ *   - icon_only  (boolean): Label visually hidden.
+ *   - fade       (boolean): Panel fade, default true.
+ *   - attributes (Drupal\Core\Template\Attribute): Wrapper attributes.
+ *
+ * Slots: none (panel content in `items[].content`).
+ *
+ * Accessibility:
+ *   - WAI-ARIA tabs: `role="tablist"`, `role="tab"` with `aria-controls` and
+ *     `aria-selected`, `role="tabpanel"` with `aria-labelledby`; the `li`
+ *     wrappers are `role="presentation"` (AGID omits it, the plugin adds it
+ *     anyway); vertical lists have `aria-orientation="vertical"`;
+ *   - keyboard: Tab reaches the active tab only (inactive tabs get
+ *     `tabindex="-1"`), arrow keys move the focus between enabled tabs
+ *     (cyclic), Enter/Space activate the focused tab (manual activation).
+ *     Home/End are not supported by the library;
+ *   - disabled tabs: `.disabled`, `aria-disabled="true"`, `tabindex="-1"`,
+ *     skipped by the arrow keys; their panel stays in the DOM (AGID);
+ *   - icons are decorative; with `icon_only` the label is visually hidden
+ *     text inside the tab;
+ *   - no dropdowns inside tabs (AGID).
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:tab' with {
+ *     id: 'servizio',
+ *     items: [
+ *       { label: 'Descrizione', content: description },
+ *       { label: 'Come fare', content: how_to },
+ *       { label: 'Costi', content: costs, disabled: true },
+ *     ],
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+
+  {% set _id = id|default('') ?: 'tab'|clean_unique_id %}
+  {% set _label = label|default('') %}
+  {% set _items = items|default([]) %}
+  {% set _full_width = full_width ?? ('full_width' in _variant_parts) %}
+  {% set _background = background ?? ('background' in _variant_parts) %}
+  {% set _vertical = vertical ?? ('vertical' in _variant_parts or _background) %}
+  {% set _cards = cards ?? ('cards' in _variant_parts) %}
+  {% set _dark = dark ?? ('dark' in _variant_parts) %}
+  {% set _reverse = reverse ?? ('reverse' in _variant_parts) %}
+  {% set _icon_only = icon_only ?? ('icon_only' in _variant_parts) %}
+  {% set _fade = fade ?? true %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _active_index = null %}
+  {% for _item in _items %}
+    {% if _active_index is null and _item.active|default(false) and not _item.disabled|default(false) %}
+      {% set _active_index = loop.index0 %}
+    {% endif %}
+  {% endfor %}
+  {% if _active_index is null %}
+    {% for _item in _items %}
+      {% if _active_index is null and not _item.disabled|default(false) %}
+        {% set _active_index = loop.index0 %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% set _has_icons = _items|filter(i => i.icon|default({}) is not empty)|length > 0 %}
+
+  {% set _list_classes = [
+    'nav',
+    'nav-tabs',
+    _vertical ? 'nav-tabs-vertical',
+    _vertical and _background ? 'nav-tabs-vertical-background',
+    not _vertical and _full_width ? 'auto',
+    not _vertical and _cards ? 'nav-tabs-cards',
+    not _vertical and _has_icons and not _icon_only ? 'nav-tabs-icon-text',
+    _dark ? 'nav-dark',
+  ]|filter(c => c) %}
+  {% set _list_attributes = create_attribute({
+    class: _list_classes,
+    id: _id ~ '-list',
+    role: 'tablist',
+  }) %}
+  {% if _vertical %}
+    {% set _list_attributes = _list_attributes.setAttribute('aria-orientation', 'vertical') %}
+  {% endif %}
+  {% if _label is not empty %}
+    {% set _list_attributes = _list_attributes.setAttribute('aria-label', _label) %}
+  {% endif %}
+
+  {% if _vertical %}
+    {% set _attributes = _attributes.addClass(['row', _reverse ? 'flex-row-reverse']|filter(c => c)) %}
+  {% elseif _reverse %}
+    {% set _attributes = _attributes.addClass(['d-flex', 'flex-column-reverse']) %}
+  {% endif %}
+
+  {% set _tabs = [] %}
+  {% for _item in _items %}
+    {% set _pane_id = _item.id|default(_id ~ '-' ~ loop.index) %}
+    {% set _tabs = _tabs|merge([_item|merge({
+      _pane_id: _pane_id,
+      _tab_id: _pane_id ~ '-tab',
+      _active: loop.index0 == _active_index,
+      _disabled: _item.disabled|default(false),
+    })]) %}
+  {% endfor %}
+
+  {% set _pane_padding = _vertical ? 'p-3' : 'p-4' %}
+
+  {# Component #}
+  {% set _links %}
+    {% for _tab in _tabs %}
+      {% set _link_attributes = create_attribute({
+        class: [
+          'nav-link',
+          _tab._active ? 'active',
+          _tab._disabled ? 'disabled',
+          _vertical and _icon_only ? 'justify-content-end',
+        ]|filter(c => c),
+        id: _tab._tab_id,
+        'data-bs-toggle': 'tab',
+        href: '#' ~ _tab._pane_id,
+        role: 'tab',
+        'aria-controls': _tab._pane_id,
+        'aria-selected': _tab._active ? 'true' : 'false',
+      }) %}
+      {% if _tab._disabled %}
+        {% set _link_attributes = _link_attributes.setAttribute('aria-disabled', 'true').setAttribute('tabindex', '-1') %}
+      {% endif %}
+      {% set _icon_markup -%}
+        {%- if _tab.icon|default({}) is not empty -%}
+          {%- include 'bootstrap_italia:icon' with _tab.icon|merge({
+            decorative: true,
+            attributes: create_attribute(_tab.icon.attributes|default({})),
+          }) only -%}
+        {%- endif -%}
+      {%- endset %}
+      {% set _text = _icon_only ? '<span class="visually-hidden">' ~ _tab.label|e ~ '</span>' : _tab.label|e %}
+      {% set _link %}
+        <a{{ _link_attributes }}>
+          {%- if _vertical -%}
+            {{ _text|raw }}{{ _icon_markup }}
+          {%- else -%}
+            {{ _icon_markup }}{{ _text|raw }}
+          {%- endif -%}
+        </a>
+      {% endset %}
+      {% if _vertical %}
+        {{ _link }}
+      {% else %}
+        <li class="nav-item" role="presentation">{{ _link }}</li>
+      {% endif %}
+    {% endfor %}
+  {% endset %}
+
+  {% set _panes %}
+    <div class="tab-content" id="{{ _id }}-content">
+      {% for _tab in _tabs %}
+        <div class="{{ ['tab-pane', _pane_padding, _fade ? 'fade', _tab._active and _fade ? 'show', _tab._active ? 'active']|filter(c => c)|join(' ') }}" id="{{ _tab._pane_id }}" role="tabpanel" aria-labelledby="{{ _tab._tab_id }}">
+          {{ _tab.content|default('') }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endset %}
+
+  <div{{ _attributes }}>
+    {% if _vertical %}
+      <div class="col-4 col-md-3">
+        <div{{ _list_attributes }}>{{ _links }}</div>
+      </div>
+      <div class="col-8 col-md-9">{{ _panes }}</div>
+    {% else %}
+      <ul{{ _list_attributes }}>{{ _links }}</ul>
+      {{ _panes }}
+    {% endif %}
+  </div>
+{% endapply %}
