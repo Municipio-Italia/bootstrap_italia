@@ -6,8 +6,9 @@
  * Wrapper whose content sticks to the top of the viewport while the page
  * scrolls. Behaviour comes from the library Sticky plugin
  * (`data-bs-toggle="sticky"`, no component JS): the plugin creates its
- * instances on the first document scroll, so elements added later (AJAX,
- * BigPipe) are picked up as well. While sticky the element gets
+ * instances on document scroll, and the theme behavior
+ * `bootstrap_italia/plugins` also creates them on `Drupal.attachBehaviors()`
+ * (AJAX, BigPipe). While sticky the element gets
  * `bs-is-sticky` (or `bs-is-fixed` inside a `bs-it-sticky-wrapper`
  * placeholder) and an inline `top`; `on.bs.sticky` / `off.bs.sticky` are
  * triggered on the element. With `position: sticky` the element sticks only

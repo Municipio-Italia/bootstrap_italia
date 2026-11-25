@@ -1,0 +1,65 @@
+/**
+ * @file
+ * Initializes the Bootstrap Italia JS plugins on Drupal-attached content.
+ *
+ * Most library plugins use event delegation on `document` (collapse, alert,
+ * chip, dropdown, modal, tab, …) and work on any markup, including content
+ * added later. A few plugins instead look for their elements once: when the
+ * script loads (ProgressDonut, Masonry, NavScroll, VideoPlayer), on window
+ * load (Carousel, ScrollSpy) or on the first scroll (Sticky, HeaderSticky,
+ * BackToTop). Elements added afterwards (AJAX, Views pagers, Layout Builder,
+ * BigPipe) stay inert. AcceptOverlay is not registered by default: it needs
+ * a per-element config (`service`) that a generic call cannot pass.
+ *
+ * This behavior calls `getOrCreateInstance()` for every element matching a
+ * registered selector inside the attached context. It is idempotent: `once()`
+ * skips elements already processed by Drupal, and `getOrCreateInstance()`
+ * reuses an instance the library already created. On detach with the
+ * `unload` trigger the instances are disposed, so replaced markup does not
+ * leave scroll or resize listeners behind.
+ *
+ * Settings (drupalSettings.bootstrapItalia.plugins): map of library plugin
+ * name (a key of `window.bootstrap`) to CSS selector. A falsy selector
+ * disables the plugin.
+ *
+ * A sub-theme can:
+ *   - disable the behavior: `libraries-override: bootstrap_italia/plugins:
+ *     false`;
+ *   - replace this file through libraries-override;
+ *   - add, change or disable plugins with hook_js_settings_alter().
+ */
+((Drupal, drupalSettings, once) => {
+  const onceId = (name) => `bootstrap-italia-${name}`;
+
+  const registry = () => {
+    const bi = window.bootstrap;
+    const plugins = drupalSettings.bootstrapItalia?.plugins ?? {};
+    if (!bi) {
+      return [];
+    }
+    return Object.entries(plugins).filter(
+      ([name, selector]) =>
+        selector && typeof bi[name]?.getOrCreateInstance === 'function',
+    );
+  };
+
+  Drupal.behaviors.bootstrapItaliaPlugins = {
+    attach(context) {
+      registry().forEach(([name, selector]) => {
+        once(onceId(name), selector, context).forEach((element) => {
+          window.bootstrap[name].getOrCreateInstance(element);
+        });
+      });
+    },
+    detach(context, settings, trigger) {
+      if (trigger !== 'unload') {
+        return;
+      }
+      registry().forEach(([name, selector]) => {
+        once.remove(onceId(name), selector, context).forEach((element) => {
+          window.bootstrap[name].getInstance(element)?.dispose();
+        });
+      });
+    },
+  };
+})(Drupal, drupalSettings, once);

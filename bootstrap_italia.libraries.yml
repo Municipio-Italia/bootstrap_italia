@@ -30,3 +30,30 @@ fonts:
           - titillium
           - lora
           - roboto-mono
+
+# Initializes the library plugins that bind to their elements only once (at
+# load, window load or first scroll) on every Drupal.attachBehaviors() call,
+# so they also work on AJAX content. Idempotent. Sub-themes can disable it
+# with `libraries-override: bootstrap_italia/plugins: false` or change the
+# plugin -> selector map in drupalSettings.bootstrapItalia.plugins (a falsy
+# selector disables a plugin).
+plugins:
+  js:
+    js/plugins.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - bootstrap_italia/global
+  drupalSettings:
+    bootstrapItalia:
+      plugins:
+        ProgressDonut: '[data-bs-progress-donut]'
+        Sticky: '[data-bs-toggle="sticky"]'
+        HeaderSticky: '.it-header-sticky [data-bs-toggle="sticky"]'
+        BackToTop: '[data-bs-toggle="backtotop"]'
+        Masonry: '[data-bs-toggle="masonry"]'
+        NavScroll: '[data-bs-navscroll]'
+        Carousel: '[data-bs-carousel-splide]'
+        ScrollSpy: '[data-bs-spy="scroll"]'
+        VideoPlayer: '[data-bs-video]'

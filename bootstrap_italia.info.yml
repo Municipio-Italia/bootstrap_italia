@@ -8,3 +8,4 @@ base theme: false
 libraries:
   - bootstrap_italia/global
   - bootstrap_italia/fonts
+  - bootstrap_italia/plugins

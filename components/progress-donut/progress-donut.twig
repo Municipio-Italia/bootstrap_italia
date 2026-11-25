@@ -5,9 +5,10 @@
  *
  * Circular progress indicator. The arc and the percentage text are drawn by
  * the library ProgressDonut plugin (`data-bs-progress-donut`, progressbar.js);
- * there is no component JS. The plugin creates its instances only once, when
- * the library script runs: a donut added later (AJAX, BigPipe) is not drawn
- * until code calls `bootstrap.ProgressDonut.getOrCreateInstance(element)`.
+ * there is no component JS. The plugin itself creates its instances only
+ * once, when the library script runs; donuts added later (AJAX, BigPipe) are
+ * drawn by the theme behavior `bootstrap_italia/plugins` on
+ * `Drupal.attachBehaviors()`.
  * To change the value at runtime use the instance `set(0..1)`.
  *
  * Refs:

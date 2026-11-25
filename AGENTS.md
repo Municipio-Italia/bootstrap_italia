@@ -148,6 +148,35 @@ Current theme-wide integration:
   (`path`, `titillium: web|sans-pro`, `fonts: [titillium, lora, roboto-mono]`);
   a sub-theme disables it with `bootstrap_italia/fonts: false` or changes the
   settings with `hook_js_settings_alter()`.
+- `bootstrap_italia/plugins` (`js/plugins.js`): one theme behavior,
+  `Drupal.behaviors.bootstrapItaliaPlugins`, that initializes the library
+  plugins on every `Drupal.attachBehaviors()` call, so they also work on
+  content added by AJAX, BigPipe or Layout Builder.
+
+#### Library plugins and Drupal behaviors
+
+- Plugins that use event delegation on `document` (collapse, alert, chip,
+  dropdown, modal, tab, button, …) need nothing: they work on any markup.
+- Plugins that bind to their elements only once (at script load, window load
+  or first scroll) are registered in
+  `drupalSettings.bootstrapItalia.plugins`, a map of plugin name (a key of
+  `window.bootstrap`) to selector. Defaults: `ProgressDonut`, `Sticky`,
+  `HeaderSticky`, `BackToTop`, `Masonry`, `NavScroll`, `Carousel`,
+  `ScrollSpy`, `VideoPlayer`.
+- The behavior is idempotent: `once()` per plugin plus
+  `getOrCreateInstance()`, so it never re-initializes an element the library
+  or a previous attach already initialized. On detach with the `unload`
+  trigger it disposes the instances of the removed markup.
+- Components never ship their own JS for this. A component that relies on a
+  plugin with one-time initialization documents it in its docblock and, if the
+  plugin is not in the default map, the map is extended here (theme level),
+  not in the component.
+- Plugins that need a per-element config which `getOrCreateInstance(element)`
+  cannot derive from data attributes (for example `AcceptOverlay`, which needs
+  `service`) are not registered generically.
+- A sub-theme disables the behavior with `bootstrap_italia/plugins: false`,
+  replaces `js/plugins.js` through `libraries-override`, or adds, changes or
+  disables single plugins (falsy selector) with `hook_js_settings_alter()`.
 
 ## Component System
 
