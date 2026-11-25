@@ -1,0 +1,32 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Affix
+status: experimental
+description: 'Element pinned to the top or bottom edge of the viewport while its container scrolls (affix-top / affix-bottom, CSS sticky positioning, no JS).'
+variants:
+  top:
+    title: 'Top'
+    description: 'Preconfigures position as top (affix-top).'
+  bottom:
+    title: 'Bottom'
+    description: 'Preconfigures position as bottom (affix-bottom).'
+props:
+  type: object
+  properties:
+    position:
+      type: string
+      title: 'Position'
+      description: 'Edge the element is pinned to. Overrides the value derived from variant; defaults to top.'
+      enum: ['top', 'bottom']
+    tag:
+      type: string
+      title: 'Tag'
+      description: 'Root element. Use nav or aside only when the content is that landmark.'
+      enum: ['div', 'nav', 'aside']
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the pinned element.'
+slots:
+  content:
+    title: 'Content'
+    description: 'Content of the pinned element.'

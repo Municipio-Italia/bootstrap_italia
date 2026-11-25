@@ -1,0 +1,62 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Affix component.
+ *
+ * Element pinned to the top (`affix-top`) or bottom (`affix-bottom`) edge of
+ * the viewport while its container is on screen. Pure CSS
+ * (`position: sticky`), no JS: the element stays inside its container and
+ * stops at its edges. The container should carry `affix-parent`
+ * (`position: relative`), as in the AGID examples; it is caller markup, not
+ * part of this component.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/affix/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant    (string): Optional SDC variant `top` or `bottom` deriving
+ *                          `position`.
+ *   - position   (string): `top` (default) or `bottom`.
+ *   - tag        (string): `div` (default), `nav`, `aside`.
+ *   - attributes (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots:
+ *   - content: Content of the pinned element.
+ *
+ * Accessibility:
+ *   - the pinned element must not hide page content, especially on small
+ *     viewports (AGID); keep it short and check that focused elements are
+ *     not covered (WCAG 2.4.11);
+ *   - pinning is visual only: the reading and focus order follow the DOM,
+ *     so place the element where it makes sense in the content order;
+ *   - a landmark `tag` (`nav`, `aside`) needs an accessible name when the
+ *     page has more than one of the same kind (`aria-label` in
+ *     `attributes`).
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   <div class="col-md-3 affix-parent">
+ *     {% include 'bootstrap_italia:affix' with {
+ *       variant: 'top',
+ *       content: toc,
+ *     } only %}
+ *   </div>
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_position = 'bottom' in _variant_parts ? 'bottom' : 'top' %}
+
+  {% set _position = position|default(_variant_position) %}
+  {% set _tag = tag|default('div') %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes.setAttribute('class', ['affix-' ~ _position]|merge(_attributes.class|default([]))) %}
+
+  {# Component #}
+  <{{ _tag }}{{ _attributes }}>{{ content }}</{{ _tag }}>
+{% endapply %}
