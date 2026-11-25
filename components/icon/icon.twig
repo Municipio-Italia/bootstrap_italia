@@ -13,26 +13,30 @@
  *                          to derive internal defaults using the pattern
  *                          `{tone}[__{modifier}]*`. Supported tones:
  *                          `primary`, `secondary`, `success`, `warning`,
- *                          `danger`, `light`, `white`, `disabled`, `inverse`.
+ *                          `danger`, `disabled`, `inverse`.
  *                          Supported modifiers: `xs`, `sm`, `lg`, `xl`.
  *   - name       (string, required): Sprite icon ID, for example `it-arrow-right`.
- *   - label      (string): Accessible text for non-decorative icons. If omitted,
- *                          the component falls back to the icon name.
+ *   - label      (string): Accessible text for non-decorative icons. Ignored when
+ *                          the icon is decorative. If a non-decorative icon
+ *                          has no label, the component falls back to the icon
+ *                          name (known issue, see AGENTS.md).
  *   - align      (string): Optional vertical alignment modifier: `bottom`,
  *                          `middle`, or `top`.
  *   - padded     (bool):   Adds the `icon-padded` utility class. Defaults to `false`.
  *   - size       (string): Optional size modifier: `xs`, `sm`, `lg`, or `xl`.
- *   - color      (string): Optional color modifier such as `primary`,
- *                          `secondary`, `success`, `warning`, `danger`,
- *                          `disabled`, `inverse`, `light`, or `white`.
- *   - src        (string): Path to the SVG sprite file. Defaults to the
- *                          Bootstrap Italia sprite shipped with the theme.
+ *   - color      (string): Optional color modifier: `primary`, `secondary`,
+ *                          `success`, `warning`, `danger`, `disabled`, or
+ *                          `inverse` (the `$icon-colors` map of the library).
+ *   - src        (string): URL of the SVG sprite file. Defaults to the sprite of
+ *                          the Composer-installed library, resolved through
+ *                          `file_url()` so that the site base path and
+ *                          `hook_file_url_alter()` are honoured.
  *   - decorative (bool):   When `true`, the icon is hidden from assistive
- *                          technologies. Defaults to `true`.
- *   - wrapper_attributes (Drupal\Core\Template\Attribute): Attributes applied to
- *                          the outer `<svg>` element.
+ *                          technologies (`aria-hidden`) and `label` is ignored.
+ *                          Defaults to `true` when `label` is empty, `false`
+ *                          when a `label` is given.
  *   - attributes (Drupal\Core\Template\Attribute): Attributes applied to the
- *                          inner `<use>` element.
+ *                          root `<svg>` element.
  *
  * Slots: none.
  *
@@ -63,7 +67,7 @@
   {% set _variant_parts = _variant ? _variant|split('__') : [] %}
   {% set _variant_tone = _variant_parts|length ? _variant_parts|first : '' %}
   {% set _variant_modifiers = _variant_parts|slice(1) %}
-  {% set _variant_color = _variant_tone in ['primary', 'secondary', 'success', 'warning', 'danger', 'light', 'white', 'disabled', 'inverse'] ? _variant_tone : '' %}
+  {% set _variant_color = _variant_tone in ['primary', 'secondary', 'success', 'warning', 'danger', 'disabled', 'inverse'] ? _variant_tone : '' %}
   {% set _variant_size = '' %}
   {% if 'xs' in _variant_modifiers %}
     {% set _variant_size = 'xs' %}
@@ -81,32 +85,33 @@
   {% set _padded = padded ?? false %}
   {% set _size = size|default(_variant_size) %}
   {% set _color = color|default(_variant_color) %}
-  {% set _src = src|default('/libraries/italia.bootstrap-italia/svg/sprites.svg') %}
-  {% set _decorative = decorative ?? true %}
-  {% set _wrapper_attributes = wrapper_attributes|default(create_attribute()) %}
+  {% set _src = src|default(file_url('libraries/italia.bootstrap-italia/svg/sprites.svg')) %}
+  {% set _decorative = decorative ?? (_label is empty) %}
   {% set _attributes = attributes|default(create_attribute()) %}
 
   {# Accessibility settings #}
-  {% if not _decorative and _label is empty %}
+  {% if _decorative %}
+    {% set _label = '' %}
+  {% elseif _label is empty %}
     {# Set fallback label #}
     {% set _label = _name %}
   {% endif %}
 
   {% if _label is not empty %}
     {% set _label_id = _name ~ '--label-' ~ random() %}
-    {% set _wrapper_attributes = _wrapper_attributes
+    {% set _attributes = _attributes
       .setAttribute('role', 'img')
       .setAttribute('aria-labelledby', _label_id)
     %}
   {% else %}
-    {% set _wrapper_attributes = _wrapper_attributes
+    {% set _attributes = _attributes
       .setAttribute('role', 'presentation')
       .setAttribute('aria-hidden', 'true')
     %}
   {% endif %}
 
   {# Configuration #}
-  {% set _wrapper_classes = [
+  {% set _classes = [
     'icon',
     _align ? 'align-' ~ _align,
     _padded ? 'icon-padded',
@@ -114,27 +119,24 @@
     _color ? 'icon-' ~ _color,
   ] %}
 
-  {% set _wrapper_attributes = _wrapper_attributes.setAttribute(
+  {% set _attributes = _attributes.setAttribute(
     'class',
-    _wrapper_classes|merge(_wrapper_attributes.class|default([]))
+    _classes|merge(_attributes.class|default([]))
   ) %}
 
   {% if _has_fallback_name %}
-    {% set _wrapper_attributes = _wrapper_attributes
+    {% set _attributes = _attributes
       .setAttribute('data-missing-icon-name', 'true')
     %}
   {% endif %}
 
-  {% set _attributes = _attributes
-    .setAttribute('href', _src ~ '#' ~ _name)
-    .setAttribute('xlink:href', _src ~ '#' ~ _name)
-  %}
+  {% set _href = _src ~ '#' ~ _name %}
 
   {# Component #}
-  <svg{{ _wrapper_attributes }}>
+  <svg{{ _attributes }}>
     {% if _label is not empty %}
       <title id="{{ _label_id }}">{{ _label }}</title>
     {% endif %}
-    <use{{ _attributes }}></use>
+    <use href="{{ _href }}" xlink:href="{{ _href }}"></use>
   </svg>
 {% endapply %}

@@ -603,7 +603,7 @@ Rules:
 - in `*.stories.twig`, always pass `create_attribute()` explicitly for any prop
   typed as `Drupal\Core\Template\Attribute`, even when the component already
   defaults it internally
-- for `icon`, this applies to both `attributes` and `wrapper_attributes`
+- for `icon`, this applies to `attributes` (applied to the root `<svg>`)
 - for nested components rendered inside stories, pass explicit
   `create_attribute()` values to the nested component too
 - if a story embeds a component that in turn renders nested components with

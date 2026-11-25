@@ -15,7 +15,7 @@ bootstrap_italia_sprite:
     color:
       title: 'Color'
       type: 'string'
-      enum: ['', 'primary', 'secondary', 'success', 'warning', 'danger', 'light', 'white', 'disabled', 'inverse']
+      enum: ['', 'primary', 'secondary', 'success', 'warning', 'danger', 'disabled', 'inverse']
       default: ''
     align:
       title: 'Vertical alignment'

@@ -68,7 +68,7 @@
  *         {% include 'bootstrap_italia:icon' with {
  *           name: 'it-warning-circle',
  *           label: 'warning',
- *           wrapper_attributes: create_attribute({'class': ['alert-icon']}),
+ *           attributes: create_attribute({'class': ['alert-icon']}),
  *         } only %}
  *         {{ content }}
  *       </p>
@@ -82,7 +82,7 @@
  *     icon: {
  *       name: 'it-info-circle',
  *       label: 'This is an information',
- *       wrapper_attributes: create_attribute({'class': ['alert-icon']}),
+ *       attributes: create_attribute({'class': ['alert-icon']}),
  *     },
  *     content: 'This is an informational alert.',
  *   } only %}
@@ -142,8 +142,7 @@
     {% set _icon = {
       name: _default_icon_maps[_color],
       color: _color,
-      wrapper_attributes: create_attribute().addClass(['alert-icon']),
-      attributes: create_attribute(),
+      attributes: create_attribute().addClass(['alert-icon']),
     } %}
   {% endif %}
 
@@ -153,7 +152,6 @@
       <p class="mb-0">
         {% if _icon is not empty %}
           {% include 'bootstrap_italia:icon' with _icon|merge({
-            wrapper_attributes: _icon.wrapper_attributes|default(create_attribute()),
             attributes: _icon.attributes|default(create_attribute()),
           }) only %}
         {% endif %}
@@ -165,7 +163,6 @@
         {% include 'bootstrap_italia:icon' with {
           name: 'it-close',
           decorative: true,
-          wrapper_attributes: create_attribute(),
           attributes: create_attribute(),
         } only %}
       </button>

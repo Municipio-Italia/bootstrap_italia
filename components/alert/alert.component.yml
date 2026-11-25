@@ -97,8 +97,6 @@ props:
             - success
             - warning
             - danger
-            - light
-            - white
             - disabled
             - inverse
         src:
@@ -107,12 +105,10 @@ props:
         decorative:
           type: boolean
           title: 'Decorative icon'
-        wrapper_attributes:
-          type: object
-          title: 'SVG attributes'
         attributes:
           type: object
-          title: 'Use attributes'
+          title: 'HTML attributes'
+          description: 'Drupal Attribute object forwarded to the nested icon `<svg>` element.'
       required:
         - name
     default_icon:

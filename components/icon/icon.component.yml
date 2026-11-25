@@ -21,12 +21,6 @@ variants:
   danger:
     title: 'Danger'
     description: 'Preconfigures the icon color as danger.'
-  light:
-    title: 'Light'
-    description: 'Preconfigures the icon color as light.'
-  white:
-    title: 'White'
-    description: 'Preconfigures the icon color as white.'
   disabled:
     title: 'Disabled'
     description: 'Preconfigures the icon color as disabled.'
@@ -48,12 +42,6 @@ variants:
   danger__xs:
     title: 'Danger extra small'
     description: 'Preconfigures the icon color as danger and the size as xs.'
-  light__xs:
-    title: 'Light extra small'
-    description: 'Preconfigures the icon color as light and the size as xs.'
-  white__xs:
-    title: 'White extra small'
-    description: 'Preconfigures the icon color as white and the size as xs.'
   disabled__xs:
     title: 'Disabled extra small'
     description: 'Preconfigures the icon color as disabled and the size as xs.'
@@ -75,12 +63,6 @@ variants:
   danger__sm:
     title: 'Danger small'
     description: 'Preconfigures the icon color as danger and the size as sm.'
-  light__sm:
-    title: 'Light small'
-    description: 'Preconfigures the icon color as light and the size as sm.'
-  white__sm:
-    title: 'White small'
-    description: 'Preconfigures the icon color as white and the size as sm.'
   disabled__sm:
     title: 'Disabled small'
     description: 'Preconfigures the icon color as disabled and the size as sm.'
@@ -102,12 +84,6 @@ variants:
   danger__lg:
     title: 'Danger large'
     description: 'Preconfigures the icon color as danger and the size as lg.'
-  light__lg:
-    title: 'Light large'
-    description: 'Preconfigures the icon color as light and the size as lg.'
-  white__lg:
-    title: 'White large'
-    description: 'Preconfigures the icon color as white and the size as lg.'
   disabled__lg:
     title: 'Disabled large'
     description: 'Preconfigures the icon color as disabled and the size as lg.'
@@ -129,12 +105,6 @@ variants:
   danger__xl:
     title: 'Danger extra large'
     description: 'Preconfigures the icon color as danger and the size as xl.'
-  light__xl:
-    title: 'Light extra large'
-    description: 'Preconfigures the icon color as light and the size as xl.'
-  white__xl:
-    title: 'White extra large'
-    description: 'Preconfigures the icon color as white and the size as xl.'
   disabled__xl:
     title: 'Disabled extra large'
     description: 'Preconfigures the icon color as disabled and the size as xl.'
@@ -151,7 +121,7 @@ props:
     label:
       type: string
       title: 'Accessible label'
-      description: 'Accessible text for non-decorative icons. If omitted, the component falls back to the icon name.'
+      description: 'Accessible text for non-decorative icons. Ignored when the icon is decorative. If a non-decorative icon has no label, the component falls back to the icon name.'
     align:
       type: string
       title: 'Vertical alignment'
@@ -178,7 +148,7 @@ props:
     color:
       type: string
       title: 'Color'
-      description: 'Optional color modifier such as `primary`, `secondary`, `success`, `warning`, `danger`, `light`, `white`, `disabled`, or `inverse`.'
+      description: 'Optional color modifier from the library `$icon-colors` map: `primary`, `secondary`, `success`, `warning`, `danger`, `disabled`, or `inverse`.'
       enum:
         - ''
         - primary
@@ -186,25 +156,19 @@ props:
         - success
         - warning
         - danger
-        - light
-        - white
         - disabled
         - inverse
     src:
       type: string
-      title: 'Sprite path'
-      description: 'Path to the SVG sprite file. Defaults to the Bootstrap Italia sprite shipped with the theme.'
+      title: 'Sprite URL'
+      description: 'URL of the SVG sprite file. Defaults to the sprite of the Composer-installed library, resolved through `file_url()` (base path aware).'
     decorative:
       type: boolean
       title: 'Decorative icon'
-      description: 'When `true`, the icon is hidden from assistive technologies.'
-    wrapper_attributes:
-      type: Drupal\Core\Template\Attribute
-      title: 'SVG attributes'
-      description: 'Drupal Attribute object applied to the outer `<svg>` element.'
+      description: 'When `true`, the icon is hidden from assistive technologies and `label` is ignored. Defaults to `true` when `label` is empty and to `false` when a `label` is given.'
     attributes:
       type: Drupal\Core\Template\Attribute
-      title: 'Use attributes'
-      description: 'Drupal Attribute object applied to the inner `<use>` element.'
+      title: 'HTML attributes'
+      description: 'Drupal Attribute object applied to the root `<svg>` element. The base `.icon` class is always added automatically.'
   required:
     - name

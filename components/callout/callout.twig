@@ -124,7 +124,6 @@
         {% include 'bootstrap_italia:icon' with icon|merge({
           label: '',
           decorative: true,
-          wrapper_attributes: icon.wrapper_attributes|default(create_attribute()),
           attributes: icon.attributes|default(create_attribute()),
         }) only %}
         {% if _icon_label %}<span class="visually-hidden">{{ _icon_label }}</span>{% endif %}
@@ -174,7 +173,6 @@
           {% include 'bootstrap_italia:icon' with icon|merge({
             label: '',
             decorative: true,
-            wrapper_attributes: icon.wrapper_attributes|default(create_attribute()),
             attributes: icon.attributes|default(create_attribute()),
           }) only %}
           {% if _icon_label %}<span class="visually-hidden">{{ _icon_label }}</span>{% endif %}
