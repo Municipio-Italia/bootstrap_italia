@@ -1,0 +1,64 @@
+{% stories steppers with { title: 'Bootstrap Italia/Components/Steppers' } %}
+
+  {% story text with { name: '1. Testo, indice testuale, barra di avanzamento' } %}
+    {% include 'bootstrap_italia:steppers' with {
+      progress: 'bar',
+      steps: [
+        { label: 'Dati personali', state: 'confirmed' },
+        { label: 'Indirizzo', state: 'active' },
+        { label: 'Contatti' },
+        { label: 'Allegati' },
+        { label: 'Pagamento' },
+        { label: 'Riepilogo' },
+      ],
+      content: 'Contenuto dello step Indirizzo',
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story icons with { name: '2. Icone, punti, salvataggio' } %}
+    {% include 'bootstrap_italia:steppers' with {
+      progress: 'dots',
+      steps: [
+        { label: 'Data', state: 'confirmed', icon: { name: 'it-calendar' } },
+        { label: 'Accesso', state: 'active', icon: { name: 'it-lock' } },
+        { label: 'Impostazioni', icon: { name: 'it-settings' } },
+      ],
+      save: {},
+      content: 'Contenuto dello step Accesso',
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story numbered with { name: '3. Numerati, indice numerico, primo step attivo' } %}
+    {% include 'bootstrap_italia:steppers' with {
+      numbered: true,
+      index: 'numbers',
+      confirm_label: '',
+      steps: [
+        { label: 'Richiesta', state: 'active' },
+        { label: 'Verifica' },
+        { label: 'Invio' },
+        { label: 'Esito' },
+      ],
+      content: 'Contenuto dello step Richiesta',
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story dark with { name: '4. Scuro, numerati' } %}
+    {% set _content %}<p class="text-white mb-0">Contenuto dello step Verifica</p>{% endset %}
+    {% include 'bootstrap_italia:steppers' with {
+      variant: 'dark',
+      numbered: true,
+      steps: [
+        { label: 'Richiesta', state: 'confirmed' },
+        { label: 'Verifica', state: 'active' },
+        { label: 'Invio' },
+      ],
+      content: _content,
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+{% endstories %}

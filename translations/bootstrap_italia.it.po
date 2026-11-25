@@ -159,3 +159,51 @@ msgstr "cookies"
 msgctxt "Bootstrap Italia cookiebar"
 msgid "the cookies"
 msgstr "i cookies"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Back"
+msgstr "Indietro"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Next"
+msgstr "Avanti"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Confirm"
+msgstr "Conferma"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Steps navigation"
+msgstr "Navigazione tra gli step"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Confirmed"
+msgstr "Confermato"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Active"
+msgstr "Attivo"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Step"
+msgstr "Step"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Step @current of @total"
+msgstr "Step @current di @total"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Step @current of @total - Confirmed"
+msgstr "Step @current di @total - Confermato"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Do you want to save your progress?"
+msgstr "Vuoi salvare il progresso?"
+
+msgctxt "Bootstrap Italia steppers"
+msgid "You can resume the flow from this point on."
+msgstr "Potrai riprendere il flusso da questo punto in poi."
+
+msgctxt "Bootstrap Italia steppers"
+msgid "Save"
+msgstr "Salva"

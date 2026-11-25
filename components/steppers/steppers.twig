@@ -1,0 +1,247 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Steppers component.
+ *
+ * `div.steppers(.bg-dark) > div.steppers-header > (ul[role=list] > li
+ * (.confirmed | .active)) + span.steppers-index[aria-hidden]`, then
+ * `div.steppers-content[aria-live=polite]`, `nav.steppers-nav` (back,
+ * progress bar or dots, next, confirm) and an optional `div.steppers-save`.
+ * Below 992px the library CSS shows only the active step, the index and the
+ * progress indicator. CSS only: the library has no steppers plugin, so moving
+ * between steps (classes, content, buttons) is up to the caller; hook your
+ * script on `.steppers-btn-prev`, `.steppers-btn-next`,
+ * `.steppers-btn-confirm`.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/steppers/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant          (string): `dark`.
+ *   - steps            (array, required): `{ label, state, icon }`, state
+ *                                `confirmed`, `active` or empty; `icon` is a
+ *                                decorative icon context (ignored when
+ *                                `numbered`).
+ *   - numbered         (bool): `span.steppers-number` before each label.
+ *   - index            (string): mobile index `text` (default, "2/6"),
+ *                                `numbers` or empty.
+ *   - progress         (string): `bar`, `dots` or empty (default).
+ *   - navigation       (bool): renders the nav, default true.
+ *   - prev_label       (string): default translated "Back"; empty = none.
+ *   - next_label       (string): default translated "Next"; empty = none.
+ *   - confirm_label    (string): default translated "Confirm"; empty = none.
+ *                                Shown from 992px only (AGID).
+ *   - navigation_label (string): aria-label of the nav, default translated
+ *                                "Steps navigation".
+ *   - save             (object): `{ title, text, label }`, renders the save
+ *                                box (AGID texts by default).
+ *   - dark             (bool): `bg-dark`.
+ *   - attributes       (Attribute): attributes of `div.steppers`.
+ *
+ * Slots:
+ *   - content: content of the current step. Its text color is the
+ *              caller's (with `dark` use e.g. `text-white`).
+ *
+ * Accessibility:
+ *   - the header list has `role="list"` (list semantics in Safari/VoiceOver);
+ *   - confirmed and active steps carry the hidden texts "Confermato" and
+ *     "Attivo"; numbers are prefixed by a hidden "Step ";
+ *   - step icons and checks are decorative (`aria-hidden`);
+ *   - the mobile index is `aria-hidden`: the dots carry hidden texts
+ *     "Step N di M( - Confermato)" instead;
+ *   - `steppers-content` is `aria-live="polite"`, so content swapped by the
+ *     caller (AJAX, SPA) is announced;
+ *   - the back button is disabled when the first step is the active one.
+ *
+ * AGID deviations:
+ *   - `nav.steppers-nav` has an `aria-label` (two unnamed `nav` landmarks
+ *     would be indistinguishable);
+ *   - the progress bar has an `aria-label` (translated "Progress"), which the
+ *     AGID example omits but ARIA requires for `role="progressbar"`;
+ *   - the button icons are decorative (`aria-hidden`), the AGID example
+ *     leaves them exposed next to the visible label;
+ *   - the dots get `d-lg-none`: in the beta.9 CSS the later
+ *     `.steppers-nav .steppers-dots{display:flex}` overrides the rule that
+ *     hides them from 992px, so without it they also show on desktop;
+ *   - the confirm button gets `d-none d-lg-block`: the library never hides it
+ *     below 992px, while the AGID mobile example has only back and next (the
+ *     library itself sets `display:block` from 992px);
+ *   - in the dark variant the hidden texts keep the same order as the light
+ *     one ("Confermato", "Step N").
+ *
+ * Classes without rules in v3.0.0-beta.9 CSS, kept as AGID markup (hooks for
+ * the caller's script): `steppers-content`, `steppers-btn-prev`,
+ * `steppers-btn-next`, `border-subtle`.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:steppers' with {
+ *     numbered: true,
+ *     progress: 'dots',
+ *     steps: [
+ *       { label: 'Dati personali', state: 'confirmed' },
+ *       { label: 'Indirizzo', state: 'active' },
+ *       { label: 'Riepilogo' },
+ *     ],
+ *     content: 'Contenuto dello step',
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+
+  {% set _steps = steps|default([]) %}
+  {% set _numbered = numbered ?? false %}
+  {% set _index = index ?? 'text' %}
+  {% set _progress = progress ?? '' %}
+  {% set _navigation = navigation ?? true %}
+  {% set _prev_label = prev_label ?? ('Back'|t({}, {'context': 'Bootstrap Italia steppers'})) %}
+  {% set _next_label = next_label ?? ('Next'|t({}, {'context': 'Bootstrap Italia steppers'})) %}
+  {% set _confirm_label = confirm_label ?? ('Confirm'|t({}, {'context': 'Bootstrap Italia steppers'})) %}
+  {% set _navigation_label = navigation_label|default('Steps navigation'|t({}, {'context': 'Bootstrap Italia steppers'})) %}
+  {% set _dark = dark ?? ('dark' in _variant_parts) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _total = _steps|length %}
+  {% set _active = 0 %}
+  {% for step in _steps %}
+    {% if _active == 0 and (step.state ?? '') == 'active' %}
+      {% set _active = loop.index %}
+    {% endif %}
+  {% endfor %}
+  {% set _attributes = _attributes.setAttribute('class', [
+    'steppers',
+    _dark ? 'bg-dark',
+  ]|filter(c => c)|merge(_attributes.class|default([]))) %}
+  {% set _confirmed_text = 'Confirmed'|t({}, {'context': 'Bootstrap Italia steppers'}) %}
+  {% set _active_text = 'Active'|t({}, {'context': 'Bootstrap Italia steppers'}) %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    <div class="steppers-header">
+      <ul role="list">
+        {% for step in _steps %}
+          {% set _state = step.state ?? '' %}
+          <li{% if _state in ['confirmed', 'active'] %} class="{{ _state }}"{% endif %}>
+            {% if _numbered %}
+              <span class="steppers-number">
+                {% if _state == 'confirmed' %}
+                  {% include 'bootstrap_italia:icon' with {
+                    name: 'it-check',
+                    attributes: create_attribute({class: ['steppers-success']}),
+                  } only %}
+                  <span class="visually-hidden">{{ _confirmed_text }}</span>
+                {% else %}
+                  <span class="visually-hidden">{{ 'Step'|t({}, {'context': 'Bootstrap Italia steppers'}) }} </span>{{ loop.index -}}
+                {% endif %}
+              </span>
+            {% elseif step.icon.name is defined and step.icon.name is not empty %}
+              {% include 'bootstrap_italia:icon' with {
+                name: step.icon.name,
+                attributes: create_attribute(step.icon.attributes|default({})),
+              } only %}
+            {% endif %}
+            {{ step.label }}
+            {% if _state == 'confirmed' and not _numbered %}
+              {% include 'bootstrap_italia:icon' with {
+                name: 'it-check',
+                attributes: create_attribute({class: ['steppers-success']}),
+              } only %}
+              <span class="visually-hidden">{{ _confirmed_text }}</span>
+            {% elseif _state == 'active' %}
+              <span class="visually-hidden">{{ _active_text }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      {% if _index == 'text' and _active > 0 %}
+        <span class="steppers-index" aria-hidden="true">{{ _active }}/{{ _total }}</span>
+      {% elseif _index == 'numbers' %}
+        <span class="steppers-index" aria-hidden="true">
+          {% for step in _steps %}
+            <span{% if loop.index == _active %} class="active"{% endif %}>{{ loop.index }}</span>
+          {% endfor %}
+        </span>
+      {% endif %}
+    </div>
+
+    <div class="steppers-content" aria-live="polite">
+      {{ content }}
+    </div>
+
+    {% if _navigation %}
+      <nav class="steppers-nav" aria-label="{{ _navigation_label }}">
+        {% if _prev_label is not empty %}
+          <button type="button" class="btn btn-icon btn-outline-primary btn-sm steppers-btn-prev"{{ _active == 1 ? ' disabled' }}>
+            {% include 'bootstrap_italia:icon' with {
+              name: 'it-chevron-left',
+              size: 'sm',
+              color: _dark ? 'inverse' : 'primary',
+            } only %}
+            {{ _prev_label }}
+          </button>
+        {% endif %}
+
+        {% if _progress == 'bar' %}
+          <div class="steppers-progress">
+            {% include 'bootstrap_italia:progress-bar' with {
+              value: _total > 0 ? (_active * 100 / _total)|round : 0,
+              label: 'Progress'|t({}, {'context': 'Bootstrap Italia progress bar label'}),
+              attributes: create_attribute(),
+            } only %}
+          </div>
+        {% elseif _progress == 'dots' %}
+          <ul class="steppers-dots d-lg-none" role="list">
+            {% for step in _steps %}
+              {% set _done = (step.state ?? '') == 'confirmed' %}
+              <li{% if _done %} class="done"{% endif %}>
+                <span class="visually-hidden">
+                  {% if _done %}
+                    {{ 'Step @current of @total - Confirmed'|t({'@current': loop.index, '@total': _total}, {'context': 'Bootstrap Italia steppers'}) }}
+                  {% else %}
+                    {{ 'Step @current of @total'|t({'@current': loop.index, '@total': _total}, {'context': 'Bootstrap Italia steppers'}) }}
+                  {% endif %}
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if _next_label is not empty %}
+          <button type="button" class="btn btn-icon {{ _dark ? 'btn-outline-primary' : 'btn-primary' }} btn-sm steppers-btn-next">
+            {{ _next_label }}
+            {% include 'bootstrap_italia:icon' with {
+              name: 'it-chevron-right',
+              size: 'sm',
+              color: 'inverse',
+            } only %}
+          </button>
+        {% endif %}
+
+        {% if _confirm_label is not empty %}
+          <button type="button" class="btn btn-icon btn-primary btn-sm steppers-btn-confirm d-none d-lg-block">{{ _confirm_label }}</button>
+        {% endif %}
+      </nav>
+    {% endif %}
+
+    {% if save is defined and save is iterable %}
+      <div class="steppers-save d-flex border-top border-subtle pt-3 mt-2">
+        <div class="text-lg-end mb-2 mb-lg-0 me-lg-3">
+          <p class="text-muted mb-0 small"><strong>{{ save.title|default('Do you want to save your progress?'|t({}, {'context': 'Bootstrap Italia steppers'})) }}</strong></p>
+          <p class="text-muted mb-0 small">{{ save.text|default('You can resume the flow from this point on.'|t({}, {'context': 'Bootstrap Italia steppers'})) }}</p>
+        </div>
+        {% include 'bootstrap_italia:button' with {
+          label: save.label|default('Save'|t({}, {'context': 'Bootstrap Italia steppers'})),
+          color: 'secondary',
+          outline: true,
+          size: 'sm',
+          attributes: create_attribute(),
+        } only %}
+      </div>
+    {% endif %}
+  </div>
+{% endapply %}

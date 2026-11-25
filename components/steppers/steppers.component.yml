@@ -1,0 +1,108 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Steppers
+status: experimental
+description: 'AGID steppers: `div.steppers` with a header of steps (text, icon or number; confirmed, active or pending), mobile index, content region, navigation (back, next, confirm) with optional progress bar or dots, and an optional save box. CSS only: changing step is up to the caller.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/steppers/"
+variants:
+  dark:
+    title: 'Dark'
+    description: 'Preconfigures the dark background (`bg-dark`).'
+props:
+  type: object
+  properties:
+    steps:
+      type: array
+      title: 'Steps'
+      description: 'Steps in order. At most one should be `active`.'
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+            title: 'Label'
+          state:
+            type: string
+            title: 'State'
+            description: '`confirmed`, `active` or empty (pending).'
+            enum:
+              - ''
+              - confirmed
+              - active
+          icon:
+            type: object
+            title: 'Icon'
+            description: 'Decorative icon shown before the label (context passed to `bootstrap_italia:icon`, e.g. `{ name: "it-calendar" }`). Ignored when `numbered` is true.'
+            properties:
+              name:
+                type: string
+              attributes:
+                type: object
+                description: 'Plain attribute map applied to the `<svg>`, converted with create_attribute().'
+        required:
+          - label
+    numbered:
+      type: boolean
+      title: 'Numbered'
+      description: 'Shows the step number (`steppers-number`) before each label; confirmed steps show a check.'
+    index:
+      type: string
+      title: 'Mobile index'
+      description: 'Index shown below 992px, where only the active step is visible: `text` ("2/6", default), `numbers` (one number per step) or empty (none; then use `progress` dots or bar).'
+      enum:
+        - ''
+        - text
+        - numbers
+    progress:
+      type: string
+      title: 'Progress indicator'
+      description: 'Indicator between the navigation buttons, shown below 992px: `bar`, `dots` or empty (default).'
+      enum:
+        - ''
+        - bar
+        - dots
+    navigation:
+      type: boolean
+      title: 'Navigation'
+      description: 'Renders `nav.steppers-nav` with the buttons. Default: true.'
+    prev_label:
+      type: string
+      title: 'Back label'
+      description: 'Default translated "Back" ("Indietro"). Empty: no back button.'
+    next_label:
+      type: string
+      title: 'Next label'
+      description: 'Default translated "Next" ("Avanti"). Empty: no next button.'
+    confirm_label:
+      type: string
+      title: 'Confirm label'
+      description: 'Label of the confirm button (`steppers-btn-confirm`), shown from 992px only as in AGID. Default translated "Confirm" ("Conferma"). Empty: no confirm button.'
+    navigation_label:
+      type: string
+      title: 'Navigation label'
+      description: 'aria-label of `nav.steppers-nav`. Default translated "Steps navigation".'
+    save:
+      type: object
+      title: 'Save box'
+      description: 'When given, renders `div.steppers-save` after the navigation. All keys optional, with translated AGID defaults.'
+      properties:
+        title:
+          type: string
+        text:
+          type: string
+        label:
+          type: string
+    dark:
+      type: boolean
+      title: 'Dark'
+      description: 'Dark background (`bg-dark`): outline next button and inverse icons.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to `div.steppers`.'
+  required:
+    - steps
+slots:
+  content:
+    title: 'Content'
+    description: 'Content of the current step, inside `div.steppers-content[aria-live=polite]`.'
