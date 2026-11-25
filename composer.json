@@ -2,7 +2,7 @@
     "name": "drupal/bootstrap_italia",
     "description": "A Drupal theme which implements the Italia Design System",
     "type": "drupal-theme",
-    "license": "GPL-2.0-only",
+    "license": "GPL-2.0-or-later",
     "homepage": "https://www.drupal.org/project/bootstrap_italia",
     "authors": [
         {

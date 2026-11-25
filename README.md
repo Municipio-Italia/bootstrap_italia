@@ -90,10 +90,11 @@ Questo repository è un fork di
 (curato dal progetto Drupal), mantenuto da Municipio Italia per le esigenze
 dei siti comunali.
 
-- **Licenza:** GNU General Public License v2.0. Il testo della licenza non è
-  nel repository: lo aggiunge drupal.org in fase di pacchettizzazione.
-  Il codice deriva da un progetto GPL-2.0: il fork resta GPL-2.0 e non può
-  essere ricondotto a un'altra licenza.
+- **Licenza:** GNU General Public License, versione 2 o successiva
+  (`GPL-2.0-or-later`), come tutto il codice ospitato su drupal.org. Il testo
+  della licenza non è nel repository: lo aggiunge drupal.org in fase di
+  pacchettizzazione. Il fork resta `GPL-2.0-or-later` e non può essere
+  ricondotto a un'altra licenza.
 - **Upstream:** il remote `upstream` punta al repository canonico su
   Drupalcode. La sincronizzazione avviene **solo in fetch**; il push verso
   `upstream` è disabilitato per evitare invii accidentali.
