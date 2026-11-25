@@ -1,0 +1,91 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Chip
+status: experimental
+description: 'Compact label with optional leading icon or avatar and optional dismiss button. Renders an <a> when url is set.'
+variants:
+  primary:
+    title: 'Primary'
+    description: 'Preconfigures color as primary.'
+  secondary:
+    title: 'Secondary'
+    description: 'Preconfigures color as secondary.'
+  success:
+    title: 'Success'
+    description: 'Preconfigures color as success.'
+  warning:
+    title: 'Warning'
+    description: 'Preconfigures color as warning.'
+  danger:
+    title: 'Danger'
+    description: 'Preconfigures color as danger.'
+  primary__lg:
+    title: 'Primary large'
+    description: 'Preconfigures color as primary and size as lg.'
+  secondary__lg:
+    title: 'Secondary large'
+    description: 'Preconfigures color as secondary and size as lg.'
+  success__lg:
+    title: 'Success large'
+    description: 'Preconfigures color as success and size as lg.'
+  warning__lg:
+    title: 'Warning large'
+    description: 'Preconfigures color as warning and size as lg.'
+  danger__lg:
+    title: 'Danger large'
+    description: 'Preconfigures color as danger and size as lg.'
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: 'Label'
+      description: 'Visible text of the chip.'
+    url:
+      type: string
+      title: 'URL'
+      description: 'When set, the chip is rendered as a link. A link chip cannot be dismissible.'
+    color:
+      type: string
+      title: 'Color'
+      description: 'Color modifier. Overrides the value derived from variant.'
+      enum: ['', 'primary', 'secondary', 'success', 'warning', 'danger']
+    size:
+      type: string
+      title: 'Size'
+      description: 'Empty for the default size, lg for the large chip. Overrides the value derived from variant.'
+      enum: ['', 'lg']
+    disabled:
+      type: boolean
+      title: 'Disabled'
+      description: 'Renders the disabled chip (chip-disabled); the dismiss button stays focusable but is marked aria-disabled.'
+    icon:
+      type: object
+      title: 'Icon'
+      description: 'Leading decorative icon forwarded to bootstrap_italia:icon. Ignored when avatar is set.'
+      properties:
+        name:
+          type: string
+        color:
+          type: string
+        attributes:
+          type: object
+      required:
+        - name
+    avatar:
+      type: object
+      title: 'Avatar'
+      description: 'Leading avatar forwarded to bootstrap_italia:avatar (size defaults to xs).'
+    dismissible:
+      type: boolean
+      title: 'Dismissible'
+      description: 'Adds a dismiss button (data-bs-dismiss="chip"). Ignored on link chips.'
+    dismiss_label:
+      type: string
+      title: 'Dismiss label'
+      description: 'Visually hidden name of the dismiss button. Defaults to a translated "Remove label" (disabled: "Remove label, unavailable: disabled chip").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root .chip element.'
+  required:
+    - label

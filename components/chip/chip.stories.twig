@@ -1,0 +1,35 @@
+{% stories chip with { title: 'Bootstrap Italia/Components/Chip' } %}
+
+  {% story default with { name: '1. Default and large' } %}
+    {% include 'bootstrap_italia:chip' with { label: 'Etichetta' } only %}
+    {% include 'bootstrap_italia:chip' with { label: 'Etichetta', size: 'lg' } only %}
+  {% endstory %}
+
+  {% story colors with { name: '2. Colors (variants)' } %}
+    {% for tone in ['primary', 'secondary', 'success', 'warning', 'danger'] %}
+      {% include 'bootstrap_italia:chip' with { label: 'Etichetta', variant: tone } only %}
+    {% endfor %}
+  {% endstory %}
+
+  {% story leading with { name: '3. Icon and avatar' } %}
+    {% include 'bootstrap_italia:chip' with { label: 'GitHub', icon: { name: 'it-github' } } only %}
+    {% include 'bootstrap_italia:chip' with { label: 'Mario Rossi', size: 'lg', avatar: { image: { src: 'https://picsum.photos/48/48?image=1012' }, size: 'sm' } } only %}
+  {% endstory %}
+
+  {% story dismissible with { name: '4. Dismissible' } %}
+    {% include 'bootstrap_italia:chip' with { label: 'Roma', dismissible: true, dismiss_label: 'Rimuovi filtro Roma' } only %}
+    {% include 'bootstrap_italia:chip' with { label: 'Milano', variant: 'primary__lg', dismissible: true } only %}
+  {% endstory %}
+
+  {% story disabled with { name: '5. Disabled' } %}
+    {% include 'bootstrap_italia:chip' with { label: 'Etichetta', disabled: true, dismissible: true } only %}
+    {% include 'bootstrap_italia:chip' with { label: 'Link disabilitato', url: '#', disabled: true } only %}
+  {% endstory %}
+
+  {% story link with { name: '6. Link' } %}
+    {% for tone in ['', 'primary', 'success'] %}
+      {% include 'bootstrap_italia:chip' with { label: 'Vai alla sezione', url: '#', color: tone } only %}
+    {% endfor %}
+  {% endstory %}
+
+{% endstories %}
