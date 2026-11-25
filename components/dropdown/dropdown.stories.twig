@@ -1,0 +1,67 @@
+{% stories dropdown with { title: 'Bootstrap Italia/Components/Dropdown' } %}
+
+  {% story default with { name: '1. Base (stati, divider)' } %}
+    {% include 'bootstrap_italia:dropdown' with {
+      label: 'Apri dropdown',
+      id: 'dd-base',
+      items: [
+        { label: 'Azione 1', url: '#', active: true, attributes: { id: 'dd-base-1' } },
+        { label: 'Azione 2', url: '#', attributes: { id: 'dd-base-2' } },
+        { label: 'Azione 3 disabilitata', url: '#', disabled: true },
+        { divider: true },
+        { label: 'Azione (button)', attributes: { id: 'dd-base-4' } },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story heading with { name: '2. Intestazione, icone, voci large' } %}
+    {% include 'bootstrap_italia:dropdown' with {
+      label: 'Con intestazione',
+      id: 'dd-heading',
+      heading: 'Intestazione',
+      items: [
+        { label: 'Icona a sinistra', url: '#', icon: { name: 'it-star-full' }, icon_position: 'before' },
+        { label: 'Icona a destra', url: '#', icon: { name: 'it-chevron-right' } },
+        { label: 'Voce large', url: '#', variant: 'large' },
+        { label: 'Voce large (size)', url: '#', size: 'large' },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story colors with { name: '3. Trigger colorati, link, dimensioni' } %}
+    <div class="d-flex flex-wrap gap-3">
+      {% for c in ['primary', 'secondary'] %}
+        {% include 'bootstrap_italia:dropdown' with { label: 'Colore ' ~ c, color: c, id: 'dd-color-' ~ c, items: [ { label: 'Azione', url: '#' } ] } only %}
+      {% endfor %}
+      {% include 'bootstrap_italia:dropdown' with { label: 'Trigger link', url: '#', id: 'dd-link', items: [ { label: 'Azione', url: '#' } ] } only %}
+      {% include 'bootstrap_italia:dropdown' with { label: 'Small', size: 'sm', color: 'primary', items: [ { label: 'Azione', url: '#' } ] } only %}
+    </div>
+  {% endstory %}
+
+  {% story directions with { name: '4. Direzioni (varianti)' } %}
+    <div class="d-flex flex-wrap gap-3 py-5 justify-content-center">
+      {% include 'bootstrap_italia:dropdown' with { label: 'Dropup', variant: 'up', id: 'dd-up', items: [ { label: 'Azione', url: '#' } ] } only %}
+      {% include 'bootstrap_italia:dropdown' with { label: 'Dropend', variant: 'end', id: 'dd-end', items: [ { label: 'Azione', url: '#' } ] } only %}
+      {% include 'bootstrap_italia:dropdown' with { label: 'Dropstart', variant: 'start', id: 'dd-start', items: [ { label: 'Azione', url: '#' } ] } only %}
+      {% include 'bootstrap_italia:dropdown' with { label: 'Variante up, direction vuota', variant: 'up', direction: '', id: 'dd-dir-empty', items: [ { label: 'Azione', url: '#' } ] } only %}
+    </div>
+  {% endstory %}
+
+  {% story dark with { name: '5. Menu scuro e full width' } %}
+    <div class="d-flex flex-wrap gap-3">
+      {% include 'bootstrap_italia:dropdown' with {
+        label: 'Menu scuro',
+        variant: 'dark',
+        id: 'dd-dark',
+        items: [
+          { label: 'Azione 1 (attivo)', url: '#', active: true, icon: { name: 'it-star-full' }, icon_position: 'before' },
+          { label: 'Disabilitata', url: '#', disabled: true, icon: { name: 'it-star-full' }, icon_position: 'before' },
+        ],
+      } only %}
+    </div>
+    <div class="mt-4">
+      {% include 'bootstrap_italia:dropdown' with { label: 'Full width', variant: 'full_width', id: 'dd-full', items: [ { label: 'Azione 1', url: '#' }, { label: 'Azione 2', url: '#' }, { label: 'Azione 3', url: '#' } ] } only %}
+    </div>
+  {% endstory %}
+
+{% endstories %}

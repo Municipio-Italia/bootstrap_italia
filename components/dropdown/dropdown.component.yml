@@ -1,0 +1,102 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Dropdown
+status: experimental
+description: 'Toggle button (or link) that opens a `.dropdown-menu` with a link list of `bootstrap_italia:dropdown-item` entries, optional heading and dividers. Behavior from the library Dropdown plugin (delegated, no component JS).'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/dropdown/"
+variants:
+  up:
+    title: 'Dropup'
+    description: 'Opens the menu above the trigger (.dropup).'
+  end:
+    title: 'Dropend'
+    description: 'Opens the menu on the right of the trigger (.dropend).'
+  start:
+    title: 'Dropstart'
+    description: 'Opens the menu on the left of the trigger (.dropstart); the trigger icon comes first.'
+  dark:
+    title: 'Dark'
+    description: 'Dark menu (.dropdown-menu.dark).'
+  full_width:
+    title: 'Full width'
+    description: 'Full-width menu (.dropdown-menu.full-width).'
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: 'Trigger label'
+      description: 'Visible text of the toggle.'
+    id:
+      type: string
+      title: 'Trigger id'
+      description: 'id of the toggle, referenced by the menu `aria-labelledby`. Generated when empty.'
+    url:
+      type: string
+      title: 'Trigger URL'
+      description: 'Renders the toggle as `<a role="button">` (AGID link trigger). Empty: `<button>`.'
+    color:
+      type: string
+      title: 'Trigger color'
+      description: 'Button color of the toggle. Empty (default): plain `.btn-dropdown`.'
+      enum: ['', primary, secondary, success, warning, danger]
+    size:
+      type: string
+      title: 'Trigger size'
+      enum: ['', xs, sm, lg]
+    direction:
+      type: string
+      title: 'Direction'
+      description: 'Menu direction. Overrides the value derived from variant.'
+      enum: ['', up, end, start]
+    dark:
+      type: boolean
+      title: 'Dark menu'
+      description: 'Overrides the value derived from variant.'
+    full_width:
+      type: boolean
+      title: 'Full-width menu'
+      description: 'Overrides the value derived from variant.'
+    heading:
+      type: string
+      title: 'Menu heading'
+      description: 'Optional heading inside the menu (.link-list-heading.dropdown-header).'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: 'Level of the menu heading. Default: 4 (AGID example).'
+      enum: [2, 3, 4, 5, 6]
+    items:
+      type: array
+      title: 'Items'
+      description: 'Menu entries: `bootstrap_italia:dropdown-item` props (`attributes` and `icon.attributes` as plain maps), or `{ divider: true }` for a separator.'
+      items:
+        type: object
+        properties:
+          divider:
+            type: boolean
+          label:
+            type: string
+          url:
+            type: string
+          active:
+            type: boolean
+          disabled:
+            type: boolean
+          size:
+            type: string
+            enum: ['', 'large']
+          icon:
+            type: object
+          icon_position:
+            type: string
+            enum: [before, after]
+          attributes:
+            type: object
+            title: 'HTML attributes (plain map)'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `div.dropdown` wrapper.'
+  required:
+    - label

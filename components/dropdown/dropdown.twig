@@ -1,0 +1,146 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Dropdown component.
+ *
+ * `div.dropdown` with a toggle (`bootstrap_italia:button` with
+ * `.btn-dropdown.dropdown-toggle` and the `it-expand` icon) and a
+ * `div.dropdown-menu[role=group] > .link-list-wrapper > ul.link-list` of
+ * `bootstrap_italia:dropdown-item` entries. Opening, closing, arrow keys and
+ * ESC come from the library Dropdown plugin (delegated on `document`, so
+ * AJAX-loaded dropdowns work without extra JS).
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/dropdown/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant       (string): Optional SDC variant, tokens joined by `__`:
+ *                             direction `up`, `end`, `start`; `dark`;
+ *                             `full_width`.
+ *   - label         (string, required): Toggle text.
+ *   - id            (string): Toggle id (generated when empty).
+ *   - url           (string): Toggle as `<a role="button">`.
+ *   - color         (string): Toggle color; empty = plain `.btn-dropdown`.
+ *   - size          (string): Toggle size.
+ *   - direction     (string): `up`, `end`, `start` or empty.
+ *   - dark          (boolean): Dark menu.
+ *   - full_width    (boolean): Full-width menu.
+ *   - heading       (string): Menu heading.
+ *   - heading_level (integer): Heading level, default 4.
+ *   - items         (array): dropdown-item props or `{ divider: true }`.
+ *   - attributes    (Drupal\Core\Template\Attribute): Wrapper attributes.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - the toggle has `aria-haspopup="true"` and `aria-expanded`, kept in sync
+ *     by the plugin; a link toggle gets `role="button"` (AGID);
+ *   - the menu is `role="group"` labelled by the toggle (`aria-labelledby`),
+ *     not `role="menu"`: entries are ordinary links and buttons (AGID);
+ *   - dividers are `role="separator"`; the active entry has a hidden
+ *     "attivo";
+ *   - the expand icon is decorative; the toggle label names the menu.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:dropdown' with {
+ *     label: 'Apri dropdown',
+ *     items: [
+ *       { label: 'Azione 1', url: '#', active: true },
+ *       { divider: true },
+ *       { label: 'Azione 2', url: '#' },
+ *     ],
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_direction = _variant_parts|filter(p => p in ['up', 'end', 'start'])|first|default('') %}
+
+  {% set _label = label|default('') %}
+  {% set _id = id|default('') ?: 'dropdown'|clean_unique_id %}
+  {% set _url = url|default('') %}
+  {% set _color = color ?? '' %}
+  {% set _size = size ?? '' %}
+  {% set _direction = direction ?? _variant_direction %}
+  {% set _dark = dark ?? ('dark' in _variant_parts) %}
+  {% set _full_width = full_width ?? ('full_width' in _variant_parts) %}
+  {% set _heading = heading|default('') %}
+  {% set _heading_tag = 'h' ~ heading_level|default(4) %}
+  {% set _items = items|default([]) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes.setAttribute('class', [
+    'dropdown',
+    _direction ? 'drop' ~ _direction,
+  ]|filter(c => c)|merge(_attributes.class|default([]))) %}
+
+  {% set _toggle_attributes = create_attribute({
+    id: _id,
+    class: ['btn-dropdown', 'dropdown-toggle'],
+    'data-bs-toggle': 'dropdown',
+    'aria-haspopup': 'true',
+    'aria-expanded': 'false',
+  }) %}
+  {% if _url is not empty %}
+    {% set _toggle_attributes = _toggle_attributes.setAttribute('role', 'button') %}
+  {% endif %}
+  {% set _toggle_icon = {
+    name: 'it-expand',
+    decorative: true,
+    attributes: { class: ['icon-expand'] },
+  } %}
+
+  {% set _menu_attributes = create_attribute({
+    class: ['dropdown-menu', _full_width ? 'full-width', _dark ? 'dark']|filter(c => c),
+    role: 'group',
+    'aria-labelledby': _id,
+  }) %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    {% embed 'bootstrap_italia:button' with {
+      label: _label,
+      url: _url,
+      color: _color,
+      size: _size,
+      icon: _toggle_icon,
+      icon_position: _direction == 'start' ? 'before' : 'after',
+      attributes: _toggle_attributes,
+    } only %}
+      {% block before %}
+        {% if icon_position == 'before' %}
+          {% include 'bootstrap_italia:icon' with icon|merge({
+            size: 'sm',
+            color: color ? 'inverse' : 'primary',
+            attributes: create_attribute(icon.attributes),
+          }) only %}
+        {% endif %}
+      {% endblock %}
+    {% endembed %}
+    <div{{ _menu_attributes }}>
+      <div class="link-list-wrapper">
+        {% if _heading is not empty %}
+          <{{ _heading_tag }} class="link-list-heading dropdown-header">{{ _heading }}</{{ _heading_tag }}>
+        {% endif %}
+        <ul class="link-list">
+          {% for _item in _items %}
+            <li>
+              {% if _item.divider ?? false %}
+                <span class="divider" role="separator"></span>
+              {% else %}
+                {% include 'bootstrap_italia:dropdown-item' with { dark: _dark }|merge(_item|filter((v, k) => k != 'divider'))|merge({
+                  attributes: create_attribute(_item.attributes|default({})),
+                }) only %}
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endapply %}
