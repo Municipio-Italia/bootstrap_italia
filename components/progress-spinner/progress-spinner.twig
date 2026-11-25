@@ -1,0 +1,70 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Progress spinner component.
+ *
+ * Indeterminate circular indicator for operations of unknown duration.
+ * CSS only, no JS.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/progress-indicators/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant    (string): Optional SDC variant `active`, `double` or
+ *                          `double__active` deriving `active` and `double`.
+ *   - active     (boolean): Animated spinner.
+ *   - double     (boolean): Double ring animation.
+ *   - size       (string): `sm`, `lg`, `xl` or empty.
+ *   - label      (string): Visually hidden text.
+ *   - attributes (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - the spinner is announced through its visually hidden text (`label`,
+ *     default translated "Loading…"), as in the AGID markup; it has no role;
+ *   - when the spinner appears or disappears dynamically, place it inside a
+ *     live region or pass `role="status"` in `attributes` so the change is
+ *     announced;
+ *   - the library animation (beta.9) does not honour
+ *     `prefers-reduced-motion`; for long operations prefer a determinate
+ *     progress bar, which also tells how much is left.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:progress-spinner' with {
+ *     variant: 'active',
+ *     size: 'sm',
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+
+  {% set _active = active ?? ('active' in _variant_parts) %}
+  {% set _double = double ?? ('double' in _variant_parts) %}
+  {% set _size = size|default('') %}
+  {% set _label = label|default('Loading…'|t) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _classes = [
+    'progress-spinner',
+    _double ? 'progress-spinner-double',
+    _active ? 'progress-spinner-active',
+    _size is not empty ? 'size-' ~ _size,
+  ]|filter(c => c) %}
+  {% set _attributes = _attributes.setAttribute('class', _classes|merge(_attributes.class|default([]))) %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    {% if _double %}
+      <div class="progress-spinner-inner"></div>
+      <div class="progress-spinner-inner"></div>
+    {% endif %}
+    <span class="visually-hidden">{{ _label }}</span>
+  </div>
+{% endapply %}

@@ -1,0 +1,38 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Progress spinner
+status: experimental
+description: 'Indeterminate circular spinner (.progress-spinner), single or double, static or active, in four sizes.'
+variants:
+  active:
+    title: 'Active'
+    description: 'Preconfigures active (animated, progress-spinner-active).'
+  double:
+    title: 'Double'
+    description: 'Preconfigures the double spinner (progress-spinner-double).'
+  double__active:
+    title: 'Double, active'
+    description: 'Preconfigures the double active spinner.'
+props:
+  type: object
+  properties:
+    active:
+      type: boolean
+      title: 'Active'
+      description: 'Animated spinner (progress-spinner-active). Overrides the value derived from variant.'
+    double:
+      type: boolean
+      title: 'Double'
+      description: 'Double ring animation (progress-spinner-double with two .progress-spinner-inner). Overrides the value derived from variant.'
+    size:
+      type: string
+      title: 'Size'
+      description: 'Empty for the default size (48px), sm, lg or xl.'
+      enum: ['', 'sm', 'lg', 'xl']
+    label:
+      type: string
+      title: 'Text'
+      description: 'Visually hidden text. Defaults to a translated "Loading…".'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root .progress-spinner element.'

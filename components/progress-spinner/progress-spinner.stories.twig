@@ -1,0 +1,33 @@
+{% stories progress_spinner with { title: 'Bootstrap Italia/Components/Progress spinner' } %}
+
+  {% story single with { name: '1. Spinner: statico e attivo, quattro dimensioni' } %}
+    <div class="row">
+      {% for size in ['', 'sm', 'lg', 'xl'] %}
+        {% for active in [false, true] %}
+          <div class="col-6 col-lg-3 mb-3">
+            <p class="mb-3"><strong>{{ size ?: 'standard' }}{{ active ? ' attivo' }}</strong></p>
+            {% include 'bootstrap_italia:progress-spinner' with { size: size, active: active } only %}
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  {% endstory %}
+
+  {% story double with { name: '2. Spinner doppio (varianti)' } %}
+    <div class="row">
+      {% for size in ['', 'sm', 'lg', 'xl'] %}
+        {% for v in ['double', 'double__active'] %}
+          <div class="col-6 col-lg-3 mb-3">
+            <p class="mb-3"><strong>{{ v }} {{ size }}</strong></p>
+            {% include 'bootstrap_italia:progress-spinner' with { variant: v, size: size } only %}
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  {% endstory %}
+
+  {% story status with { name: '3. Annunciato (role="status")' } %}
+    {% include 'bootstrap_italia:progress-spinner' with { variant: 'active', label: 'Ricerca in corso…', attributes: create_attribute({ role: 'status' }) } only %}
+  {% endstory %}
+
+{% endstories %}
