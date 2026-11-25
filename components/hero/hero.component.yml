@@ -1,0 +1,97 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Hero
+status: experimental
+description: 'AGID hero (.it-hero-wrapper): background image with optional overlay, category, heading, text and small call-to-action buttons. Composes image and button. CSS only.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/hero/"
+variants:
+  small:
+    title: 'Small'
+    description: 'Reduced height (.it-hero-small-size).'
+  centered:
+    title: 'Centered text'
+    description: 'Centered text block (.it-text-centered).'
+  dark:
+    title: 'Dark overlay'
+    description: 'Dark overlay on the image (.it-overlay.it-dark).'
+  primary:
+    title: 'Primary overlay'
+    description: 'Primary color overlay on the image (.it-overlay.it-primary).'
+props:
+  type: object
+  properties:
+    title:
+      type: string
+      title: 'Title'
+      description: 'Heading text. Without title, category, text and actions the hero is image-only (beta.9: no height below 768px, so the image is hidden on small screens).'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: '1-6, default 2. Use 1 only when the hero carries the page title.'
+      minimum: 1
+      maximum: 6
+    category:
+      type: string
+      title: 'Category'
+      description: 'Eyebrow above the title (span.it-category).'
+    text:
+      type: string
+      title: 'Text'
+      description: 'Short text, hidden below lg as in AGID (p.d-none.d-lg-block): do not put essential information here.'
+    image:
+      type: object
+      title: 'Image'
+      description: 'bootstrap_italia:image context (src, alt, srcset, sizes, sources, loading, attributes as plain map); rendered as a plain img inside div.img-responsive-wrapper > div.img-responsive > div.img-wrapper.'
+      properties:
+        src:
+          type: string
+        alt:
+          type: string
+      required:
+        - src
+        - alt
+    overlay:
+      type: string
+      title: 'Overlay'
+      description: 'dark (.it-overlay.it-dark) or primary (.it-overlay.it-primary). Default: dark when there is an image and text, for contrast; explicit empty string: none.'
+      enum: ['', dark, primary]
+    small:
+      type: boolean
+      title: 'Small'
+      description: '.it-hero-small-size.'
+    centered:
+      type: boolean
+      title: 'Centered text'
+      description: '.it-text-centered.'
+    overlapping:
+      type: boolean
+      title: 'Bottom overlapping content'
+      description: '.it-bottom-overlapping-content: negative bottom margin so the next block (e.g. cards) overlaps the hero.'
+    actions:
+      type: array
+      title: 'Actions'
+      description: 'Small call-to-action buttons (bootstrap_italia:button, size sm): `label`, `url`, `color` (default secondary), `outline`, `label_suffix` (visually hidden).'
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+          url:
+            type: string
+          color:
+            type: string
+            enum: [primary, secondary]
+          outline:
+            type: boolean
+          label_suffix:
+            type: string
+        required:
+          - label
+    label:
+      type: string
+      title: 'Accessible label'
+      description: 'aria-label of the section. Default "In evidenza" for an image-only hero; explicit empty string: none.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the section.'

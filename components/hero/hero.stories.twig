@@ -1,0 +1,63 @@
+{% stories hero with { title: 'Bootstrap Italia/Components/Hero' } %}
+
+  {% story default with { name: '1. Immagine, occhiello, titolo, testo e pulsanti (overlay dark predefinito)' } %}
+    {% include 'bootstrap_italia:hero' with {
+      category: 'Eventi',
+      title: 'Estate fiorentina 2026',
+      text: 'Il programma completo degli eventi estivi in città, dai concerti al cinema all’aperto.',
+      image: { src: 'https://picsum.photos/1920/600?image=1043', alt: '' },
+      actions: [
+        { label: 'Scopri il programma', url: '#', label_suffix: 'dell’Estate fiorentina' },
+        { label: 'Calendario', url: '#', color: 'primary', outline: true },
+      ],
+      attributes: create_attribute({ id: 'hero-default' }),
+    } only %}
+  {% endstory %}
+
+  {% story overlay with { name: '2. Overlay primary, testo centrato, small' } %}
+    {% include 'bootstrap_italia:hero' with {
+      variant: 'primary',
+      centered: true,
+      small: true,
+      title: 'Servizi online',
+      text: 'Accedi ai servizi del Comune con SPID o CIE.',
+      image: { src: 'https://picsum.photos/1920/600?image=1050', alt: '' },
+      attributes: create_attribute({ id: 'hero-primary' }),
+    } only %}
+  {% endstory %}
+
+  {% story text_only with { name: '3. Solo testo (sfondo primary) e sovrapposizione al contenuto' } %}
+    {% include 'bootstrap_italia:hero' with {
+      title: 'Amministrazione trasparente',
+      heading_level: 1,
+      text: 'Informazioni su organizzazione e attività dell’ente.',
+      overlapping: true,
+      attributes: create_attribute({ id: 'hero-text' }),
+    } only %}
+    <div class="container position-relative">
+      <div class="row"><div class="col-12 col-md-6">
+        {% include 'bootstrap_italia:card' with { title: 'Card sovrapposta', url: '#', text: 'Il blocco successivo sale sull’hero.', attributes: create_attribute({ id: 'hero-overlap-card' }) } only %}
+      </div></div>
+    </div>
+  {% endstory %}
+
+  {% story image_only with { name: '4. Solo immagine (aria-label "In evidenza")' } %}
+    {% include 'bootstrap_italia:hero' with {
+      variant: 'small',
+      image: { src: 'https://picsum.photos/1920/600?image=1015', alt: 'Veduta del fiume all’alba' },
+      attributes: create_attribute({ id: 'hero-image' }),
+    } only %}
+  {% endstory %}
+
+  {% story empty with { name: '5. Valori vuoti espliciti (variant dark, overlay vuoto, label vuota)' } %}
+    {% include 'bootstrap_italia:hero' with {
+      variant: 'dark',
+      overlay: '',
+      label: '',
+      title: 'Senza overlay',
+      image: { src: 'https://picsum.photos/1920/600?image=1016', alt: '' },
+      attributes: create_attribute({ id: 'hero-empty' }),
+    } only %}
+  {% endstory %}
+
+{% endstories %}

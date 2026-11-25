@@ -1,0 +1,147 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Hero component.
+ *
+ * AGID markup, CSS only:
+ *   section.it-hero-wrapper[.it-hero-small-size][.it-text-centered]
+ *     [.it-overlay.it-dark|.it-overlay.it-primary]
+ *     [.it-bottom-overlapping-content]
+ *     > div.img-responsive-wrapper > div.img-responsive > div.img-wrapper
+ *       > img (bootstrap_italia:image)
+ *     > div.container > div.row > div.col-12 > div.it-hero-text-wrapper.bg-dark
+ *       > span.it-category + hN + p.d-none.d-lg-block
+ *       + div.it-btn-container > button (bootstrap_italia:button, sm)
+ *
+ * `.bg-dark` on the text wrapper is AGID: its background is forced
+ * transparent by the hero CSS, but it themes the buttons for a dark
+ * background. `.it-btn-container` is AGID markup without rules in beta.9.
+ * Beta.9 sets the hero min-height only from 768px: an image-only hero has
+ * no height below md (the image is not shown on small screens).
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/hero/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant       (string): `small`, `centered`, `dark`, `primary`.
+ *   - title         (string): Heading.
+ *   - heading_level (integer): 1-6, default 2.
+ *   - category      (string): Eyebrow.
+ *   - text          (string): Text, visible from lg.
+ *   - image         (object): bootstrap_italia:image context.
+ *   - overlay       (string): '', `dark`, `primary` (default dark with
+ *                             image and text).
+ *   - small         (boolean): Reduced height.
+ *   - centered      (boolean): Centered text.
+ *   - overlapping   (boolean): Bottom overlapping content.
+ *   - actions       (array): Buttons (`label`, `url`, `color`, `outline`,
+ *                            `label_suffix`).
+ *   - label         (string): Section aria-label (default "In evidenza" when
+ *                             image-only).
+ *   - attributes    (Drupal\Core\Template\Attribute): Section attributes.
+ *
+ * Accessibility:
+ *   - pick `heading_level` from the page outline: 1 only if the hero holds
+ *     the page title;
+ *   - text over an image needs sufficient contrast: the dark overlay is the
+ *     default when there is an image and text; check contrast when you
+ *     disable it or use the primary overlay with light images;
+ *   - an image-only hero is a `<section>` labelled "In evidenza" (AGID);
+ *     give the image a meaningful `alt`, or `alt: ''` if decorative;
+ *   - the text is hidden below lg (AGID): keep essential content in the
+ *     title or the actions;
+ *   - generic button labels need a `label_suffix` naming their target.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:hero' with {
+ *     category: 'In evidenza',
+ *     title: 'Estate fiorentina 2026',
+ *     text: 'Il programma degli eventi estivi.',
+ *     image: { src: '/img/estate.jpg', alt: '' },
+ *     actions: [ { label: 'Scopri il programma', url: '/estate' } ],
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_overlay = _variant in ['dark', 'primary'] ? _variant : null %}
+
+  {% set _title = title|default('') %}
+  {% set _heading_tag = 'h' ~ heading_level|default(2) %}
+  {% set _category = category|default('') %}
+  {% set _text = text|default('') %}
+  {% set _image = image|default({}) %}
+  {% set _small = small ?? (_variant == 'small') %}
+  {% set _centered = centered ?? (_variant == 'centered') %}
+  {% set _overlapping = overlapping ?? false %}
+  {% set _actions = actions|default([]) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _has_image = _image.src is not empty %}
+  {% set _has_text = _title or _category or _text or _actions %}
+  {% set _overlay = overlay ?? (_variant_overlay ?? (_has_image and _has_text ? 'dark' : '')) %}
+  {% set _label = label ?? (not _has_text ? 'Featured'|t({}, {'context': 'Bootstrap Italia hero'}) : '') %}
+
+  {% set _classes = [
+    'it-hero-wrapper',
+    _small ? 'it-hero-small-size',
+    _centered ? 'it-text-centered',
+    _overlay ? 'it-overlay',
+    _overlay ? 'it-' ~ _overlay,
+    _overlapping ? 'it-bottom-overlapping-content',
+  ]|filter(c => c) %}
+  {% set _attributes = _attributes.setAttribute('class', _classes|merge(_attributes.class|default([]))) %}
+  {% if _label is not empty %}
+    {% set _attributes = _attributes.setAttribute('aria-label', _label) %}
+  {% endif %}
+
+  {# Component #}
+  <section{{ _attributes }}>
+    {% if _has_image %}
+      <div class="img-responsive-wrapper">
+        <div class="img-responsive">
+          <div class="img-wrapper">
+            {% include 'bootstrap_italia:image' with _image|merge({
+              fluid: false,
+              ratio: '',
+              caption: '',
+              attributes: create_attribute(_image.attributes|default({})),
+            }) only %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+    {% if _has_text %}
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="it-hero-text-wrapper bg-dark">
+              {% if _category is not empty %}<span class="it-category">{{ _category }}</span>{% endif %}
+              {% if _title is not empty %}<{{ _heading_tag }}>{{ _title }}</{{ _heading_tag }}>{% endif %}
+              {% if _text is not empty %}<p class="d-none d-lg-block">{{ _text }}</p>{% endif %}
+              {% if _actions is not empty %}
+                <div class="it-btn-container">
+                  {% for _action in _actions %}
+                    {% include 'bootstrap_italia:button' with {
+                      label: _action.label,
+                      label_suffix: _action.label_suffix|default(''),
+                      url: _action.url|default(''),
+                      color: _action.color|default('secondary'),
+                      outline: _action.outline ?? false,
+                      size: 'sm',
+                      attributes: create_attribute(),
+                    } only %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </section>
+{% endapply %}

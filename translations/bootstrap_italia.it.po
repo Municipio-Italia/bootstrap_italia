@@ -53,3 +53,7 @@ msgstr "Contenuti in evidenza:"
 msgctxt "Bootstrap Italia card"
 msgid "(external link)"
 msgstr "(link esterno)"
+
+msgctxt "Bootstrap Italia hero"
+msgid "Featured"
+msgstr "In evidenza"
