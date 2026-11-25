@@ -15,8 +15,9 @@
  *
  * Props:
  *   - variant    (string): `label`, `readonly` (joined by `__`).
- *   - name       (string): radio group name and ID prefix. Default:
- *                          generated.
+ *   - name       (string): radio group name and ID prefix; generated when
+ *                          empty (see "Generated ids"). Pass it when the
+ *                          value is submitted: it is the form field name.
  *   - value      (int): selected stars, 0 = none.
  *   - max        (int): stars, default 5.
  *   - legend     (string): default translated "Rating".
@@ -42,6 +43,13 @@
  * Classes without rules in v3.0.0-beta.9 CSS, kept as AGID markup:
  * `rating-label`, `full`.
  *
+ * Generated ids: when `name` is empty the fallback is
+ * `'rating'|clean_unique_id` (no random value: deterministic markup, safe in
+ * the render cache). It is unique only within one render and is not stable
+ * across requests, so pass `name` explicitly when several instances share a
+ * page (possibly from different cache entries) or when other markup, scripts
+ * or links reference it.
+ *
  * ── Usage ─────────────────────────────────────────────────────────────────
  *   {% include 'bootstrap_italia:rating' with {
  *     name: 'voto', value: 4, variant: 'readonly',
@@ -53,7 +61,7 @@
   {% set _variant = variant|default('') %}
   {% set _variant_parts = _variant ? _variant|split('__') : [] %}
 
-  {% set _name = name|default('rating-' ~ random()) %}
+  {% set _name = name|default('') ?: 'rating'|clean_unique_id %}
   {% set _value = value|default(0) %}
   {% set max = max|default(5) %}
   {% set _legend = legend ?? ('Rating'|t({}, {'context': 'Bootstrap Italia rating'})) %}

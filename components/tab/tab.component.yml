@@ -34,7 +34,7 @@ props:
     id:
       type: string
       title: 'Base id'
-      description: 'Prefix of tab and panel ids (`{id}-{n}` panel, `{id}-{n}-tab` tab). Generated when empty.'
+      description: 'Prefix of tab and panel ids (`{id}-{n}` panel, `{id}-{n}-tab` tab). Default: generated with clean_unique_id, unique within one render but not stable across requests; pass it explicitly for several instances in a page or for external references.'
     label:
       type: string
       title: 'Accessible name'

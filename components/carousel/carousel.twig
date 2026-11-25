@@ -20,7 +20,8 @@
  * Props:
  *   - variant       (string): Optional SDC variant: `three_cols`,
  *                             `three_cols_arrows`, `single`.
- *   - id            (string): Carousel id; generated when empty.
+ *   - id            (string): Carousel id; generated when empty (see
+ *                             "Generated ids").
  *   - title         (string): Header block title, name of the region.
  *   - heading_level (int): Title heading level (default 2).
  *   - label         (string): Region name without title.
@@ -65,6 +66,13 @@
  *     `.card` classes removed in 3.0 (open decision, project document);
  *   - `ps-lg-3 pe-lg-3` and `.it-carousel-all` of the AGID first example are
  *     omitted: they have no carousel rule in beta.9.
+ *
+ * Generated ids: when `id` is empty the fallback is
+ * `'carousel'|clean_unique_id` (no random value: deterministic markup, safe in
+ * the render cache). It is unique only within one render and is not stable
+ * across requests, so pass `id` explicitly when several instances share a
+ * page (possibly from different cache entries) or when other markup, scripts
+ * or links reference it.
  *
  * ── Usage ─────────────────────────────────────────────────────────────────
  *   {% include 'bootstrap_italia:carousel' with {

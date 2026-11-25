@@ -17,7 +17,7 @@ props:
     name:
       type: string
       title: 'Name'
-      description: 'Radio group name (form field name). Default: generated. Also the ID prefix of the radios.'
+      description: 'Radio group name (form field name) and ID prefix of the radios. Default: generated with clean_unique_id, unique within one render but not stable across requests; pass it explicitly for several instances in a page or for external references.'
     value:
       type: integer
       title: 'Value'

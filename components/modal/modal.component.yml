@@ -41,7 +41,7 @@ props:
     id:
       type: string
       title: 'Modal id'
-      description: 'Id of the `.modal` element, target of the triggers (`data-bs-target="#id"`). Generated when empty; pass it when the trigger lives outside the component.'
+      description: 'Id of the `.modal` element, target of the triggers (`data-bs-target="#id"`). Default: generated with clean_unique_id, unique within one render but not stable across requests; pass it explicitly for several instances in a page or for external references. The trigger usually lives outside the component, so pass it.'
     title:
       type: string
       title: 'Title'

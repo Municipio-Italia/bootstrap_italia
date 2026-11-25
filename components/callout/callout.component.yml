@@ -108,7 +108,7 @@ props:
     collapse_id:
       type: string
       title: 'Collapse ID'
-      description: 'HTML id prefix used to wire the collapse toggle. Required when `layout` is `more`; when missing, a unique id is generated.'
+      description: 'HTML id prefix used to wire the collapse toggle in the `more` layout. Default: generated with clean_unique_id, unique within one render but not stable across requests; pass it explicitly for several instances in a page or for external references.'
     toggle_label:
       type: string
       title: 'Toggle label'

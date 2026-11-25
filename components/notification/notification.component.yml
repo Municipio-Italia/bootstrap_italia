@@ -40,7 +40,7 @@ props:
     id:
       type: string
       title: 'ID'
-      description: 'Notification id (target of the trigger). Generated when empty. The title gets `{id}-title`.'
+      description: 'Notification id (target of the trigger); the title gets `{id}-title`. Default: generated with clean_unique_id, unique within one render but not stable across requests; pass it explicitly for several instances in a page or for external references.'
     title:
       type: string
       title: 'Title'

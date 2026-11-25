@@ -99,6 +99,15 @@ Prefer:
 Avoid behavior that emerges from theme settings, preprocess side effects, or
 ad hoc variable passing.
 
+Generated ids follow one rule. A component that needs an id exposes it as a
+prop (`id`, or a specific one such as `collapse_id` or `name`); when the caller
+leaves it empty the fallback is `'<component>'|clean_unique_id`. Never use
+`random()`. The fallback is deterministic and safe in the render cache, but it
+is unique only within one render and not stable across requests: the explicit
+prop is the documented way for several instances in a page or for ids
+referenced from outside the component. Each docblock repeats this under
+"Generated ids".
+
 ### 4. Composition from small primitives
 
 Build components bottom-up. The preferred order is:

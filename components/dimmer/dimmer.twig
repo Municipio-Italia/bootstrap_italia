@@ -16,7 +16,8 @@
  *
  * Props:
  *   - variant       (string): `primary`, `hidden` (joined by `__`).
- *   - id            (string): dimmer ID. Default: generated.
+ *   - id            (string): dimmer ID; generated when empty (see
+ *                             "Generated ids").
  *   - active        (bool): shown at load. Default true (`hidden` → false).
  *   - primary       (bool): `dimmer-primary`.
  *   - icon          (string): decorative icon name (`.dimmer-icon`, xl).
@@ -42,6 +43,13 @@
  *
  * AGID deviations: none.
  *
+ * Generated ids: when `id` is empty the fallback is
+ * `'dimmer'|clean_unique_id` (no random value: deterministic markup, safe in
+ * the render cache). It is unique only within one render and is not stable
+ * across requests, so pass `id` explicitly when several instances share a
+ * page (possibly from different cache entries) or when other markup, scripts
+ * or links reference it.
+ *
  * ── Usage ─────────────────────────────────────────────────────────────────
  *   {% include 'bootstrap_italia:dimmer' with {
  *     icon: 'it-unlocked', text: 'Contenuto riservato', toggle: true,
@@ -54,7 +62,7 @@
   {% set _variant = variant|default('') %}
   {% set _variant_parts = _variant ? _variant|split('__') : [] %}
 
-  {% set _id = id|default('dimmer-' ~ random()) %}
+  {% set _id = id|default('') ?: 'dimmer'|clean_unique_id %}
   {% set _active = active ?? ('hidden' not in _variant_parts) %}
   {% set _primary = primary ?? ('primary' in _variant_parts) %}
   {% set _icon = icon|default('') %}

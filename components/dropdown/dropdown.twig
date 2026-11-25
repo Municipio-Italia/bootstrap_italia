@@ -20,7 +20,8 @@
  *                             direction `up`, `end`, `start`; `dark`;
  *                             `full_width`.
  *   - label         (string, required): Toggle text.
- *   - id            (string): Toggle id (generated when empty).
+ *   - id            (string): Toggle id; generated when empty (see
+ *                             "Generated ids").
  *   - url           (string): Toggle as `<a role="button">`.
  *   - color         (string): Toggle color; empty = plain `.btn-dropdown`.
  *   - size          (string): Toggle size.
@@ -42,6 +43,13 @@
  *   - dividers are `role="separator"`; the active entry has a hidden
  *     "attivo";
  *   - the expand icon is decorative; the toggle label names the menu.
+ *
+ * Generated ids: when `id` is empty the fallback is
+ * `'dropdown'|clean_unique_id` (no random value: deterministic markup, safe in
+ * the render cache). It is unique only within one render and is not stable
+ * across requests, so pass `id` explicitly when several instances share a
+ * page (possibly from different cache entries) or when other markup, scripts
+ * or links reference it.
  *
  * ── Usage ─────────────────────────────────────────────────────────────────
  *   {% include 'bootstrap_italia:dropdown' with {

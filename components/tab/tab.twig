@@ -26,7 +26,8 @@
  *   - variant    (string): Optional SDC variant, tokens joined by `__`:
  *                          `full_width`, `vertical`, `background`, `cards`,
  *                          `dark`, `reverse`, `icon_only`.
- *   - id         (string): Base id, generated when empty.
+ *   - id         (string): Base id; generated when empty (see "Generated
+ *                          ids").
  *   - label      (string): aria-label of the tab list.
  *   - items      (array, required): { label, content, icon, active,
  *                          disabled, id }. Default active: first enabled.
@@ -56,6 +57,13 @@
  *   - icons are decorative; with `icon_only` the label is visually hidden
  *     text inside the tab;
  *   - no dropdowns inside tabs (AGID).
+ *
+ * Generated ids: when `id` is empty the fallback is
+ * `'tab'|clean_unique_id` (no random value: deterministic markup, safe in
+ * the render cache). It is unique only within one render and is not stable
+ * across requests, so pass `id` explicitly when several instances share a
+ * page (possibly from different cache entries) or when other markup, scripts
+ * or links reference it.
  *
  * ── Usage ─────────────────────────────────────────────────────────────────
  *   {% include 'bootstrap_italia:tab' with {

@@ -30,9 +30,8 @@
  *                            decorative; when `icon.label` is set, the text is
  *                            rendered in a `.visually-hidden` span next to it.
  *   - collapse_id  (string): HTML id prefix used to wire the collapse toggle in
- *                            the `more` layout. Required by contract when
- *                            `layout` is `more`; when missing, a unique id is
- *                            generated with `clean_unique_id`.
+ *                            the `more` layout; generated when empty (see
+ *                            "Generated ids").
  *   - toggle_label (string): Collapse toggle label in the `more` layout.
  *                            Defaults to `Read more` (translated).
  *   - download_url (string): Optional download link in the `more` layout.
@@ -55,6 +54,13 @@
  *   - meaning conveyed by the icon must be given through `icon.label`;
  *   - the `more` toggle exposes `aria-expanded` and `aria-controls`; the
  *     collapsible panel is a `region` labelled by the collapse header.
+ *
+ * Generated ids: when `collapse_id` is empty the fallback is
+ * `'callout-more'|clean_unique_id` (no random value: deterministic markup, safe in
+ * the render cache). It is unique only within one render and is not stable
+ * across requests, so pass `collapse_id` explicitly when several instances share a
+ * page (possibly from different cache entries) or when other markup, scripts
+ * or links reference it.
  *
  * ── Usage: default callout ───────────────────────────────────────────────
  *   {% set body %}<p>Testo di esempio.</p>{% endset %}

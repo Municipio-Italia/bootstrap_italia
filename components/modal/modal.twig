@@ -21,7 +21,8 @@
  *                               size `sm`, `lg`, `xl`; position `centered`,
  *                               `left`, `right`; `scrollable`; type
  *                               `alert`, `popconfirm`, `link_list`.
- *   - id              (string): Dialog id, generated when empty.
+ *   - id              (string): Dialog id; generated when empty (see
+ *                               "Generated ids").
  *   - title           (string): Title, referenced by aria-labelledby.
  *   - heading_level   (integer): Title level, default 2.
  *   - label           (string): aria-label when there is no title.
@@ -55,6 +56,13 @@
  *   - the close button has an `aria-label`; its icon is decorative;
  *   - HTML `autofocus` has no effect: move focus on `shown.bs.modal` (AGID);
  *   - triggers are `<button>` elements, keyboard reachable.
+ *
+ * Generated ids: when `id` is empty the fallback is
+ * `'modal'|clean_unique_id` (no random value: deterministic markup, safe in
+ * the render cache). It is unique only within one render and is not stable
+ * across requests, so pass `id` explicitly when several instances share a
+ * page (possibly from different cache entries) or when other markup, scripts
+ * or links reference it.
  *
  * ── Usage ─────────────────────────────────────────────────────────────────
  *   {% include 'bootstrap_italia:modal' with {

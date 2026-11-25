@@ -30,7 +30,7 @@ props:
     id:
       type: string
       title: 'Trigger id'
-      description: 'id of the toggle, referenced by the menu `aria-labelledby`. Generated when empty.'
+      description: 'id of the toggle, referenced by the menu `aria-labelledby`. Default: generated with clean_unique_id, unique within one render but not stable across requests; pass it explicitly for several instances in a page or for external references.'
     url:
       type: string
       title: 'Trigger URL'

@@ -17,7 +17,7 @@ props:
     id:
       type: string
       title: 'Dimmer ID'
-      description: 'ID of the `.dimmer` (toggle target). Default: generated.'
+      description: 'ID of the `.dimmer` (toggle target). Default: generated with clean_unique_id, unique within one render but not stable across requests; pass it explicitly for several instances in a page or for external references.'
     active:
       type: boolean
       title: 'Active'
