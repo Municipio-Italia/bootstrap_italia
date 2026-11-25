@@ -1,0 +1,30 @@
+{% stories accordion_item with { title: 'Bootstrap Italia/Components/Accordion item' } %}
+
+  {% story states with { name: '1. Chiuso e aperto (contenitore statico .accordion)' } %}
+    {% set body_closed %}<p>Pannello chiuso all'avvio: il pulsante ha <code>collapsed</code> e <code>aria-expanded="false"</code>.</p>{% endset %}
+    {% set body_open %}<p>Pannello aperto all'avvio: il collapse ha <code>show</code> e il pulsante <code>aria-expanded="true"</code>.</p>{% endset %}
+    <div class="accordion">
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-item-closed', heading: 'Pannello chiuso', body: body_closed } only %}
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-item-open', heading: 'Pannello aperto', expanded: true, body: body_open } only %}
+    </div>
+  {% endstory %}
+
+  {% story parent with { name: '2. Con parent_id (apertura esclusiva)' } %}
+    {% set body_1 %}<p>Con <code>parent_id</code> l'apertura di un pannello chiude gli altri dello stesso contenitore.</p>{% endset %}
+    {% set body_2 %}<p>Contenuto del secondo pannello.</p>{% endset %}
+    <div class="accordion" id="acc-item-parent">
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-item-parent-1', parent_id: 'acc-item-parent', heading: 'Primo pannello', expanded: true, body: body_1 } only %}
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-item-parent-2', parent_id: 'acc-item-parent', heading: 'Secondo pannello', body: body_2 } only %}
+    </div>
+  {% endstory %}
+
+  {% story heading_level with { name: '3. Livello del titolo (h3, h4) e attributi' } %}
+    {% set body_h3 %}<p>Il titolo è un <code>h3</code>, per un accordion sotto una sezione <code>h2</code>.</p>{% endset %}
+    {% set body_h4 %}<p>Il titolo è un <code>h4</code>; la classe <code>shadow-sm</code> arriva da <code>attributes</code>.</p>{% endset %}
+    <div class="accordion">
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-item-h3', heading: 'Titolo h3', heading_level: 3, expanded: true, body: body_h3 } only %}
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-item-h4', heading: 'Titolo h4', heading_level: 4, body: body_h4, attributes: create_attribute({ class: ['shadow-sm'], 'data-esempio': 'accordion-item' }) } only %}
+    </div>
+  {% endstory %}
+
+{% endstories %}
