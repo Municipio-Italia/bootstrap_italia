@@ -4,7 +4,7 @@
     {% set content %}<div class="card card-body">Contenuto del pannello comprimibile.</div>{% endset %}
     {% include 'bootstrap_italia:collapse' with {
       id: 'collapse-default',
-      toggle: { label: 'Mostra dettagli' },
+      toggle: { label: 'Mostra dettagli', attributes: { class: ['mb-3'], id: 'collapse-default-toggle' } },
       content: content,
     } only %}
   {% endstory %}

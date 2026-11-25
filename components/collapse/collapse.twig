@@ -86,7 +86,7 @@
     {% include 'bootstrap_italia:button' with _toggle|merge({
       type: 'button',
       url: '',
-      attributes: (_toggle.attributes|default(create_attribute()))
+      attributes: create_attribute(_toggle.attributes|default({}))
         .setAttribute('data-bs-toggle', 'collapse')
         .setAttribute('data-bs-target', '#' ~ id)
         .setAttribute('aria-expanded', _expanded ? 'true' : 'false')

@@ -260,21 +260,42 @@ metadata entries, that nested shape must be documented in `.component.yml`.
 
 ### Nested Attribute handling
 
-Some component props use `Drupal\Core\Template\Attribute`.
+Only the top-level `attributes` prop of a component is a
+`Drupal\Core\Template\Attribute` object (declared with
+`type: Drupal\Core\Template\Attribute`).
+
+Attribute bags nested inside another prop (`icon.attributes`,
+`toggle.attributes`, `avatar.attributes`, `items[].icon.attributes`, ...) are
+**plain maps**, never `Attribute` objects:
+
+```twig
+{% include 'bootstrap_italia:chip' with {
+  label: 'GitHub',
+  icon: { name: 'it-github', attributes: { class: ['me-1'], id: 'gh-icon' } },
+} only %}
+```
+
+Why: SDC validation serializes props to JSON before checking the schema, so an
+`Attribute` inside a nested object becomes a string and fails `type: object`
+(the page throws when assertions are enabled). A plain map passes validation,
+stays serializable and cacheable, does not tie the contract to a PHP class, and
+callers do not have to build objects.
 
 Rules:
 
-- in component Twig, when rendering a nested component that accepts
-  `attributes` or `wrapper_attributes`, verify that those nested values are
-  present
-- if they are missing, provide them explicitly with `create_attribute()`
-- prefer doing this at the handoff point to the nested component instead of
-  weakening the component metadata contract
-- for nested objects inside `.component.yml`, use JSON Schema-compatible types
-  such as `object`; do not use `Drupal\Core\Template\Attribute` in nested
-  property definitions because SDC schema validation rejects it there
-- this is especially important for nested `icon`, `link`, `button`, `badge`,
-  and `alert` usage
+- declare nested bags in `.component.yml` as `type: object` with the standard
+  description "Plain attribute map ... converted with create_attribute()";
+  never use `Drupal\Core\Template\Attribute` in nested property definitions
+- convert the map at the handoff point to the nested component:
+  `attributes: create_attribute(icon.attributes|default({}))`, then chain
+  `.addClass()` / `.setAttribute()` as needed
+- when a component builds attributes for a nested component itself, pass
+  `create_attribute()` directly in the handoff; that value is the nested
+  component's top-level `attributes`, so it is a real `Attribute`
+- stories must show nested bags as maps (`{ class: [...] }`), never
+  `create_attribute()` inside a nested object
+- every component must render with SDC validation active (assertions on)
+  without exceptions; verify it on a real Drupal site, not only in a harness
 
 ### Variants are convenience defaults, not the main API
 

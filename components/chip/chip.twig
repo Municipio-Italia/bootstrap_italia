@@ -101,14 +101,14 @@
     {% if _avatar is not empty %}
       {% include 'bootstrap_italia:avatar' with _avatar|merge({
         size: _avatar.size|default('xs'),
-        attributes: _avatar.attributes|default(create_attribute()),
+        attributes: create_attribute(_avatar.attributes|default({})),
       }) only %}
     {% elseif _icon.name is not empty %}
       {% include 'bootstrap_italia:icon' with _icon|merge({
         size: 'xs',
         label: '',
         decorative: true,
-        attributes: _icon.attributes|default(create_attribute()),
+        attributes: create_attribute(_icon.attributes|default({})),
       }) only %}
     {% endif %}
     <span class="chip-label">{{ _label }}</span>

@@ -169,7 +169,7 @@
           {% include 'bootstrap_italia:icon' with _icon|merge({
             size: _outline and _size == 'lg' ? 'sm' : 'xs',
             color: _color,
-            attributes: _icon.attributes|default(create_attribute()),
+            attributes: create_attribute(_icon.attributes|default({})),
           }) only %}
         </span>
       {% endif %}
@@ -186,7 +186,7 @@
         {% include 'bootstrap_italia:icon' with _icon|merge({
           size: _size == 'xs' ? 'xs' : 'sm',
           color: not _outline ? 'inverse' : _color,
-          attributes: _icon.attributes|default(create_attribute()),
+          attributes: create_attribute(_icon.attributes|default({})),
         }) only %}
       {% endif %}
     {% endblock %}

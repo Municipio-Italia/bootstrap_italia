@@ -4,7 +4,7 @@
     {% set body %}<p>Testo di esempio del callout base, senza variante colore.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Titolo callout',
-      icon: { name: 'it-info-circle', label: 'Informazione', attributes: create_attribute() },
+      icon: { name: 'it-info-circle', label: 'Informazione' },
       body: body,
     } only %}
   {% endstory %}
@@ -14,7 +14,7 @@
     {% include 'bootstrap_italia:callout' with {
       title: 'Informazione',
       color: 'primary',
-      icon: { name: 'it-info-circle', label: 'Informazione', attributes: create_attribute() },
+      icon: { name: 'it-info-circle', label: 'Informazione' },
       body: body,
     } only %}
 
@@ -22,7 +22,7 @@
     {% include 'bootstrap_italia:callout' with {
       title: 'Operazione riuscita',
       color: 'success',
-      icon: { name: 'it-check-circle', label: 'Successo', attributes: create_attribute() },
+      icon: { name: 'it-check-circle', label: 'Successo' },
       body: body,
     } only %}
 
@@ -30,7 +30,7 @@
     {% include 'bootstrap_italia:callout' with {
       title: 'Attenzione',
       color: 'warning',
-      icon: { name: 'it-help-circle', label: 'Attenzione', attributes: create_attribute() },
+      icon: { name: 'it-help-circle', label: 'Attenzione' },
       body: body,
     } only %}
 
@@ -38,7 +38,7 @@
     {% include 'bootstrap_italia:callout' with {
       title: 'Errore',
       color: 'danger',
-      icon: { name: 'it-close-circle', label: 'Errore', attributes: create_attribute() },
+      icon: { name: 'it-close-circle', label: 'Errore' },
       body: body,
     } only %}
   {% endstory %}
@@ -89,7 +89,7 @@
     {% include 'bootstrap_italia:callout' with {
       title: 'Testo grande',
       color: 'primary',
-      icon: { name: 'it-info-circle', label: 'Informazione', attributes: create_attribute() },
+      icon: { name: 'it-info-circle', label: 'Informazione' },
       body: body,
     } only %}
   {% endstory %}
@@ -105,7 +105,7 @@
     {% include 'bootstrap_italia:callout' with {
       title: 'Approfondimento',
       layout: 'more',
-      icon: { name: 'it-info-circle', label: 'Approfondimento', attributes: create_attribute() },
+      icon: { name: 'it-info-circle', label: 'Approfondimento' },
       collapse_id: 'callout-more-story',
       toggle_label: 'Leggi di più',
       body: body,
@@ -123,7 +123,7 @@
     {% include 'bootstrap_italia:callout' with {
       title: 'Documentazione tecnica',
       layout: 'more',
-      icon: { name: 'it-info-circle', label: 'Documentazione', attributes: create_attribute() },
+      icon: { name: 'it-info-circle', label: 'Documentazione' },
       collapse_id: 'callout-more-download',
       toggle_label: 'Leggi di più',
       download_url: '#',
@@ -138,7 +138,7 @@
     {% include 'bootstrap_italia:callout' with {
       title: 'Variante',
       variant: 'warning__highlight',
-      icon: { name: 'it-help-circle', label: 'Attenzione', attributes: create_attribute() },
+      icon: { name: 'it-help-circle', label: 'Attenzione' },
       body: body,
       attributes: create_attribute(),
     } only %}

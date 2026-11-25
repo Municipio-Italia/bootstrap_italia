@@ -115,7 +115,7 @@
           color: _icon.color|default(_color is not empty ? 'inverse' : 'secondary'),
           label: '',
           decorative: true,
-          attributes: _icon.attributes|default(create_attribute()),
+          attributes: create_attribute(_icon.attributes|default({})),
         }) only %}
       {% elseif _initials is not empty %}
         <p aria-hidden="true">{{ _initials }}</p>

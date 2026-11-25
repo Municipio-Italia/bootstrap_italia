@@ -89,7 +89,7 @@
               color: _icon.color|default(_icon_color),
               label: '',
               decorative: true,
-              attributes: (_icon.attributes|default(create_attribute())).addClass(['align-top', 'me-1']),
+              attributes: create_attribute(_icon.attributes|default({})).addClass(['align-top', 'me-1']),
             }) only -%}
           {%- endif -%}
         {%- endset -%}
@@ -112,7 +112,7 @@
                   size: _separator_icon.size|default('sm'),
                   label: '',
                   decorative: true,
-                  attributes: _separator_icon.attributes|default(create_attribute()),
+                  attributes: create_attribute(_separator_icon.attributes|default({})),
                 }) only %}
               {%- else -%}
                 {{- _separator -}}

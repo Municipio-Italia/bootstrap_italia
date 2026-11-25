@@ -27,6 +27,10 @@ props:
             properties:
               name:
                 type: string
+              attributes:
+                type: object
+                title: 'HTML attributes (plain map)'
+                description: 'Plain attribute map, e.g. `{class: [...], id: ...}`, converted with create_attribute() and applied to the root element of the nested component. Do not pass a Drupal Attribute object: SDC validation rejects it inside nested props.'
               size:
                 type: string
                 enum:
@@ -65,6 +69,10 @@ props:
       properties:
         name:
           type: string
+        attributes:
+          type: object
+          title: 'HTML attributes (plain map)'
+          description: 'Plain attribute map, e.g. `{class: [...], id: ...}`, converted with create_attribute() and applied to the root element of the nested component. Do not pass a Drupal Attribute object: SDC validation rejects it inside nested props.'
         size:
           type: string
           enum:

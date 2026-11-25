@@ -95,7 +95,7 @@
  *     icon: {
  *       name: 'it-info-circle',
  *       label: 'This is an information',
- *       attributes: create_attribute({'class': ['alert-icon']}),
+ *       attributes: { class: ['alert-icon'] },
  *     },
  *     content: 'This is an informational alert.',
  *   } only %}
@@ -157,7 +157,7 @@
     {% set _icon = {
       name: _default_icon_maps[_color],
       color: _color,
-      attributes: create_attribute().addClass(['alert-icon']),
+      attributes: { class: ['alert-icon'] },
     } %}
   {% endif %}
 
@@ -167,7 +167,7 @@
       <p class="mb-0">
         {% if _icon is not empty %}
           {% include 'bootstrap_italia:icon' with _icon|merge({
-            attributes: _icon.attributes|default(create_attribute()),
+            attributes: create_attribute(_icon.attributes|default({})),
           }) only %}
         {% endif %}
         {{ content }}

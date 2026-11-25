@@ -136,7 +136,7 @@
         {% include 'bootstrap_italia:icon' with _icon|merge({
           label: '',
           decorative: true,
-          attributes: _icon.attributes|default(create_attribute()),
+          attributes: create_attribute(_icon.attributes|default({})),
         }) only %}
         {% if _icon.label is not empty %}
           <span class="visually-hidden">{{ _icon.label }}</span>
