@@ -1,0 +1,44 @@
+{% stories notification with { title: 'Bootstrap Italia/Components/Notification' } %}
+
+  {% story default with { name: '1. Base con trigger e timeout' } %}
+    {% include 'bootstrap_italia:notification' with {
+      id: 'nt-base',
+      title: 'Notifica di esempio',
+      text: 'Si chiude da sola dopo 3 secondi.',
+      timeout: 3000,
+      trigger: { label: 'Lancia la notifica', attributes: { id: 'nt-base-trigger' } },
+    } only %}
+  {% endstory %}
+
+  {% story states with { name: '2. Stati con icona, chiudibili' } %}
+    <div class="d-flex flex-wrap gap-3">
+      {% include 'bootstrap_italia:notification' with { id: 'nt-success', variant: 'success__dismissable', title: 'Operazione riuscita', text: 'Il modulo è stato inviato.', timeout: 1000, trigger: { label: 'Successo', color: 'success', attributes: { id: 'nt-success-trigger' } } } only %}
+      {% include 'bootstrap_italia:notification' with { id: 'nt-error', variant: 'error', dismissable: true, title: 'Errore', text: 'Invio non riuscito.', trigger: { label: 'Errore', color: 'danger', attributes: { id: 'nt-error-trigger' } } } only %}
+      {% include 'bootstrap_italia:notification' with { id: 'nt-info', state: 'info', dismissable: true, title: 'Informazione', text: 'Nuova versione disponibile.', trigger: { label: 'Info', color: 'secondary', attributes: { id: 'nt-info-trigger' } } } only %}
+      {% include 'bootstrap_italia:notification' with { id: 'nt-warning', variant: 'warning__dismissable', state: '', title: 'Senza stato (vuoto esplicito)', text: 'Lo stato vuoto prevale sulla variante.', trigger: { label: 'Avviso', color: 'warning', attributes: { id: 'nt-warning-trigger' } } } only %}
+    </div>
+  {% endstory %}
+
+  {% story positions with { name: '3. Posizioni' } %}
+    <div class="d-flex flex-wrap gap-3">
+      {% for _pos in ['top', 'bottom', 'left', 'right'] %}
+        {% include 'bootstrap_italia:notification' with { id: 'nt-' ~ _pos, variant: _pos ~ '__dismissable', title: 'Posizione ' ~ _pos, trigger: { label: 'Posizione ' ~ _pos, outline: true, attributes: { id: 'nt-' ~ _pos ~ '-trigger' } } } only %}
+      {% endfor %}
+    </div>
+  {% endstory %}
+
+  {% story open with { name: '4. Già visibile, contenuto ricco' } %}
+    {% set body %}<p>Il servizio sarà sospeso il <strong>12 dicembre</strong>. <a href="#avvisi">Leggi l'avviso</a>.</p>{% endset %}
+    {% include 'bootstrap_italia:notification' with {
+      id: 'nt-open',
+      title: 'Manutenzione programmata',
+      heading_level: 3,
+      state: 'warning',
+      position: 'left',
+      dismissable: true,
+      open: true,
+      content: body,
+    } only %}
+  {% endstory %}
+
+{% endstories %}

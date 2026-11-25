@@ -1,0 +1,163 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Notification component.
+ *
+ * Renders `div.notification[role=alert][aria-labelledby]` with a heading
+ * `.notification-title`, optional text, state icon (`.with-icon`), close
+ * button (`.dismissable`) and fixed position (`.{top|bottom|left|right}-fix`),
+ * plus an optional trigger button. The library Notification plugin is
+ * delegated on document (`[data-bs-toggle="notification"]`,
+ * `[data-bs-dismiss="notification"]`): no theme initialization is needed,
+ * AJAX content included.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/notification/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant       (string): Optional SDC variant, parts joined by `__`:
+ *                             state `success|error|info|warning`,
+ *                             `dismissable`, position
+ *                             `top|bottom|left|right`.
+ *   - id            (string): Notification id; generated when empty.
+ *   - title         (string, required): Title, accessible name.
+ *   - heading_level (int): Title heading level (default 2).
+ *   - text          (string): Plain-text paragraph.
+ *   - state         (string): `success`, `error`, `info`, `warning` or ''.
+ *   - position      (string): `top`, `bottom`, `left`, `right` or ''
+ *                             (library default: bottom right).
+ *   - dismissable   (bool): Close button.
+ *   - close_label   (string): Hidden close label (default "Chiudi
+ *                             notifica"), followed by ": {title}".
+ *   - timeout       (int): Auto-hide delay in ms (ignored if dismissable).
+ *   - fade          (bool): Fade animation (default true).
+ *   - open          (bool): Rendered visible (default false).
+ *   - trigger       (object): `bootstrap_italia:button` props.
+ *   - attributes    (Attribute): Extra attributes on the notification.
+ *
+ * Slots:
+ *   - content: Rich body; takes precedence over `text`.
+ *
+ * Accessibility:
+ *   - `role="alert"` and `aria-labelledby` on the title (AGID): screen
+ *     readers announce the notification when it appears; focus is not moved;
+ *   - the close button is a native `<button>` named by a visually hidden
+ *     "Chiudi notifica: {title}" (AGID wording);
+ *   - a dismissable notification never auto-hides (AGID); use `timeout`
+ *     only for short, non-essential confirmations (WCAG 2.2.1): important
+ *     messages must be dismissable;
+ *   - the notification is position fixed but keeps its DOM position for the
+ *     tab order: render it right after its trigger (as this component does)
+ *     so the close button is the next tab stop;
+ *   - library limit (beta.9): the plugin never fires `show`/`hidden`, so its
+ *     own focus-return handler never runs. After closing with the close
+ *     button the focus is lost (goes to body): see the project document.
+ *
+ * AGID deviations:
+ *   - the close button gets `data-bs-dismiss="notification"`: the AGID
+ *     markup has none and the library binds no handler to
+ *     `.notification-close`, so without it the button does nothing;
+ *   - the plugin default timeout is 0 (no auto-hide), not 2000 as written
+ *     in the AGID page.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:notification' with {
+ *     title: 'Modulo inviato',
+ *     text: 'Riceverai una email di conferma.',
+ *     state: 'success',
+ *     dismissable: true,
+ *     trigger: { label: 'Invia' },
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_state = _variant_parts|filter(p => p in ['success', 'error', 'info', 'warning'])|first|default('') %}
+  {% set _variant_position = _variant_parts|filter(p => p in ['top', 'bottom', 'left', 'right'])|first|default('') %}
+
+  {% set _id = id|default('') ?: 'notification'|clean_unique_id %}
+  {% set _title = title|default('') %}
+  {% set _title_id = _id ~ '-title' %}
+  {% set _heading_tag = 'h' ~ heading_level|default(2) %}
+  {% set _text = text|default('') %}
+  {% set _state = state ?? _variant_state %}
+  {% set _position = position ?? _variant_position %}
+  {% set _dismissable = dismissable ?? ('dismissable' in _variant_parts) %}
+  {% set _close_label = close_label|default('Close notification'|t({}, {'context': 'Bootstrap Italia notification'})) %}
+  {% set _timeout = _dismissable ? 0 : timeout|default(0) %}
+  {% set _fade = fade ?? true %}
+  {% set _open = open ?? false %}
+  {% set _trigger = trigger|default({}) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _icons = {success: 'it-check-circle', error: 'it-close-circle', info: 'it-info-circle', warning: 'it-error'} %}
+  {% set _icon = _icons[_state]|default('') %}
+  {% set _attributes = _attributes
+    .setAttribute('class', [
+      'notification',
+      _icon ? 'with-icon',
+      _icon ? _state,
+      _dismissable ? 'dismissable',
+      _position ? _position ~ '-fix',
+      _fade ? 'fade',
+      _open ? 'show',
+    ]|filter(c => c)|merge(_attributes.class|default([])))
+    .setAttribute('id', _id)
+    .setAttribute('role', 'alert')
+    .setAttribute('aria-labelledby', _title_id)
+  %}
+  {% if _open %}
+    {% set _attributes = _attributes.setAttribute('style', 'display: block;') %}
+  {% endif %}
+  {% if _timeout > 0 %}
+    {% set _attributes = _attributes.setAttribute('data-bs-timeout', _timeout) %}
+  {% endif %}
+
+  {# Component #}
+  {% if _trigger is not empty %}
+    {% set _trigger_attributes = {
+      'data-bs-toggle': 'notification',
+      'data-bs-target': '#' ~ _id,
+    } %}
+    {% if _timeout > 0 %}
+      {% set _trigger_attributes = _trigger_attributes|merge({'data-bs-timeout': _timeout}) %}
+    {% endif %}
+    {% include 'bootstrap_italia:button' with _trigger|merge({
+      color: _trigger.color|default('primary'),
+      attributes: create_attribute(_trigger.attributes|default({})|merge(_trigger_attributes)),
+    }) only %}
+  {% endif %}
+  <div{{ _attributes }}>
+    <{{ _heading_tag }} class="notification-title" id="{{ _title_id }}">
+      {%- if _icon -%}
+        {% include 'bootstrap_italia:icon' with {
+          name: _icon,
+          size: 'sm',
+          decorative: true,
+          attributes: create_attribute(),
+        } only %}
+      {%- endif -%}
+      {{- _title -}}
+    </{{ _heading_tag }}>
+    {% if content is not empty %}
+      {{ content }}
+    {% elseif _text is not empty %}
+      <p>{{ _text }}</p>
+    {% endif %}
+    {% if _dismissable %}
+      <button type="button" class="btn notification-close" data-bs-dismiss="notification">
+        {% include 'bootstrap_italia:icon' with {
+          name: 'it-close',
+          decorative: true,
+          attributes: create_attribute(),
+        } only %}
+        <span class="visually-hidden">{{ _close_label }}: {{ _title }}</span>
+      </button>
+    {% endif %}
+  </div>
+{% endapply %}

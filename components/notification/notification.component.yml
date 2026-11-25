@@ -1,0 +1,115 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Notification
+status: experimental
+description: 'AGID notification (div.notification[role=alert]) with title, text, optional state icon, close button and fixed position. Optional trigger button. Showing, timeout and dismiss come from the library Notification plugin (delegated on document).'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/notification/"
+variants:
+  success:
+    title: 'Success'
+    description: 'State success with icon it-check-circle (.with-icon.success).'
+  error:
+    title: 'Error'
+    description: 'State error with icon it-close-circle (.with-icon.error).'
+  info:
+    title: 'Info'
+    description: 'State info with icon it-info-circle (.with-icon.info).'
+  warning:
+    title: 'Warning'
+    description: 'State warning with icon it-error (.with-icon.warning).'
+  dismissable:
+    title: 'Dismissable'
+    description: 'Close button; never hidden by timeout (.dismissable).'
+  top:
+    title: 'Top'
+    description: 'Fixed at the top center (.top-fix). Ignored on mobile.'
+  bottom:
+    title: 'Bottom'
+    description: 'Fixed at the bottom center (.bottom-fix). Ignored on mobile.'
+  left:
+    title: 'Left'
+    description: 'Fixed at the middle left (.left-fix). Ignored on mobile.'
+  right:
+    title: 'Right'
+    description: 'Fixed at the middle right (.right-fix). Ignored on mobile.'
+props:
+  type: object
+  required:
+    - title
+  properties:
+    id:
+      type: string
+      title: 'ID'
+      description: 'Notification id (target of the trigger). Generated when empty. The title gets `{id}-title`.'
+    title:
+      type: string
+      title: 'Title'
+      description: 'Notification title (plain text); it is the accessible name (aria-labelledby).'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: 'Title heading level, default 2 (AGID: use the level that fits the page outline).'
+      minimum: 2
+      maximum: 6
+    text:
+      type: string
+      title: 'Text'
+      description: 'Optional plain-text paragraph under the title. Ignored when the `content` slot is filled.'
+    state:
+      type: string
+      title: 'State'
+      description: 'Adds `.with-icon` and the state icon. Empty value: no state, no icon.'
+      enum: ['', success, error, info, warning]
+    position:
+      type: string
+      title: 'Position'
+      description: 'Fixed position. Empty value: library default (bottom right). Positions are ignored on mobile by the library.'
+      enum: ['', top, bottom, left, right]
+    dismissable:
+      type: boolean
+      title: 'Dismissable'
+      description: 'Close button (`data-bs-dismiss="notification"`). A dismissable notification never gets a timeout, as AGID requires.'
+    close_label:
+      type: string
+      title: 'Close label'
+      description: 'Visually hidden label of the close button; the title is appended after ": ". Default "Chiudi notifica".'
+    timeout:
+      type: integer
+      title: 'Timeout'
+      description: 'Auto-hide delay in milliseconds (`data-bs-timeout`). 0 or empty: stays open until closed. Ignored when dismissable.'
+      minimum: 0
+    fade:
+      type: boolean
+      title: 'Fade'
+      description: 'Fade animation (.fade). Default true.'
+    open:
+      type: boolean
+      title: 'Open'
+      description: 'Rendered already visible (.show, display block), for server-side messages. Default false (shown by the trigger or by the plugin API).'
+    trigger:
+      type: object
+      title: 'Trigger'
+      description: 'Optional `bootstrap_italia:button` props; the component adds `data-bs-toggle`, `data-bs-target` and, when set, `data-bs-timeout`. The trigger toggles the notification.'
+      properties:
+        label:
+          type: string
+        label_suffix:
+          type: string
+        color:
+          type: string
+        outline:
+          type: boolean
+        size:
+          type: string
+        attributes:
+          type: object
+          description: 'Plain attribute map.'
+      required:
+        - label
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'Attributes'
+slots:
+  content:
+    title: 'Content'
+    description: 'Optional rich body under the title (wrap text in <p>). Takes precedence over `text`.'

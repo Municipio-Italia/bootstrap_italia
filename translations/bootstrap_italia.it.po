@@ -85,3 +85,7 @@ msgstr "Precedente"
 msgctxt "Bootstrap Italia pagination"
 msgid "Next"
 msgstr "Successiva"
+
+msgctxt "Bootstrap Italia notification"
+msgid "Close notification"
+msgstr "Chiudi notifica"
