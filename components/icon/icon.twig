@@ -7,10 +7,11 @@
  * attributes prop. The base .icon class is always added automatically.
  *
  * Accessibility:
- *   - a labelled icon is `role="img"` with a `<title>` (as in AGID) and the
- *     same text as `aria-label`, so the name does not depend on `<title>`
- *     support in the screen reader and no generated id is needed (stable
- *     markup, safe in render cache);
+ *   - a labelled icon is `role="img"` with a `<title>` child (as in AGID):
+ *     the `<title>` gives the accessible name (SVG-AAM), so no generated id
+ *     and `aria-labelledby` are needed (stable markup, safe in render
+ *     cache). Do not add `aria-label` as well: the `<title>` would then
+ *     become the accessible description and the text would be read twice;
  *   - a decorative icon is `role="presentation"` + `aria-hidden="true"`.
  *
  * Last revision: v3.0.0-beta.9
@@ -105,10 +106,7 @@
   {% endif %}
 
   {% if _label is not empty %}
-    {% set _attributes = _attributes
-      .setAttribute('role', 'img')
-      .setAttribute('aria-label', _label)
-    %}
+    {% set _attributes = _attributes.setAttribute('role', 'img') %}
   {% else %}
     {% set _attributes = _attributes
       .setAttribute('role', 'presentation')
