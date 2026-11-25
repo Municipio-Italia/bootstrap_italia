@@ -40,6 +40,10 @@ props:
       type: string
       title: 'Label'
       description: 'Visible text of the chip.'
+    label_prefix:
+      type: string
+      title: 'Label prefix'
+      description: 'Visually hidden text read before the label, inside `.chip-label` (AGID card wording, e.g. "Argomento: ", "Stato del servizio: "). Include the trailing space.'
     url:
       type: string
       title: 'URL'

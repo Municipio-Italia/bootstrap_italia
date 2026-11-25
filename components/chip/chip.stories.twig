@@ -32,4 +32,11 @@
     {% endfor %}
   {% endstory %}
 
+  {% story label_prefix with { name: 'Prefisso nascosto (label_prefix)' } %}
+    <div class="d-flex gap-2 flex-wrap">
+      {% include 'bootstrap_italia:chip' with { label: 'Ambiente', url: '#', label_prefix: 'Argomento: ', attributes: create_attribute({ id: 'chip-prefix-link' }) } only %}
+      {% include 'bootstrap_italia:chip' with { label: 'Attivo', color: 'success', label_prefix: 'Stato del servizio: ', attributes: create_attribute({ id: 'chip-prefix-status' }) } only %}
+    </div>
+  {% endstory %}
+
 {% endstories %}
