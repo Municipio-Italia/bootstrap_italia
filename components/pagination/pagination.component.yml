@@ -1,0 +1,70 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Pagination
+status: experimental
+description: 'AGID pagination (nav.pagination-wrapper > ul.pagination): previous/next with chevrons or text, page numbers, ellipses, current page, alignment, responsive mode and total. Links only, no JS. The page list is generic so that a pager template can map the core pager items to it.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/paginazione/"
+variants:
+  center:
+    title: 'Centered'
+    description: 'Centered (.justify-content-center).'
+  end:
+    title: 'Right aligned'
+    description: 'Right aligned (.justify-content-end).'
+  text:
+    title: 'Text links'
+    description: 'Previous/next as text ("Precedente"/"Successiva") instead of chevrons.'
+  responsive:
+    title: 'Responsive'
+    description: 'Below the sm breakpoint only previous, current and next are visible.'
+props:
+  type: object
+  required:
+    - pages
+  properties:
+    label:
+      type: string
+      title: 'Accessible name'
+      description: 'aria-label of the nav. Default "Pagination" (translated "Paginazione"); give a purpose when the page has more than one nav, e.g. "Pagine dei risultati di ricerca" (AGID).'
+    pages:
+      type: array
+      title: 'Pages'
+      description: 'In order: `{ label, url, current }` for a page (label = page number), `{ ellipsis: true }` for a gap.'
+      items:
+        type: object
+        properties:
+          label:
+            type: [string, integer]
+          url:
+            type: string
+          current:
+            type: boolean
+          ellipsis:
+            type: boolean
+    previous:
+      type: string
+      title: 'Previous page URL'
+      description: 'Empty = previous link rendered disabled (AGID).'
+    next:
+      type: string
+      title: 'Next page URL'
+      description: 'Empty = next link rendered disabled (AGID).'
+    align:
+      type: string
+      title: 'Alignment'
+      description: 'Empty = AGID default: centered on mobile, start from md (utility .justify-content-md-start, because the beta.9 rule for it never matches).'
+      enum: ['', center, end]
+    text:
+      type: boolean
+      title: 'Text links'
+    responsive:
+      type: boolean
+      title: 'Responsive'
+    total_label:
+      type: string
+      title: 'Total'
+      description: 'Text after the list, e.g. "Totale 300 elementi" (.pagination-total).'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes of the nav.'

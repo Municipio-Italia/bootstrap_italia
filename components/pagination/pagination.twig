@@ -1,0 +1,145 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Pagination component.
+ *
+ * `nav.pagination-wrapper[aria-label] > ul.pagination > li.page-item >
+ * a.page-link`, with previous/next (`it-chevron-left`/`it-chevron-right` and
+ * hidden "Pagina precedente"/"Pagina successiva", or text links), numbered
+ * pages, ellipses (`span.page-link`) and the current page
+ * (`li.active > a[aria-current=page]`). CSS only: the component has no JS.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/paginazione/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant     (string): Optional SDC variant, tokens joined by `__`:
+ *                           `center`, `end`, `text`, `responsive`.
+ *   - label       (string): nav aria-label, default "Pagination"
+ *                           (translated).
+ *   - pages       (array, required): { label, url, current } or
+ *                           { ellipsis: true }.
+ *   - previous    (string): Previous URL; empty = disabled.
+ *   - next        (string): Next URL; empty = disabled.
+ *   - align       (string): `center`, `end` or empty. Empty = AGID default,
+ *                           centered on mobile and start from md: the
+ *                           beta.9 rule meant for it
+ *                           (`.pagination-wrapper nav.pagination-wrapper`)
+ *                           never matches, so the component adds the
+ *                           utility `.justify-content-md-start`.
+ *   - text        (boolean): Text previous/next links.
+ *   - responsive  (boolean): Only previous/current/next below sm.
+ *   - total_label (string): Total text after the list.
+ *   - attributes  (Drupal\Core\Template\Attribute): nav attributes.
+ *
+ * Slots: none.
+ *
+ * Not offered (AGID): page changer and jump-to-page (they are forms, tied to
+ * the view exposed settings) and simple mode.
+ *
+ * Accessibility:
+ *   - `nav` landmark with an `aria-label`; name it by purpose when the page
+ *     has more than one nav;
+ *   - current page: `aria-current="page"`, with a hidden "Pagina " before the
+ *     number below sm (AGID);
+ *   - chevron links have hidden text "Pagina precedente"/"Pagina successiva";
+ *     text links "Precedente"/"Successiva" get a hidden "Pagina ";
+ *   - disabled previous/next: `li.disabled`, `tabindex="-1"` and
+ *     `aria-hidden="true"` (AGID), so they are neither focusable nor
+ *     announced; the chevron gets `.icon-disabled`;
+ *   - ellipses are not links.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:pagination' with {
+ *     label: 'Pagine dei risultati di ricerca',
+ *     previous: '?page=0',
+ *     next: '?page=2',
+ *     pages: [
+ *       { label: 1, url: '?page=0' },
+ *       { label: 2, url: '?page=1', current: true },
+ *       { label: 3, url: '?page=2' },
+ *       { ellipsis: true },
+ *     ],
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_align = _variant_parts|filter(p => p in ['center', 'end'])|first|default('') %}
+
+  {% set _label = label|default('Pagination'|t({}, {'context': 'Bootstrap Italia pagination'})) %}
+  {% set _pages = pages|default([]) %}
+  {% set _previous = previous|default('') %}
+  {% set _next = next|default('') %}
+  {% set _align = align ?? _variant_align %}
+  {% set _text = text ?? ('text' in _variant_parts) %}
+  {% set _responsive = responsive ?? ('responsive' in _variant_parts) %}
+  {% set _total_label = total_label|default('') %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes
+    .addClass(['pagination-wrapper', _align ? 'justify-content-' ~ _align : 'justify-content-md-start', _total_label ? 'pagination-total']|filter(c => c))
+    .setAttribute('aria-label', _label) %}
+  {% set _hidden_page = 'Page '|t({}, {'context': 'Bootstrap Italia pagination'}) %}
+  {% set _item_responsive = _responsive ? ['d-none', 'd-sm-flex'] : [] %}
+
+  {# Component #}
+  <nav{{ _attributes }}>
+    <ul class="pagination">
+      {% set _edges = {
+        previous: { url: _previous, icon: 'it-chevron-left', hidden: 'Previous page'|t({}, {'context': 'Bootstrap Italia pagination'}), text: 'Previous'|t({}, {'context': 'Bootstrap Italia pagination'}) },
+        next: { url: _next, icon: 'it-chevron-right', hidden: 'Next page'|t({}, {'context': 'Bootstrap Italia pagination'}), text: 'Next'|t({}, {'context': 'Bootstrap Italia pagination'}) },
+      } %}
+      {% set _edge_markup = {} %}
+      {% for _key, _edge in _edges %}
+        {% set _disabled = _edge.url is empty %}
+        {% set _markup %}
+          <li class="{{ ['page-item', _disabled ? 'disabled']|filter(c => c)|join(' ') }}">
+            <a class="{{ ['page-link', _text ? 'text']|filter(c => c)|join(' ') }}" href="{{ _disabled ? '#' : _edge.url }}"{% if _disabled %} tabindex="-1" aria-hidden="true"{% endif %}>
+              {%- if _text -%}
+                <span class="visually-hidden">{{ _hidden_page }}</span>{{ _edge.text }}
+              {%- else -%}
+                {%- set _icon -%}
+                  {%- include 'bootstrap_italia:icon' with {
+                    name: _edge.icon,
+                    color: _disabled ? 'disabled' : 'primary',
+                    decorative: true,
+                    attributes: create_attribute(),
+                  } only -%}
+                {%- endset -%}
+                {%- if _key == 'previous' -%}
+                  {{ _icon }}<span class="visually-hidden">{{ _edge.hidden }}</span>
+                {%- else -%}
+                  <span class="visually-hidden">{{ _edge.hidden }}</span>{{ _icon }}
+                {%- endif -%}
+              {%- endif -%}
+            </a>
+          </li>
+        {% endset %}
+        {% set _edge_markup = _edge_markup|merge({(_key): _markup}) %}
+      {% endfor %}
+
+      {{ _edge_markup.previous }}
+      {% for _page in _pages %}
+        {% if _page.ellipsis|default(false) %}
+          <li class="{{ ['page-item']|merge(_item_responsive)|join(' ') }}"><span class="page-link">...</span></li>
+        {% elseif _page.current|default(false) %}
+          <li class="page-item active">
+            <a class="page-link" href="{{ _page.url|default('#') }}" aria-current="page"><span class="d-inline-block d-sm-none">{{ _hidden_page }}</span>{{ _page.label }}</a>
+          </li>
+        {% else %}
+          <li class="{{ ['page-item']|merge(_item_responsive)|join(' ') }}"><a class="page-link" href="{{ _page.url }}">{{ _page.label }}</a></li>
+        {% endif %}
+      {% endfor %}
+      {{ _edge_markup.next }}
+    </ul>
+    {% if _total_label is not empty %}
+      <p>{{ _total_label }}</p>
+    {% endif %}
+  </nav>
+{% endapply %}

@@ -1,0 +1,60 @@
+{% stories pagination with { title: 'Bootstrap Italia/Components/Pagination' } %}
+
+  {% story default with { name: '1. Base: prima pagina (precedente disabilitato)' } %}
+    {% include 'bootstrap_italia:pagination' with {
+      label: 'Esempio di navigazione della pagina',
+      next: '?page=1',
+      pages: [
+        { label: 1, url: '?page=0', current: true },
+        { label: 2, url: '?page=1' },
+        { label: 3, url: '?page=2' },
+      ],
+      attributes: create_attribute({ id: 'pg-base' }),
+    } only %}
+  {% endstory %}
+
+  {% story ellipsis with { name: '2. Ellissi, centrata, responsive' } %}
+    {% include 'bootstrap_italia:pagination' with {
+      variant: 'center__responsive',
+      label: 'Pagine dei risultati di ricerca',
+      previous: '?page=23',
+      next: '?page=25',
+      pages: [
+        { label: 1, url: '?page=0' },
+        { ellipsis: true },
+        { label: 24, url: '?page=23' },
+        { label: 25, url: '?page=24', current: true },
+        { label: 26, url: '?page=25' },
+        { ellipsis: true },
+        { label: 50, url: '?page=49' },
+      ],
+      attributes: create_attribute({ id: 'pg-ell' }),
+    } only %}
+  {% endstory %}
+
+  {% story text with { name: '3. Link testuali, ultima pagina, a destra, totale' } %}
+    {% include 'bootstrap_italia:pagination' with {
+      variant: 'text__end',
+      label: 'Esempio di navigazione con link testuali',
+      previous: '?page=1',
+      total_label: 'Totale 30 elementi',
+      pages: [
+        { label: 1, url: '?page=0' },
+        { label: 2, url: '?page=1' },
+        { label: 3, url: '?page=2', current: true },
+      ],
+      attributes: create_attribute({ id: 'pg-text' }),
+    } only %}
+  {% endstory %}
+
+  {% story empty_wins with { name: '4. Valore vuoto esplicito: variant center + align vuoto' } %}
+    {% include 'bootstrap_italia:pagination' with {
+      variant: 'center',
+      align: '',
+      next: '?page=1',
+      pages: [ { label: 1, url: '?page=0', current: true }, { label: 2, url: '?page=1' } ],
+      attributes: create_attribute({ id: 'pg-empty' }),
+    } only %}
+  {% endstory %}
+
+{% endstories %}

@@ -61,3 +61,27 @@ msgstr "In evidenza"
 msgctxt "Bootstrap Italia modal"
 msgid "Close modal window"
 msgstr "Chiudi finestra modale"
+
+msgctxt "Bootstrap Italia pagination"
+msgid "Pagination"
+msgstr "Paginazione"
+
+msgctxt "Bootstrap Italia pagination"
+msgid "Page "
+msgstr "Pagina "
+
+msgctxt "Bootstrap Italia pagination"
+msgid "Previous page"
+msgstr "Pagina precedente"
+
+msgctxt "Bootstrap Italia pagination"
+msgid "Next page"
+msgstr "Pagina successiva"
+
+msgctxt "Bootstrap Italia pagination"
+msgid "Previous"
+msgstr "Precedente"
+
+msgctxt "Bootstrap Italia pagination"
+msgid "Next"
+msgstr "Successiva"
