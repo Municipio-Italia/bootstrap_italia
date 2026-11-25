@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Card group
 status: experimental
-description: 'AGID card organization: flex group (.it-card-group with column, alignment, container-aware and equal-height modifiers) or semantic list (ul.it-card-list.row > li.col-*). Renders bootstrap_italia:card items or a slot.'
+description: 'AGID card organization: flex group (.it-card-group with column, alignment and container-aware modifiers; cards in a row share its height) or semantic list (ul.it-card-list.row > li.col-*). Renders bootstrap_italia:card items or a slot.'
 links:
   - "https://bootstrap-italia-3.vercel.app/docs/componenti/card/"
 variants:
@@ -42,10 +42,6 @@ props:
       type: boolean
       title: 'Container aware'
       description: 'Group mode: columns from the container width instead of the viewport (.it-card-group-container-aware).'
-    equal_height:
-      type: boolean
-      title: 'Equal height'
-      description: 'Group mode: .it-card-group-equal-height (cards height:100%). Only useful when the group has a definite height: in beta.9 the flex group already stretches cards to the row height, and this modifier disables that stretch otherwise. In list mode set `full_height` on the cards.'
     column_classes:
       type: string
       title: 'List column classes'

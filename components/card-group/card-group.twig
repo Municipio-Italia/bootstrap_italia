@@ -5,11 +5,19 @@
  *
  * AGID card organization, CSS only:
  *   - group: div.it-card-group[-2-cols|-3-cols|-4-cols][-center|-end]
- *     [-container-aware][-equal-height] > article.it-card;
+ *     [-container-aware] > article.it-card;
  *   - list:  ul.it-card-list.row[role=list][aria-label] > li.col-* >
  *     article.it-card.
  * Cards come from `items` (bootstrap_italia:card props) and/or the
  * `content` slot.
+ *
+ * Equal heights: in group mode the flex row already stretches every card to
+ * the row height. `.it-card-group-equal-height` is deliberately not exposed:
+ * in beta.9 it sets `height: 100%` on the cards, which on a group without a
+ * definite height disables that stretch (measured 144/207/104 px instead of
+ * 207/207/207), and with a definite height makes every card as tall as the
+ * whole group. In list mode set `full_height` on the cards
+ * (.it-card-height-full fills the stretched li).
  *
  * Refs:
  *  - https://bootstrap-italia-3.vercel.app/docs/componenti/card/
@@ -23,12 +31,6 @@
  *   - label           (string): aria-label of the list.
  *   - align           (string): '', `center`, `end` (group mode).
  *   - container_aware (boolean): Container query columns (group mode).
- *   - equal_height    (boolean): .it-card-group-equal-height (group mode).
- *                               Beta.9: the flex group already gives cards
- *                               the row height; this modifier sets
- *                               height:100%, which only works when the group
- *                               has a definite height and otherwise disables
- *                               the stretch. Leave it off by default.
  *   - column_classes  (string): li classes in list mode, default
  *                               "col-12 col-md-6 col-lg-4".
  *   - items           (array): Card props.
@@ -63,7 +65,6 @@
   {% set _label = label|default('') %}
   {% set _align = align ?? '' %}
   {% set _container_aware = container_aware ?? false %}
-  {% set _equal_height = equal_height ?? false %}
   {% set _column_classes = column_classes ?? 'col-12 col-md-6 col-lg-4' %}
   {% set _items = items|default([]) %}
   {% set _attributes = attributes|default(create_attribute()) %}
@@ -78,7 +79,6 @@
       _columns ? 'it-card-group-' ~ _columns ~ '-cols',
       _align ? 'it-card-group-' ~ _align,
       _container_aware ? 'it-card-group-container-aware',
-      _equal_height ? 'it-card-group-equal-height',
     ]|filter(c => c) %}
   {% endif %}
   {% set _attributes = _attributes.setAttribute('class', _classes|merge(_attributes.class|default([]))) %}
