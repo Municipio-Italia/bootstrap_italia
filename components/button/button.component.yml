@@ -166,6 +166,10 @@ props:
       type: string
       title: 'Label'
       description: 'Visible button text.'
+    label_suffix:
+      type: string
+      title: 'Hidden label suffix'
+      description: 'Visually hidden text appended after the label (e.g. the name of the content a generic "Scarica" refers to). Rendered as span.visually-hidden, preceded by a space.'
     url:
       type: string
       title: 'URL'

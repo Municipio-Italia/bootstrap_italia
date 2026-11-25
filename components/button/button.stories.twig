@@ -443,4 +443,11 @@
     </div>
   {% endstory %}
 
+  {% story label_suffix with { name: '16. Suffisso nascosto (label_suffix)' } %}
+    <div class="d-flex gap-2 align-items-center flex-wrap mb-3">
+      {% include 'bootstrap_italia:button' with { label: 'Scarica', label_suffix: 'il regolamento', variant: 'primary__outline__sm', attributes: create_attribute({ id: 'btn-suffix' }) } only %}
+      {% include 'bootstrap_italia:button' with { label: 'Scarica', label_suffix: 'il bilancio', color: 'primary', icon: { name: 'it-download', decorative: true }, attributes: create_attribute({ id: 'btn-suffix-icon' }) } only %}
+    </div>
+  {% endstory %}
+
 {% endstories %}
