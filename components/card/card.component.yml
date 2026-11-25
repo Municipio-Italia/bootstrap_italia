@@ -1,0 +1,288 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Card
+status: experimental
+description: 'AGID `.it-card` (Bootstrap Italia 3): title, media, body, taxonomy footer, dates and actions, with inline, banner and profile layouts. Composes image, icon, chip, avatar and button.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/card/"
+variants:
+  inline:
+    title: 'Inline'
+    description: 'Content beside the image (.it-card-inline).'
+  inline_reverse:
+    title: 'Inline reverse'
+    description: 'Inline with the image on the other side (.it-card-inline-reverse).'
+  inline_mini:
+    title: 'Inline mini'
+    description: 'Compact inline card (.it-card-inline-mini): small title, no body.'
+  banner:
+    title: 'Banner'
+    description: 'Banner card with a large decorative icon (.it-card-banner).'
+  profile:
+    title: 'Profile / place'
+    description: 'Person or place card (.it-card-profile) with avatar or image in the header.'
+props:
+  type: object
+  properties:
+    layout:
+      type: string
+      title: 'Layout'
+      description: 'Overrides the value derived from variant. Empty: standard card.'
+      enum: ['', inline, inline_reverse, inline_mini, banner, profile]
+    title:
+      type: string
+      title: 'Title'
+      description: 'Card title (.it-card-title, or .it-card-profile-name in the profile layout).'
+    url:
+      type: string
+      title: 'URL'
+      description: 'Target of the title link, the single main link of the card. Empty: plain title (AGID banner with CTA).'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: 'Title heading level from the page outline. Default: 3 (AGID).'
+      enum: [2, 3, 4, 5, 6]
+    external:
+      type: boolean
+      title: 'External link'
+      description: 'Adds the visually hidden "(link esterno)" and, unless `title_icon` is set, the decorative it-external-link icon.'
+    title_suffix:
+      type: string
+      title: 'Hidden title suffix'
+      description: 'Visually hidden text appended to the title link (e.g. "(Formato ODT, 200Kb)", "(link esterno su Designers Italia)").'
+    title_icon:
+      type: object
+      title: 'Title icon'
+      description: 'Icon in .it-card-title-icon-wrapper (bootstrap_italia:icon context). With a `label` it is informative (role img + title, e.g. "Tipo: Video"), otherwise decorative.'
+      properties:
+        name:
+          type: string
+        label:
+          type: string
+        attributes:
+          type: object
+          title: 'HTML attributes (plain map)'
+      required:
+        - name
+    image:
+      type: object
+      title: 'Image'
+      description: 'bootstrap_italia:image context (`attributes` as plain map). `ratio` defaults to 16x9 (1x1 inline and profile). Adds .it-card-image. In the profile layout it fills .it-card-profile-image.'
+      properties:
+        src:
+          type: string
+        alt:
+          type: string
+        ratio:
+          type: string
+          enum: ['', '1x1', '3x2', '4x3', '16x9', '21x9']
+        attributes:
+          type: object
+          title: 'HTML attributes (plain map)'
+      required:
+        - src
+    banner_icon:
+      type: object
+      title: 'Banner icon'
+      description: 'Decorative icon of the banner layout (.it-card-banner-icon-wrapper, xl, secondary).'
+      properties:
+        name:
+          type: string
+      required:
+        - name
+    profile:
+      type: object
+      title: 'Profile header'
+      description: 'Profile layout header: `role` (.it-card-profile-role), `type` (.it-card-profile-type, places), `avatar` (bootstrap_italia:avatar context, size xl) or `icon` (place placeholder in .it-card-profile-image-icon-wrapper).'
+      properties:
+        role:
+          type: string
+        type:
+          type: string
+        avatar:
+          type: object
+        icon:
+          type: object
+          properties:
+            name:
+              type: string
+          required:
+            - name
+    subtitle:
+      type: string
+      title: 'Subtitle'
+      description: 'p.it-card-subtitle in the body.'
+    signature:
+      type: string
+      title: 'Signature'
+      description: 'address.it-card-signature (author), e.g. "di Maria Verde".'
+    text:
+      type: string
+      title: 'Text'
+      description: 'p.it-card-text in the body.'
+    details:
+      type: array
+      title: 'Description list'
+      description: 'dl.it-card-description-list rows (profile and place cards): `term`, `value`, optional `url` (value becomes an .it-card-link).'
+      items:
+        type: object
+        properties:
+          term:
+            type: string
+          value:
+            type: string
+          url:
+            type: string
+        required:
+          - term
+          - value
+    related:
+      type: object
+      title: 'Related contents'
+      description: 'ul.list-group.list-group-flush[role=list] of related links in the body. `label` is its aria-label (default "Contenuti in evidenza:").'
+      properties:
+        label:
+          type: string
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+              url:
+                type: string
+            required:
+              - label
+              - url
+    category:
+      type: object
+      title: 'Category'
+      description: 'a.it-card-category.it-card-link in the footer taxonomy, prefixed by a hidden "Categoria correlata: " (span without url).'
+      properties:
+        label:
+          type: string
+        url:
+          type: string
+      required:
+        - label
+    topics:
+      type: object
+      title: 'Topics'
+      description: 'ul.it-card-chips of link chips (hidden "Argomento: " each). `label` is the list aria-label (default "Argomenti correlati: ").'
+      properties:
+        label:
+          type: string
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+              url:
+                type: string
+            required:
+              - label
+              - url
+    status:
+      type: object
+      title: 'Status'
+      description: 'Status chip in the footer taxonomy (services, calls). `prefix` is its hidden context (default "Stato del servizio: "; calls: "Stato del bando: "). `color` defaults to success.'
+      properties:
+        label:
+          type: string
+        color:
+          type: string
+          enum: ['', primary, secondary, success, warning, danger]
+        prefix:
+          type: string
+      required:
+        - label
+    date:
+      type: object
+      title: 'Date'
+      description: 'time.it-card-date in the footer: `datetime` (machine value) and `label` (visible).'
+      properties:
+        datetime:
+          type: string
+        label:
+          type: string
+      required:
+        - datetime
+        - label
+    deadline:
+      type: object
+      title: 'Deadline'
+      description: 'span.it-card-date.text-warning with a visible "Scadenza: " (`prefix`) and a time element.'
+      properties:
+        datetime:
+          type: string
+        label:
+          type: string
+        prefix:
+          type: string
+      required:
+        - datetime
+        - label
+    actions:
+      type: object
+      title: 'Actions'
+      description: 'div.it-card-actions (div.it-card-footer in the banner layout). `label`: aria-label (default "Link correlati:", empty string for none); `intro`: visible lead text (e.g. "Scarica come:"); `items`: `label`, `url`, `hidden` (visually hidden suffix), `button` (true: outline button instead of .it-card-link; without url renders a <button>), `color` (button color, default secondary).'
+      properties:
+        label:
+          type: string
+        intro:
+          type: string
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+              url:
+                type: string
+              hidden:
+                type: string
+              button:
+                type: boolean
+              color:
+                type: string
+                enum: [primary, secondary]
+            required:
+              - label
+    full_height:
+      type: boolean
+      title: 'Full height'
+      description: 'Stretches the card to the row height (.it-card-height-full).'
+    shadow:
+      type: string
+      title: 'Shadow'
+      description: 'sm (default, shadow-sm), md (shadow), lg (shadow-lg), or empty for none.'
+      enum: ['', sm, md, lg]
+    border:
+      type: boolean
+      title: 'Border'
+      description: 'Adds .border. Default: true.'
+    rounded:
+      type: boolean
+      title: 'Rounded'
+      description: 'Adds .rounded. Default: true.'
+    border_top:
+      type: string
+      title: 'Top border color'
+      description: 'Decorative colored top border (.it-card-border-top-{color}).'
+      enum: ['', primary, secondary, success, warning, danger]
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `<article>` root.'
+  required:
+    - title
+slots:
+  content:
+    title: 'Extra body content'
+    description: 'Rendered in .it-card-body after the text (e.g. event date and time with <time> elements).'
+  footer:
+    title: 'Extra footer content'
+    description: 'Rendered at the end of footer.it-card-footer (e.g. the distance and map link of a place card).'

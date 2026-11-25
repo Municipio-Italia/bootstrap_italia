@@ -1,0 +1,358 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Card component.
+ *
+ * AGID `.it-card` built from primitives: image (`bootstrap_italia:image`,
+ * ratio wrapper), icons (`bootstrap_italia:icon`), topic and status chips
+ * (`bootstrap_italia:chip`), profile avatar (`bootstrap_italia:avatar`) and
+ * action buttons (`bootstrap_italia:button`). CSS only, no JS.
+ *
+ * Subareas, in DOM order (AGID):
+ *   1. title (`hN.it-card-title > a`, optional title icon and hidden texts);
+ *   2. media (`.it-card-image-wrapper`, after the title in the DOM, shown on
+ *      top by CSS) or banner icon;
+ *   3. body (`.it-card-body`: subtitle, signature, text, description list,
+ *      related contents, `content` slot);
+ *   4. footer (`footer.it-card-footer`: taxonomy with category, topic chips
+ *      or status chip; date or deadline; `footer` slot);
+ *   5. actions (`.it-card-actions`; `.it-card-footer` in the banner layout).
+ * Inline layouts wrap 1, 3, 4 and 5 in `.it-card-inline-content` and render
+ * the media after it. The profile layout replaces 1-2 with
+ * `.it-card-profile-header`.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/card/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant       (string): Optional SDC variant deriving `layout`:
+ *                             `inline`, `inline_reverse`, `inline_mini`,
+ *                             `banner`, `profile`.
+ *   - layout        (string): Same values, or empty (standard card).
+ *   - title         (string, required): Title.
+ *   - url           (string): Title link (the single main link).
+ *   - heading_level (integer): 2-6, default 3.
+ *   - external      (boolean): External title link.
+ *   - title_suffix  (string): Hidden text appended to the title.
+ *   - title_icon    (object): Icon next to the title.
+ *   - image         (object): bootstrap_italia:image context.
+ *   - banner_icon   (object): Banner icon (`name`).
+ *   - profile       (object): `role`, `type`, `avatar`, `icon`.
+ *   - subtitle      (string): Body subtitle.
+ *   - signature     (string): Author line.
+ *   - text          (string): Body text.
+ *   - details       (array): `term`/`value`/`url` rows.
+ *   - related       (object): `label`, `items[]` (`label`, `url`).
+ *   - category      (object): `label`, `url`.
+ *   - topics        (object): `label`, `items[]` (`label`, `url`).
+ *   - status        (object): `label`, `color`, `prefix`.
+ *   - date          (object): `datetime`, `label`.
+ *   - deadline      (object): `datetime`, `label`, `prefix`.
+ *   - actions       (object): `label`, `intro`, `items[]` (`label`, `url`,
+ *                             `hidden`, `button`, `color`).
+ *   - full_height   (boolean): .it-card-height-full.
+ *   - shadow        (string): `sm` (default), `md`, `lg` or empty.
+ *   - border        (boolean): Default true.
+ *   - rounded       (boolean): Default true.
+ *   - border_top    (string): Decorative top border color.
+ *   - attributes    (Drupal\Core\Template\Attribute): `<article>` attributes.
+ *
+ * Slots:
+ *   - content: extra body content (after the text).
+ *   - footer:  extra footer content (after taxonomy and dates).
+ *
+ * Accessibility:
+ *   - the card is an `<article>`; the title link is its single main link:
+ *     other links (category, topics, actions) are separate and explicit;
+ *   - pick `heading_level` from the page outline (AGID uses h3, h4 for
+ *     services and profiles);
+ *   - every contextual label is translated and uses the AGID wording:
+ *     "Categoria correlata: ", "Argomenti correlati: ", "Argomento: ",
+ *     "Stato del servizio: ", "Scadenza: ", "Link correlati:",
+ *     "Contenuti in evidenza:", "(link esterno)";
+ *   - dates use `<time datetime>` with a machine-readable value;
+ *   - the status is conveyed by text, never by the chip color alone;
+ *   - title, banner and placeholder icons are decorative unless the title
+ *     icon has a `label` (media type, e.g. "Tipo: Video");
+ *   - images need a meaningful `alt`, or `alt: ''` when decorative;
+ *   - action links repeating generic text ("Scarica", "Scopri di più") must
+ *     carry a `hidden` suffix naming the content;
+ *   - the top border color is decorative only.
+ *
+ * ── Usage: card with image, category and date ───────────────────────────
+ *   {% include 'bootstrap_italia:card' with {
+ *     title: 'Titolo della notizia',
+ *     url: '/notizie/1',
+ *     image: { src: '/img/notizia.jpg', alt: '' },
+ *     text: 'Testo breve della notizia.',
+ *     category: { label: 'Notizie', url: '/notizie' },
+ *     date: { datetime: '2026-10-12', label: '12 ottobre 2026' },
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_layout = _variant in ['inline', 'inline_reverse', 'inline_mini', 'banner', 'profile'] ? _variant : '' %}
+
+  {% set _layout = layout ?? _variant_layout %}
+  {% set _title = title|default('') %}
+  {% set _url = url|default('') %}
+  {% set _heading_tag = 'h' ~ heading_level|default(3) %}
+  {% set _external = external ?? false %}
+  {% set _title_suffix = title_suffix|default('') %}
+  {% set _title_icon = title_icon|default(_external ? { name: 'it-external-link' } : {}) %}
+  {% set _image = image|default({}) %}
+  {% set _banner_icon = banner_icon|default({}) %}
+  {% set _profile = profile|default({}) %}
+  {% set _subtitle = subtitle|default('') %}
+  {% set _signature = signature|default('') %}
+  {% set _text = text|default('') %}
+  {% set _details = details|default([]) %}
+  {% set _related = related|default({}) %}
+  {% set _category = category|default({}) %}
+  {% set _topics = topics|default({}) %}
+  {% set _status = status|default({}) %}
+  {% set _date = date|default({}) %}
+  {% set _deadline = deadline|default({}) %}
+  {% set _actions = actions|default({}) %}
+  {% set _full_height = full_height ?? false %}
+  {% set _shadow = shadow ?? 'sm' %}
+  {% set _border = border ?? true %}
+  {% set _rounded = rounded ?? true %}
+  {% set _border_top = border_top ?? '' %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _inline = _layout in ['inline', 'inline_reverse', 'inline_mini'] %}
+  {% set _is_profile = _layout == 'profile' %}
+  {% set _is_banner = _layout == 'banner' %}
+  {% set _has_image = _image.src is not empty %}
+
+  {% set _classes = [
+    'it-card',
+    _has_image and not _is_profile ? 'it-card-image',
+    _inline ? 'it-card-inline',
+    _layout == 'inline_reverse' ? 'it-card-inline-reverse',
+    _layout == 'inline_mini' ? 'it-card-inline-mini',
+    _is_banner ? 'it-card-banner',
+    _is_profile ? 'it-card-profile',
+    _full_height ? 'it-card-height-full',
+    _border_top ? 'it-card-border-top',
+    _border_top ? 'it-card-border-top-' ~ _border_top,
+    _rounded ? 'rounded',
+    {sm: 'shadow-sm', md: 'shadow', lg: 'shadow-lg'}[_shadow] ?? '',
+    _border ? 'border',
+  ]|filter(c => c) %}
+  {% set _attributes = _attributes.setAttribute('class', _classes|merge(_attributes.class|default([]))) %}
+
+  {% set _hidden_space = ' ' %}
+
+  {# Title (standard, inline, banner) #}
+  {% set _title_markup %}
+    <{{ _heading_tag }} class="{{ ['it-card-title', _title_icon is not empty ? 'it-card-title-icon', _layout == 'inline_mini' ? 'h4']|filter(c => c)|join(' ') }}">
+      {% set _title_inner %}
+        {{- _title -}}
+        {%- if _external %}<span class="visually-hidden">{{ _hidden_space }}{{ '(external link)'|t({}, {'context': 'Bootstrap Italia card'}) }}</span>{% endif -%}
+        {%- if _title_suffix is not empty %}<span class="visually-hidden">{{ _hidden_space }}{{ _title_suffix }}</span>{% endif -%}
+        {%- if _title_icon is not empty -%}
+          <div class="it-card-title-icon-wrapper">
+            {% include 'bootstrap_italia:icon' with _title_icon|merge({
+              color: 'primary',
+              decorative: _title_icon.label is empty,
+              attributes: create_attribute(_title_icon.attributes|default({})),
+            }) only %}
+          </div>
+        {%- endif -%}
+      {% endset %}
+      {% if _url is not empty %}<a href="{{ _url }}">{{ _title_inner }}</a>{% else %}{{ _title_inner }}{% endif %}
+    </{{ _heading_tag }}>
+  {% endset %}
+
+  {# Media #}
+  {% set _media_markup %}
+    {% if _has_image and not _is_profile %}
+      <div class="it-card-image-wrapper">
+        {% include 'bootstrap_italia:image' with _image|merge({
+          ratio: _image.ratio ?? (_inline ? '1x1' : '16x9'),
+          attributes: create_attribute(_image.attributes|default({})),
+        }) only %}
+      </div>
+    {% elseif _is_banner and _banner_icon is not empty %}
+      <div class="it-card-banner-icon-wrapper">
+        {% include 'bootstrap_italia:icon' with {
+          name: _banner_icon.name,
+          size: 'xl',
+          color: 'secondary',
+          decorative: true,
+          attributes: create_attribute(),
+        } only %}
+      </div>
+    {% endif %}
+  {% endset %}
+
+  {# Profile header #}
+  {% set _profile_markup %}
+    <div class="it-card-profile-header">
+      <div class="it-card-profile-content">
+        <{{ _heading_tag }} class="it-card-profile-name">
+          {% if _url is not empty %}<a href="{{ _url }}">{{ _title }}</a>{% else %}{{ _title }}{% endif %}
+        </{{ _heading_tag }}>
+        {% if _profile.role is not empty %}<p class="it-card-profile-role">{{ _profile.role }}</p>{% endif %}
+        {% if _profile.type is not empty %}<p class="it-card-profile-type">{{ _profile.type }}</p>{% endif %}
+      </div>
+      {% if _profile.avatar is not empty %}
+        {% include 'bootstrap_italia:avatar' with _profile.avatar|merge({
+          size: _profile.avatar.size|default('xl'),
+          attributes: create_attribute(_profile.avatar.attributes|default({})),
+        }) only %}
+      {% elseif _has_image %}
+        {% set _profile_image_attrs = _image.attributes|default({}) %}
+        {% include 'bootstrap_italia:image' with _image|merge({
+          ratio: _image.ratio ?? '1x1',
+          attributes: create_attribute(_profile_image_attrs|merge({
+            class: ['it-card-profile-image']|merge(_profile_image_attrs.class|default([])),
+          })),
+        }) only %}
+      {% elseif _profile.icon is not empty %}
+        <div class="it-card-profile-image ratio ratio-1x1">
+          <div class="it-card-profile-image-icon-wrapper">
+            {% include 'bootstrap_italia:icon' with {
+              name: _profile.icon.name,
+              decorative: true,
+              attributes: create_attribute(),
+            } only %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  {% endset %}
+
+  {# Body #}
+  {% set _body_markup %}
+    {% if _subtitle or _signature or _text or _details or _related.items|default([]) or content is not empty %}
+      <div class="it-card-body">
+        {% if _subtitle is not empty %}<p class="it-card-subtitle">{{ _subtitle }}</p>{% endif %}
+        {% if _signature is not empty %}<address class="it-card-signature">{{ _signature }}</address>{% endif %}
+        {% if _text is not empty %}<p class="it-card-text">{{ _text }}</p>{% endif %}
+        {% if _details is not empty %}
+          <dl class="it-card-description-list">
+            {% for _row in _details %}
+              <div>
+                <dt>{{ _row.term }}</dt>
+                <dd>{% if _row.url is not empty %}<a class="it-card-link" href="{{ _row.url }}">{{ _row.value }}</a>{% else %}{{ _row.value }}{% endif %}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+        {% endif %}
+        {% if _related.items|default([]) is not empty %}
+          <ul class="list-group list-group-flush" role="list" aria-label="{{ _related.label ?? 'Featured content:'|t({}, {'context': 'Bootstrap Italia card'}) }}">
+            {% for _item in _related.items %}
+              <li class="list-group-item"><a href="{{ _item.url }}">{{ _item.label }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {{ content }}
+      </div>
+    {% endif %}
+  {% endset %}
+
+  {# Footer #}
+  {% set _has_taxonomy = _category is not empty or _topics.items|default([]) is not empty or _status is not empty %}
+  {% set _footer_markup %}
+    {% if _has_taxonomy or _date is not empty or _deadline is not empty or footer is not empty %}
+      <footer class="it-card-footer">
+        {% if _has_taxonomy %}
+          <div class="it-card-taxonomy">
+            {% if _category is not empty %}
+              {% set _category_tag = _category.url is not empty ? 'a' : 'span' %}
+              <{{ _category_tag }} class="it-card-category{{ _category.url is not empty ? ' it-card-link' }}"{% if _category.url is not empty %} href="{{ _category.url }}"{% endif %}>
+                <span class="visually-hidden">{{ 'Related category: '|t({}, {'context': 'Bootstrap Italia card'}) }}</span>{{ _category.label -}}
+              </{{ _category_tag }}>
+            {% endif %}
+            {% if _topics.items|default([]) is not empty %}
+              <ul class="it-card-chips" aria-label="{{ _topics.label ?? 'Related topics: '|t({}, {'context': 'Bootstrap Italia card'}) }}">
+                {% for _topic in _topics.items %}
+                  <li class="list-item">
+                    {% include 'bootstrap_italia:chip' with {
+                      label: _topic.label,
+                      url: _topic.url,
+                      label_prefix: 'Topic: '|t({}, {'context': 'Bootstrap Italia card'}),
+                      attributes: create_attribute(),
+                    } only %}
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if _status is not empty %}
+              {% include 'bootstrap_italia:chip' with {
+                label: _status.label,
+                color: _status.color ?? 'success',
+                label_prefix: _status.prefix ?? 'Service status: '|t({}, {'context': 'Bootstrap Italia card'}),
+                attributes: create_attribute(),
+              } only %}
+            {% endif %}
+          </div>
+        {% endif %}
+        {% if _deadline is not empty %}
+          <span class="it-card-date text-warning">
+            <strong>{{ _deadline.prefix ?? 'Deadline: '|t({}, {'context': 'Bootstrap Italia card'}) }}</strong><time class="it-card-date text-warning" datetime="{{ _deadline.datetime }}">{{ _deadline.label }}</time>
+          </span>
+        {% elseif _date is not empty %}
+          <time class="it-card-date" datetime="{{ _date.datetime }}">{{ _date.label }}</time>
+        {% endif %}
+        {{ footer }}
+      </footer>
+    {% endif %}
+  {% endset %}
+
+  {# Actions #}
+  {% set _actions_markup %}
+    {% if _actions.items|default([]) is not empty %}
+      {% set _actions_label = _actions.label ?? 'Related links:'|t({}, {'context': 'Bootstrap Italia card'}) %}
+      <div class="{{ _is_banner ? 'it-card-footer' : 'it-card-actions' }}"{% if _actions_label is not empty %} aria-label="{{ _actions_label }}"{% endif %}>
+        {% if _actions.intro is not empty %}<span class="me-2">{{ _actions.intro }}</span>{% endif %}
+        {% for _action in _actions.items %}
+          {% if _action.button ?? false %}
+            {% include 'bootstrap_italia:button' with {
+              label: _action.label,
+              label_suffix: _action.hidden|default(''),
+              url: _action.url|default(''),
+              color: _action.color|default(_is_banner ? 'primary' : 'secondary'),
+              outline: true,
+              attributes: create_attribute(),
+            } only %}
+          {% else %}
+            <a class="it-card-link" href="{{ _action.url }}">{{ _action.label }}{% if _action.hidden is not empty %}<span class="visually-hidden"> {{ _action.hidden }}</span>{% endif %}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endset %}
+
+  {# Component #}
+  <article{{ _attributes }}>
+    {% if _is_profile %}
+      {{ _profile_markup }}
+      {{ _body_markup }}
+      {{ _footer_markup }}
+      {{ _actions_markup }}
+    {% elseif _inline %}
+      <div class="it-card-inline-content">
+        {{ _title_markup }}
+        {{ _body_markup }}
+        {{ _footer_markup }}
+        {{ _actions_markup }}
+      </div>
+      {{ _media_markup }}
+    {% else %}
+      {{ _title_markup }}
+      {{ _media_markup }}
+      {{ _body_markup }}
+      {{ _footer_markup }}
+      {{ _actions_markup }}
+    {% endif %}
+  </article>
+{% endapply %}

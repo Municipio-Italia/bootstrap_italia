@@ -21,3 +21,35 @@ msgstr "Progresso"
 msgctxt "Bootstrap Italia current item"
 msgid "active"
 msgstr "attivo"
+
+msgctxt "Bootstrap Italia card"
+msgid "Related category: "
+msgstr "Categoria correlata: "
+
+msgctxt "Bootstrap Italia card"
+msgid "Related topics: "
+msgstr "Argomenti correlati: "
+
+msgctxt "Bootstrap Italia card"
+msgid "Topic: "
+msgstr "Argomento: "
+
+msgctxt "Bootstrap Italia card"
+msgid "Service status: "
+msgstr "Stato del servizio: "
+
+msgctxt "Bootstrap Italia card"
+msgid "Deadline: "
+msgstr "Scadenza: "
+
+msgctxt "Bootstrap Italia card"
+msgid "Related links:"
+msgstr "Link correlati:"
+
+msgctxt "Bootstrap Italia card"
+msgid "Featured content:"
+msgstr "Contenuti in evidenza:"
+
+msgctxt "Bootstrap Italia card"
+msgid "(external link)"
+msgstr "(link esterno)"

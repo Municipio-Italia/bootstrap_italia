@@ -1,0 +1,225 @@
+{% stories card with { title: 'Bootstrap Italia/Components/Card' } %}
+
+  {% story basic with { name: '1. Base: titolo, testo, categoria e data' } %}
+    <div class="row"><div class="col-12 col-md-6 col-lg-4">
+      {% include 'bootstrap_italia:card' with {
+        title: 'Titolo della notizia',
+        url: '#',
+        text: 'Testo breve che descrive il contenuto della card.',
+        category: { label: 'Notizie', url: '#' },
+        date: { datetime: '2026-10-12', label: '12 ottobre 2026' },
+        attributes: create_attribute({ id: 'card-basic' }),
+      } only %}
+    </div></div>
+  {% endstory %}
+
+  {% story image with { name: '2. Immagine, link esterno, icona tipo media' } %}
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-4">
+        {% include 'bootstrap_italia:card' with {
+          title: 'Notizia con immagine',
+          url: '#',
+          image: { src: 'https://picsum.photos/640/360?image=1048', alt: '' },
+          text: 'Testo breve della notizia.',
+          category: { label: 'Notizie', url: '#' },
+          date: { datetime: '2026-10-12', label: '12 ottobre 2026' },
+          attributes: create_attribute({ id: 'card-image' }),
+        } only %}
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        {% include 'bootstrap_italia:card' with {
+          title: 'Portale dei servizi regionali',
+          url: 'https://example.org',
+          external: true,
+          text: 'Il collegamento apre un sito esterno.',
+          attributes: create_attribute({ id: 'card-external' }),
+        } only %}
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        {% include 'bootstrap_italia:card' with {
+          title: 'Consiglio comunale del 10 ottobre',
+          url: '#',
+          image: { src: 'https://picsum.photos/640/360?image=1067', alt: '' },
+          title_icon: { name: 'it-video', label: 'Tipo: Video' },
+          text: 'Registrazione della seduta.',
+          attributes: create_attribute({ id: 'card-media' }),
+        } only %}
+      </div>
+    </div>
+  {% endstory %}
+
+  {% story service with { name: '3. Servizio e bando: chip di stato, argomenti, scadenza' } %}
+    <div class="row">
+      <div class="col-12 col-md-6">
+        {% include 'bootstrap_italia:card' with {
+          title: 'Iscrizione al nido d’infanzia',
+          url: '#',
+          heading_level: 4,
+          text: 'Domanda di iscrizione ai nidi comunali.',
+          topics: { items: [ { label: 'Istruzione', url: '#' }, { label: 'Famiglia', url: '#' } ] },
+          status: { label: 'Attivo' },
+          attributes: create_attribute({ id: 'card-service' }),
+        } only %}
+      </div>
+      <div class="col-12 col-md-6">
+        {% include 'bootstrap_italia:card' with {
+          title: 'Bando contributi affitto 2026',
+          url: '#',
+          heading_level: 4,
+          text: 'Contributi per il sostegno all’affitto.',
+          status: { label: 'Aperto', prefix: 'Stato del bando: ' },
+          deadline: { datetime: '2026-12-31', label: '31 dicembre 2026' },
+          attributes: create_attribute({ id: 'card-call' }),
+        } only %}
+      </div>
+    </div>
+  {% endstory %}
+
+  {% story document with { name: '4. Documento con azioni di download' } %}
+    <div class="row"><div class="col-12 col-md-8">
+      {% include 'bootstrap_italia:card' with {
+        title: 'Regolamento per l’uso degli spazi pubblici',
+        url: '#',
+        title_icon: { name: 'it-file-pdf-ext', label: 'Tipo: Documento' },
+        text: 'Approvato con delibera n. 12/2026.',
+        date: { datetime: '2026-03-02', label: '2 marzo 2026' },
+        actions: {
+          label: '',
+          intro: 'Scarica come:',
+          items: [
+            { label: 'PDF (300 Kb)', url: '#', hidden: 'Regolamento per l’uso degli spazi pubblici' },
+            { label: 'ODT (200 Kb)', url: '#', hidden: 'Regolamento per l’uso degli spazi pubblici' },
+          ],
+        },
+        attributes: create_attribute({ id: 'card-document' }),
+      } only %}
+    </div></div>
+  {% endstory %}
+
+  {% story profile with { name: '5. Profilo (avatar) e luogo (immagine, dettagli, slot footer)' } %}
+    <div class="row">
+      <div class="col-12 col-md-6">
+        {% include 'bootstrap_italia:card' with {
+          layout: 'profile',
+          title: 'Mario Rossi',
+          url: '#',
+          heading_level: 4,
+          profile: { role: 'Sindaco', type: 'Persona politica', avatar: { initials: 'MR', label: 'Mario Rossi' } },
+          details: [
+            { term: 'Email', value: 'sindaco@example.org', url: 'mailto:sindaco@example.org' },
+            { term: 'Telefono', value: '055 000000' },
+          ],
+          attributes: create_attribute({ id: 'card-profile' }),
+        } only %}
+      </div>
+      <div class="col-12 col-md-6">
+        {% embed 'bootstrap_italia:card' with {
+          variant: 'profile',
+          title: 'Biblioteca comunale',
+          url: '#',
+          heading_level: 4,
+          profile: { type: 'Luogo' },
+          image: { src: 'https://picsum.photos/300/300?image=1040', alt: '' },
+          details: [ { term: 'Indirizzo', value: 'Via Roma 1, 50065 Pontassieve' } ],
+          attributes: create_attribute({ id: 'card-place' }),
+        } only %}
+          {% block footer %}<a class="it-card-link" href="#">Vedi sulla mappa</a>{% endblock %}
+        {% endembed %}
+      </div>
+      <div class="col-12 col-md-6">
+        {% include 'bootstrap_italia:card' with {
+          variant: 'profile',
+          title: 'Ufficio anagrafe',
+          url: '#',
+          heading_level: 4,
+          profile: { type: 'Ufficio', icon: { name: 'it-pa' } },
+          attributes: create_attribute({ id: 'card-place-icon' }),
+        } only %}
+      </div>
+    </div>
+  {% endstory %}
+
+  {% story related with { name: '6. Lista di contenuti affini' } %}
+    <div class="row"><div class="col-12 col-md-6">
+      {% include 'bootstrap_italia:card' with {
+        title: 'Ambiente',
+        url: '#',
+        text: 'Argomento: ambiente e territorio.',
+        related: { items: [ { label: 'Raccolta differenziata', url: '#' }, { label: 'Verde pubblico', url: '#' }, { label: 'Qualità dell’aria', url: '#' } ] },
+        actions: { items: [ { label: 'Vedi tutto', url: '#', hidden: 'su Ambiente' } ] },
+        attributes: create_attribute({ id: 'card-related' }),
+      } only %}
+    </div></div>
+  {% endstory %}
+
+  {% story banner with { name: '7. Banner' } %}
+    <div class="row"><div class="col-12 col-md-6">
+      {% include 'bootstrap_italia:card' with {
+        variant: 'banner',
+        title: 'Prenota un appuntamento',
+        banner_icon: { name: 'it-calendar' },
+        subtitle: 'Prenota un appuntamento con gli uffici comunali.',
+        actions: { items: [ { label: 'Prenota', url: '#', hidden: 'su Prenota un appuntamento' } ] },
+        attributes: create_attribute({ id: 'card-banner' }),
+      } only %}
+    </div></div>
+  {% endstory %}
+
+  {% story cta with { name: '7b. Azioni come pulsanti outline' } %}
+    <div class="row"><div class="col-12 col-md-6">
+      {% include 'bootstrap_italia:card' with {
+        title: 'Richiedi il certificato anagrafico',
+        url: '#',
+        heading_level: 4,
+        text: 'Servizio online disponibile con SPID o CIE.',
+        actions: { items: [ { label: 'Accedi al servizio', url: '#', hidden: 'Richiedi il certificato anagrafico', button: true } ] },
+        attributes: create_attribute({ id: 'card-cta' }),
+      } only %}
+    </div></div>
+  {% endstory %}
+
+  {% story inline with { name: '8. Inline, inline reverse, inline mini' } %}
+    <div class="row g-3">
+      {% for v in ['inline', 'inline_reverse', 'inline_mini'] %}
+        <div class="col-12 col-lg-6">
+          {% include 'bootstrap_italia:card' with {
+            variant: v,
+            title: 'Card ' ~ v,
+            url: '#',
+            image: { src: 'https://picsum.photos/300/300?image=1036', alt: '' },
+            text: v == 'inline_mini' ? '' : 'Testo della card inline.',
+            category: { label: 'Notizie', url: '#' },
+            attributes: create_attribute({ id: 'card-' ~ v }),
+          } only %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endstory %}
+
+  {% story decorations with { name: '9. Bordo superiore, ombre, valori vuoti espliciti' } %}
+    <div class="row g-3">
+      {% for c in ['primary', 'secondary', 'success', 'warning', 'danger'] %}
+        <div class="col-12 col-md-4">
+          {% include 'bootstrap_italia:card' with { title: 'Bordo ' ~ c, url: '#', border_top: c, full_height: true } only %}
+        </div>
+      {% endfor %}
+      {% for s in ['md', 'lg'] %}
+        <div class="col-12 col-md-4">
+          {% include 'bootstrap_italia:card' with { title: 'Ombra ' ~ s, url: '#', shadow: s } only %}
+        </div>
+      {% endfor %}
+      <div class="col-12 col-md-4">
+        {% include 'bootstrap_italia:card' with {
+          title: 'Senza ombra, bordo e arrotondamento',
+          shadow: '',
+          border: false,
+          rounded: false,
+          layout: '',
+          variant: 'banner',
+          attributes: create_attribute({ id: 'card-empty' }),
+        } only %}
+      </div>
+    </div>
+  {% endstory %}
+
+{% endstories %}
