@@ -4,7 +4,7 @@
     {% set body %}<p>Testo di esempio del callout base, senza variante colore.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Titolo callout',
-      icon: { name: 'it-info-circle', label: 'Informazione' },
+      icon: { name: 'it-info-circle', label: 'Informazione', attributes: create_attribute() },
       body: body,
     } only %}
   {% endstory %}
@@ -13,32 +13,32 @@
     {% set body %}<p>Callout con variante <strong>primary</strong>.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Informazione',
-      variant: 'primary',
-      icon: { name: 'it-info-circle', label: 'Informazione' },
+      color: 'primary',
+      icon: { name: 'it-info-circle', label: 'Informazione', attributes: create_attribute() },
       body: body,
     } only %}
 
     {% set body %}<p>Callout con variante <strong>success</strong>.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Operazione riuscita',
-      variant: 'success',
-      icon: { name: 'it-check-circle', label: 'Successo' },
+      color: 'success',
+      icon: { name: 'it-check-circle', label: 'Successo', attributes: create_attribute() },
       body: body,
     } only %}
 
     {% set body %}<p>Callout con variante <strong>warning</strong>.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Attenzione',
-      variant: 'warning',
-      icon: { name: 'it-help-circle', label: 'Attenzione' },
+      color: 'warning',
+      icon: { name: 'it-help-circle', label: 'Attenzione', attributes: create_attribute() },
       body: body,
     } only %}
 
     {% set body %}<p>Callout con variante <strong>danger</strong>.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Errore',
-      variant: 'danger',
-      icon: { name: 'it-close-circle', label: 'Errore' },
+      color: 'danger',
+      icon: { name: 'it-close-circle', label: 'Errore', attributes: create_attribute() },
       body: body,
     } only %}
   {% endstory %}
@@ -47,39 +47,39 @@
     {% set body %}<p>Callout highlight base — bordo sinistro, senza colore.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Nota',
-      highlight: true,
+      layout: 'highlight',
       body: body,
     } only %}
 
     {% set body %}<p>Highlight con variante <strong>primary</strong>.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Nota primaria',
-      highlight: true,
-      variant: 'primary',
+      layout: 'highlight',
+      color: 'primary',
       body: body,
     } only %}
 
     {% set body %}<p>Highlight con variante <strong>success</strong>.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Successo',
-      highlight: true,
-      variant: 'success',
+      layout: 'highlight',
+      color: 'success',
       body: body,
     } only %}
 
     {% set body %}<p>Highlight con variante <strong>warning</strong>.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Avviso',
-      highlight: true,
-      variant: 'warning',
+      layout: 'highlight',
+      color: 'warning',
       body: body,
     } only %}
 
     {% set body %}<p>Highlight con variante <strong>danger</strong>.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Errore',
-      highlight: true,
-      variant: 'danger',
+      layout: 'highlight',
+      color: 'danger',
       body: body,
     } only %}
   {% endstory %}
@@ -88,8 +88,8 @@
     {% set body %}<p class="callout-big-text">Paragrafo con font size aumentato tramite classe <code>callout-big-text</code>.</p>{% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Testo grande',
-      variant: 'primary',
-      icon: { name: 'it-info-circle', label: 'Informazione' },
+      color: 'primary',
+      icon: { name: 'it-info-circle', label: 'Informazione', attributes: create_attribute() },
       body: body,
     } only %}
   {% endstory %}
@@ -104,8 +104,8 @@
     {% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Approfondimento',
-      more: true,
-      icon: { name: 'it-info-circle', label: 'Approfondimento' },
+      layout: 'more',
+      icon: { name: 'it-info-circle', label: 'Approfondimento', attributes: create_attribute() },
       collapse_id: 'callout-more-story',
       toggle_label: 'Leggi di più',
       body: body,
@@ -122,14 +122,25 @@
     {% endset %}
     {% include 'bootstrap_italia:callout' with {
       title: 'Documentazione tecnica',
-      more: true,
-      icon: { name: 'it-info-circle', label: 'Documentazione' },
+      layout: 'more',
+      icon: { name: 'it-info-circle', label: 'Documentazione', attributes: create_attribute() },
       collapse_id: 'callout-more-download',
       toggle_label: 'Leggi di più',
       download_url: '#',
       download_label: 'Scarica il documento',
       body: body,
       more_body: more_body,
+    } only %}
+  {% endstory %}
+
+  {% story variants with { name: '7. Variants' } %}
+    {% set body %}<p>Callout configurato tramite la variante <code>warning__highlight</code>.</p>{% endset %}
+    {% include 'bootstrap_italia:callout' with {
+      title: 'Variante',
+      variant: 'warning__highlight',
+      icon: { name: 'it-help-circle', label: 'Attenzione', attributes: create_attribute() },
+      body: body,
+      attributes: create_attribute(),
     } only %}
   {% endstory %}
 

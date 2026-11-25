@@ -1,64 +1,136 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Callout
 status: experimental
-description: >
-  Highlighted content block. Three structural variants controlled by boolean props:
-  standard (default, with callout-inner), highlight (border-left only, no callout-inner),
-  more (callout-more with collapsible in-depth section via Collapse plugin).
-  Color variants (primary/success/warning/danger) are orthogonal and combinable with all structures.
+description: 'Highlighted content block with three layouts (default, highlight, more) and optional color modifiers.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/callout/"
+variants:
+  primary:
+    title: 'Primary'
+    description: 'Preconfigures the callout color as primary with the default layout.'
+  success:
+    title: 'Success'
+    description: 'Preconfigures the callout color as success with the default layout.'
+  warning:
+    title: 'Warning'
+    description: 'Preconfigures the callout color as warning with the default layout.'
+  danger:
+    title: 'Danger'
+    description: 'Preconfigures the callout color as danger with the default layout.'
+  primary__highlight:
+    title: 'Primary highlight'
+    description: 'Preconfigures the callout color as primary and the layout as highlight.'
+  success__highlight:
+    title: 'Success highlight'
+    description: 'Preconfigures the callout color as success and the layout as highlight.'
+  warning__highlight:
+    title: 'Warning highlight'
+    description: 'Preconfigures the callout color as warning and the layout as highlight.'
+  danger__highlight:
+    title: 'Danger highlight'
+    description: 'Preconfigures the callout color as danger and the layout as highlight.'
+  primary__more:
+    title: 'Primary more (in-depth)'
+    description: 'Preconfigures the callout color as primary and the layout as more.'
+  success__more:
+    title: 'Success more (in-depth)'
+    description: 'Preconfigures the callout color as success and the layout as more.'
+  warning__more:
+    title: 'Warning more (in-depth)'
+    description: 'Preconfigures the callout color as warning and the layout as more.'
+  danger__more:
+    title: 'Danger more (in-depth)'
+    description: 'Preconfigures the callout color as danger and the layout as more.'
 props:
   type: object
   properties:
     title:
       type: string
       title: 'Title'
-    variant:
+      description: 'Title text shown in the callout header (rendered as `div.callout-title`, not as a heading).'
+    color:
       type: string
-      title: 'Color variant'
-      description: 'Applies callout-COLOR modifier. Combinable with highlight and more.'
-      enum: ['primary', 'success', 'warning', 'danger']
-    highlight:
-      type: boolean
-      title: 'Highlight'
-      description: 'Renders as callout-highlight: border-left only, no callout-inner, no icon.'
-    more:
-      type: boolean
-      title: 'More (in-depth)'
-      description: 'Renders as callout-more with collapsible section. Requires collapse_id.'
+      title: 'Color'
+      description: 'Optional `callout-COLOR` modifier.'
+      enum:
+        - ''
+        - primary
+        - success
+        - warning
+        - danger
+    layout:
+      type: string
+      title: 'Layout'
+      description: '`default` renders the bordered box with `callout-inner`; `highlight` renders `callout-highlight` (left border only); `more` renders `callout-more` with a collapsible section.'
+      enum:
+        - default
+        - highlight
+        - more
     icon:
       type: object
       title: 'Icon'
-      description: 'Optional context forwarded to bootstrap_italia:icon. The SVG is always decorative (aria-hidden). Set icon.label to add a visually-hidden accessible text span adjacent to the icon.'
-    big_text:
-      type: boolean
-      title: 'Big text'
-      description: 'Adds .callout-big-text to body paragraph for larger font size.'
+      description: 'Optional context forwarded to `bootstrap_italia:icon`. The SVG is always decorative; set `label` to render a visually-hidden text next to it.'
+      properties:
+        name:
+          type: string
+          title: 'Icon name'
+        label:
+          type: string
+          title: 'Accessible text'
+          description: 'Rendered in a `.visually-hidden` span next to the decorative SVG.'
+        size:
+          type: string
+          title: 'Size'
+          enum:
+            - xs
+            - sm
+            - ''
+            - lg
+            - xl
+        color:
+          type: string
+          title: 'Color'
+          enum:
+            - ''
+            - primary
+            - secondary
+            - success
+            - warning
+            - danger
+            - disabled
+            - inverse
+        attributes:
+          type: object
+          title: 'HTML attributes'
+          description: 'Drupal Attribute object forwarded to the nested icon `<svg>` element.'
+      required:
+        - name
     collapse_id:
       type: string
       title: 'Collapse ID'
-      description: 'Unique HTML id used to wire the collapse toggle. Required when more=true.'
+      description: 'HTML id prefix used to wire the collapse toggle. Required when `layout` is `more`; when missing, a unique id is generated.'
     toggle_label:
       type: string
       title: 'Toggle label'
-      description: 'Label for the collapse toggle button. Defaults to "Read more".'
+      description: 'Label of the collapse toggle in the `more` layout. Defaults to "Read more" (translated).'
     download_url:
       type: string
       title: 'Download URL'
-      description: 'Optional PDF download link shown in the more variant collapse header.'
+      description: 'Optional download link shown in the collapse header of the `more` layout.'
     download_label:
       type: string
       title: 'Download label'
-      description: 'Text for the download link. Defaults to "Download PDF".'
+      description: 'Text of the download link. Defaults to "Download" (translated).'
     attributes:
       type: Drupal\Core\Template\Attribute
-      title: 'HTML Attributes'
-      description: 'Drupal Attribute object for the root .callout element.'
+      title: 'HTML attributes'
+      description: 'Drupal Attribute object applied to the root `.callout` element.'
   required:
     - title
 slots:
   body:
-    title: Body
-    description: Main visible content.
+    title: 'Body'
+    description: 'Main visible content. Use `<p class="callout-big-text">` for large text.'
   more_body:
-    title: More / in-depth body
-    description: Collapsible in-depth content. Only rendered in the more variant.
+    title: 'More body'
+    description: 'Collapsible in-depth content, rendered only in the `more` layout.'
