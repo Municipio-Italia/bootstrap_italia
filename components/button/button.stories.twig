@@ -409,6 +409,8 @@
       {% include 'bootstrap_italia:button' with { label: 'Warning', variant: 'warning', attributes: create_attribute() } only %}
       {% include 'bootstrap_italia:button' with { label: 'Danger', variant: 'danger', attributes: create_attribute() } only %}
       {% include 'bootstrap_italia:button' with { label: 'Link', variant: 'link', attributes: create_attribute() } only %}
+      {% include 'bootstrap_italia:button' with { label: 'Link icon before', variant: 'link', icon: { name: 'it-arrow-left' }, icon_position: 'before', attributes: create_attribute() } only %}
+      {% include 'bootstrap_italia:button' with { label: 'Link icon after', variant: 'link', icon: { name: 'it-arrow-right' }, attributes: create_attribute() } only %}
     </div>
     <div class="d-flex gap-2 align-items-center flex-wrap mb-3">
       {% include 'bootstrap_italia:button' with { label: 'Primary outline', variant: 'primary__outline', attributes: create_attribute() } only %}
