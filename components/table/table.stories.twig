@@ -1,0 +1,82 @@
+{% stories table with { title: 'Bootstrap Italia/Components/Table' } %}
+
+  {% story default with { name: '1. Base con caption, intestazioni di riga, footer' } %}
+    {% include 'bootstrap_italia:table' with {
+      caption: 'Lista degli utenti',
+      header: ['#', 'Nome', 'Cognome', 'Città'],
+      rows: [
+        { cells: ['1', 'Mario', 'Rossi', 'Firenze'] },
+        { cells: ['2', 'Anna', 'Bianchi', 'Prato'] },
+        { cells: ['3', { content: 'Larry the Bird', colspan: 2 }, 'Pistoia'] },
+      ],
+      footer: [ { cells: ['Totale', { content: '3 utenti', colspan: 3 }] } ],
+      row_headers: true,
+      head_color: 'light',
+      attributes: create_attribute({ id: 'tb-base' }),
+    } only %}
+  {% endstory %}
+
+  {% story modifiers with { name: '2. Striped, hover, bordered primary, small, responsive (variant)' } %}
+    {% include 'bootstrap_italia:table' with {
+      variant: 'striped__hover__bordered__small__responsive',
+      border_color: 'primary',
+      caption: 'Uffici aperti',
+      caption_top: true,
+      header: ['Ufficio', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Telefono', 'Email'],
+      rows: [
+        { cells: ['Anagrafe', '8-13', '8-13', '8-13', '8-17', '8-13', 'chiuso', '055 000000', 'anagrafe@example.org'] },
+        { cells: ['Tributi', '8-13', 'chiuso', '8-13', '8-17', '8-13', 'chiuso', '055 000001', 'tributi@example.org'] },
+      ],
+      row_headers: true,
+      attributes: create_attribute({ id: 'tb-mod' }),
+    } only %}
+  {% endstory %}
+
+  {% story colors with { name: '3. Colori di tabella, riga, cella, riga attiva, intestazione scura, align-middle' } %}
+    {% include 'bootstrap_italia:table' with {
+      head_color: 'dark',
+      align: 'middle',
+      header: ['Stato', 'Pratica', 'Note'],
+      rows: [
+        { cells: ['Approvata', 'A-12', 'Nessuna'], color: 'success' },
+        { cells: ['Respinta', 'A-13', { content: 'Documenti mancanti', color: 'danger' }] },
+        { cells: ['In corso', 'A-14', 'In verifica'], active: true },
+      ],
+      row_headers: true,
+      attributes: create_attribute({ id: 'tb-col' }),
+    } only %}
+    {% include 'bootstrap_italia:table' with {
+      color: 'primary',
+      rows: [ { cells: ['Tabella', 'table-primary'] } ],
+      row_headers: true,
+      attributes: create_attribute({ id: 'tb-prim' }),
+    } only %}
+  {% endstory %}
+
+  {% story sorted with { name: '4. Colonna ordinata dal chiamante (content + aria-sort), nessun markup inventato' } %}
+    {% set sort_link %}<a href="?order=nome&amp;sort=desc">Nome</a>{% endset %}
+    {% include 'bootstrap_italia:table' with {
+      caption: 'Elenco ordinato per nome',
+      header: [
+        { content: sort_link, attributes: { 'aria-sort': 'ascending' } },
+        { content: 'Cognome' },
+      ],
+      rows: [ { cells: ['Anna', 'Bianchi'] }, { cells: ['Mario', 'Rossi'] } ],
+      attributes: create_attribute({ id: 'tb-sort' }),
+    } only %}
+  {% endstory %}
+
+  {% story slots with { name: '5. Slot head/body/foot (iterazione da template Drupal) e responsive vuoto esplicito' } %}
+    {% set head_rows %}<tr><th scope="col">Voce</th><th scope="col">Importo</th></tr>{% endset %}
+    {% set body_rows %}{% for v in [['Entrate', '100'], ['Uscite', '80']] %}<tr><th scope="row">{{ v[0] }}</th><td>{{ v[1] }}</td></tr>{% endfor %}{% endset %}
+    {% set foot_rows %}<tr><th scope="row">Saldo</th><td>20</td></tr>{% endset %}
+    {% include 'bootstrap_italia:table' with {
+      variant: 'responsive__borderless',
+      responsive: '',
+      caption: 'Bilancio',
+      head_color: 'light',
+      attributes: create_attribute({ id: 'tb-slots' }),
+    }|merge({ head: head_rows, body: body_rows, foot: foot_rows }) only %}
+  {% endstory %}
+
+{% endstories %}

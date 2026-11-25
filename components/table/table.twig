@@ -1,0 +1,172 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Table component.
+ *
+ * `table.table` with optional `<caption>`, a header row (`th[scope=col]`),
+ * body and footer rows and the AGID modifiers; wrapped in
+ * `div.table-responsive(-{bp})` when `responsive` is set. CSS only, no JS.
+ *
+ * Rows and cells are data, so a Drupal template can iterate (e.g. map the
+ * `rows` of views-view-table to `{ cells: row.columns|map(c => c.content) }`)
+ * without writing table markup; for full control the `head`, `body` and
+ * `foot` slots take caller-rendered `<tr>` rows (the component still owns
+ * the `<table>`, its classes, the caption and the wrapper).
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/organizzare-i-contenuti/tabelle/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant      (string): parts joined by `__`: `striped`, `hover`,
+ *                            `bordered`, `borderless`, `small`, `responsive`.
+ *   - caption      (string): `<caption>`; `caption_top` (bool) moves it up.
+ *   - header       (array): header cells.
+ *   - rows         (array): `{ cells, color?, active?, align?, attributes? }`.
+ *   - footer       (array): `<tfoot>` rows, same shape.
+ *   - row_headers  (bool): first cell of each body/footer row as
+ *                          `th[scope=row]`.
+ *   - striped, hover, bordered, borderless, small (bool).
+ *   - border_color (string): with bordered, `border-{color}`.
+ *   - color        (string): `table-{color}`.
+ *   - head_color   (string): `dark` / `light` (`thead.table-*`).
+ *   - align        (string): `top`, `middle`, `bottom`.
+ *   - responsive   (string): `always`, `sm`…`xxl` or ''.
+ *   - attributes   (Attribute): attributes of the `<table>`.
+ *
+ * Cells: a string / render array (content), or an object
+ *   `{ content, header?, scope?, colspan?, rowspan?, color?, active?,
+ *      attributes? }` (`header: true` renders `th`, default scope `row` in
+ *   the body and `col` in the header; `attributes` is a plain map, e.g.
+ *   `{ 'aria-sort': 'ascending' }` for a sorted column).
+ *
+ * Slots:
+ *   - head, body, foot: caller-rendered `<tr>` rows.
+ *
+ * Accessibility:
+ *   - header cells are `th[scope=col]`, row headers `th[scope=row]`
+ *     (AGID); give every data table a `caption`;
+ *   - colour (row/cell `color`, `active`) must not be the only carrier of
+ *     meaning: add text, also visually hidden (AGID);
+ *   - `table-responsive` hides vertical overflow: dropdowns or popovers
+ *     inside cells can be clipped (AGID).
+ *
+ * Sortable columns: AGID documents no sortable table (no markup, icons or
+ * labels). The component does not invent one: a sorted column is expressed
+ * by the caller with the cell `content` (e.g. the Drupal tablesort link) and
+ * `attributes` (`aria-sort`). See the project document (open decision).
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:table' with {
+ *     caption: 'Lista degli utenti',
+ *     header: ['#', 'Nome', 'Cognome'],
+ *     rows: [ { cells: ['1', 'Mario', 'Rossi'] } ],
+ *     row_headers: true,
+ *     variant: 'striped__responsive',
+ *   } only %}
+ */
+#}
+{# Renders one row; `section` is head, body or foot. #}
+{% macro row(row, section, row_headers) %}
+  {% set _cells = section == 'head' ? row : row.cells|default([]) %}
+  {% set _row_attributes = create_attribute(section == 'head' ? {} : row.attributes|default({})) %}
+  {% if section != 'head' %}
+    {% set _row_attributes = _row_attributes.addClass([
+      row.color|default('') ? 'table-' ~ row.color,
+      row.active|default(false) ? 'table-active',
+      row.align|default('') ? 'align-' ~ row.align,
+    ]|filter(c => c)) %}
+  {% endif %}
+  <tr{{ _row_attributes }}>
+    {% for _cell in _cells %}
+      {% set _c = _cell.content is defined ? _cell : {content: _cell} %}
+      {% set _is_th = section == 'head' or (_c.header ?? (row_headers and loop.first)) %}
+      {% set _cell_attributes = create_attribute(_c.attributes|default({})) %}
+      {% if _is_th %}
+        {% set _cell_attributes = _cell_attributes.setAttribute('scope', _c.scope|default(section == 'head' ? 'col' : 'row')) %}
+      {% endif %}
+      {% for _span in ['colspan', 'rowspan'] %}
+        {% if attribute(_c, _span) is defined and attribute(_c, _span) > 1 %}
+          {% set _cell_attributes = _cell_attributes.setAttribute(_span, attribute(_c, _span)) %}
+        {% endif %}
+      {% endfor %}
+      {% set _cell_attributes = _cell_attributes.addClass([
+        _c.color|default('') ? 'table-' ~ _c.color,
+        _c.active|default(false) ? 'table-active',
+      ]|filter(c => c)) %}
+      {% set _tag = _is_th ? 'th' : 'td' %}
+      <{{ _tag }}{{ _cell_attributes }}>{{ _c.content }}</{{ _tag }}>
+    {% endfor %}
+  </tr>
+{% endmacro %}
+{% import _self as _t %}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+
+  {% set _caption = caption|default('') %}
+  {% set _caption_top = caption_top ?? false %}
+  {% set _header = header|default([]) %}
+  {% set _rows = rows|default([]) %}
+  {% set _footer = footer|default([]) %}
+  {% set _row_headers = row_headers ?? false %}
+  {% set _striped = striped ?? ('striped' in _variant_parts) %}
+  {% set _hover = hover ?? ('hover' in _variant_parts) %}
+  {% set _bordered = bordered ?? ('bordered' in _variant_parts) %}
+  {% set _border_color = border_color|default('') %}
+  {% set _borderless = borderless ?? ('borderless' in _variant_parts) %}
+  {% set _small = small ?? ('small' in _variant_parts) %}
+  {% set _color = color|default('') %}
+  {% set _head_color = head_color|default('') %}
+  {% set _align = align|default('') %}
+  {% set _responsive = responsive ?? ('responsive' in _variant_parts ? 'always' : '') %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes.setAttribute('class', [
+    'table',
+    _color ? 'table-' ~ _color,
+    _striped ? 'table-striped',
+    _hover ? 'table-hover',
+    _bordered ? 'table-bordered',
+    _bordered and _border_color ? 'border-' ~ _border_color,
+    _borderless ? 'table-borderless',
+    _small ? 'table-sm',
+    _align ? 'align-' ~ _align,
+    _caption is not empty and _caption_top ? 'caption-top',
+  ]|filter(c => c)|merge(_attributes.class|default([]))) %}
+
+
+  {# Component #}
+  {% set _table %}
+    <table{{ _attributes }}>
+      {% if _caption is not empty %}<caption>{{ _caption }}</caption>{% endif %}
+      {% if head is not empty or _header is not empty %}
+        <thead{{ _head_color ? create_attribute({class: ['table-' ~ _head_color]}) }}>
+          {% if head is not empty %}
+            {{ head }}
+          {% else %}
+            {{ _t.row(_header, 'head', false) }}
+          {% endif %}
+        </thead>
+      {% endif %}
+      <tbody>
+        {% for _row in _rows %}{{ _t.row(_row, 'body', _row_headers) }}{% endfor %}
+        {{ body }}
+      </tbody>
+      {% if foot is not empty or _footer is not empty %}
+        <tfoot>
+          {% for _row in _footer %}{{ _t.row(_row, 'foot', _row_headers) }}{% endfor %}
+          {{ foot }}
+        </tfoot>
+      {% endif %}
+    </table>
+  {% endset %}
+  {% if _responsive is not empty %}
+    <div class="{{ _responsive == 'always' ? 'table-responsive' : 'table-responsive-' ~ _responsive }}">{{ _table }}</div>
+  {% else %}
+    {{ _table }}
+  {% endif %}
+{% endapply %}

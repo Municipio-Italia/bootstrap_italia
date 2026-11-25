@@ -1,0 +1,124 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Table
+status: experimental
+description: 'AGID table (`table.table`) with caption, header, body and footer rows given as data (rows of cells) or as caller-rendered slots, AGID modifiers (striped, hover, bordered, borderless, small, color, head color, vertical alignment) and responsive wrapper.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/organizzare-i-contenuti/tabelle/"
+variants:
+  striped:
+    title: 'Striped'
+    description: 'Preconfigures striped (table-striped).'
+  hover:
+    title: 'Hover'
+    description: 'Preconfigures hover (table-hover).'
+  bordered:
+    title: 'Bordered'
+    description: 'Preconfigures bordered (table-bordered).'
+  borderless:
+    title: 'Borderless'
+    description: 'Preconfigures borderless (table-borderless).'
+  small:
+    title: 'Small'
+    description: 'Preconfigures small (table-sm).'
+  responsive:
+    title: 'Responsive'
+    description: 'Preconfigures responsive as always (div.table-responsive).'
+props:
+  type: object
+  properties:
+    caption:
+      type: string
+      title: 'Caption'
+      description: 'Table title (`<caption>`), announced by screen readers. Recommended.'
+    caption_top:
+      type: boolean
+      title: 'Caption on top'
+      description: 'Adds caption-top (the caption is rendered below the table by default).'
+    header:
+      type: array
+      title: 'Header cells'
+      description: 'Cells of the single header row: `th[scope=col]`. Each cell is a string/render array or a cell object (see Usage).'
+    rows:
+      type: array
+      title: 'Body rows'
+      description: 'Rows of the body: `{ cells: [...], color?, active?, align?, attributes? }`.'
+      items:
+        type: object
+        properties:
+          cells:
+            type: array
+          color:
+            type: string
+            enum: ['', primary, secondary, success, danger, warning, info, light, dark]
+          active:
+            type: boolean
+          align:
+            type: string
+            enum: ['', top, middle, bottom]
+          attributes:
+            type: object
+            title: 'HTML attributes (plain map)'
+        required:
+          - cells
+    footer:
+      type: array
+      title: 'Footer rows'
+      description: 'Rows of the `<tfoot>`, same shape as rows.'
+    row_headers:
+      type: boolean
+      title: 'Row headers'
+      description: 'Renders the first cell of every body/footer row as `th[scope=row]` (AGID examples). Default false.'
+    striped:
+      type: boolean
+      title: 'Striped'
+    hover:
+      type: boolean
+      title: 'Hover'
+    bordered:
+      type: boolean
+      title: 'Bordered'
+    border_color:
+      type: string
+      title: 'Border color'
+      description: 'With bordered: border-{color}.'
+      enum: ['', primary, secondary, success, danger, warning, info, light, dark]
+    borderless:
+      type: boolean
+      title: 'Borderless'
+    small:
+      type: boolean
+      title: 'Small'
+    color:
+      type: string
+      title: 'Color'
+      description: 'Whole table color (table-{color}). AGID: not combinable with striped.'
+      enum: ['', primary, secondary, success, danger, warning, info, light, dark]
+    head_color:
+      type: string
+      title: 'Header color'
+      description: 'thead.table-dark or thead.table-light.'
+      enum: ['', dark, light]
+    align:
+      type: string
+      title: 'Vertical alignment'
+      description: 'align-{value} on the table.'
+      enum: ['', top, middle, bottom]
+    responsive:
+      type: string
+      title: 'Responsive'
+      description: 'Horizontal scroll wrapper: always (table-responsive) or below a breakpoint (table-responsive-{bp}). Overrides the value derived from variant.'
+      enum: ['', always, sm, md, lg, xl, xxl]
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `<table>`.'
+slots:
+  head:
+    title: 'Head rows'
+    description: 'Caller-rendered `<tr>` rows of the `<thead>` (replaces header).'
+  body:
+    title: 'Body rows'
+    description: 'Caller-rendered `<tr>` rows of the `<tbody>` (printed after rows), e.g. a Views loop.'
+  foot:
+    title: 'Footer rows'
+    description: 'Caller-rendered `<tr>` rows of the `<tfoot>` (printed after footer).'
