@@ -1,0 +1,96 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Image
+status: experimental
+description: 'Responsive image (img-fluid) with optional thumbnail or rounded frame, alignment, <picture> sources, <figure> caption and fixed aspect ratio (ratio-*).'
+variants:
+  thumbnail:
+    title: 'Thumbnail'
+    description: 'Preconfigures frame as thumbnail (img-thumbnail).'
+  rounded:
+    title: 'Rounded'
+    description: 'Preconfigures frame as rounded.'
+props:
+  type: object
+  properties:
+    src:
+      type: string
+      title: 'Source'
+      description: 'Image URL. Required unless the image slot is used.'
+    alt:
+      type: string
+      title: 'Alternative text'
+      description: 'Text alternative. Leave empty only for decorative images: alt="" is always rendered.'
+    width:
+      type: integer
+      title: 'Width'
+      description: 'Intrinsic width in pixels (reduces layout shift).'
+    height:
+      type: integer
+      title: 'Height'
+      description: 'Intrinsic height in pixels (reduces layout shift).'
+    srcset:
+      type: string
+      title: 'Srcset'
+      description: 'srcset of the <img>.'
+    sizes:
+      type: string
+      title: 'Sizes'
+      description: 'sizes of the <img>.'
+    loading:
+      type: string
+      title: 'Loading'
+      description: 'Native loading hint; empty omits the attribute.'
+      enum: ['', 'lazy', 'eager']
+    sources:
+      type: array
+      title: 'Picture sources'
+      description: 'When not empty the image is wrapped in <picture> with one <source> per item; the image classes stay on the <img>.'
+      items:
+        type: object
+        properties:
+          srcset:
+            type: string
+          type:
+            type: string
+          media:
+            type: string
+          sizes:
+            type: string
+        required:
+          - srcset
+    fluid:
+      type: boolean
+      title: 'Fluid'
+      description: 'Adds img-fluid (max-width 100%, height auto). Defaults to true. Ignored with ratio.'
+    frame:
+      type: string
+      title: 'Frame'
+      description: 'Empty for none, thumbnail (img-thumbnail) or rounded. Overrides the value derived from variant.'
+      enum: ['', 'thumbnail', 'rounded']
+    align:
+      type: string
+      title: 'Alignment'
+      description: 'start/end float the image (or the figure), center centres it. Ignored with ratio.'
+      enum: ['', 'start', 'end', 'center']
+    caption:
+      type: string
+      title: 'Caption'
+      description: 'When set, the image is wrapped in <figure class="figure"> with a <figcaption class="figure-caption">. Ignored with ratio.'
+    caption_align:
+      type: string
+      title: 'Caption alignment'
+      description: 'Text alignment of the caption.'
+      enum: ['', 'start', 'center', 'end']
+    ratio:
+      type: string
+      title: 'Aspect ratio'
+      description: 'Crops the image into a fixed ratio box: div.ratio.ratio-{ratio} > figure.figure.img-full > img (object-fit cover).'
+      enum: ['', '1x1', '3x2', '4x3', '16x9', '21x9']
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the outermost element (div.ratio, figure, picture or img).'
+slots:
+  image:
+    title: 'Image'
+    description: 'Caller-owned <img> or <picture> markup (e.g. a Drupal responsive image formatter) used instead of src/alt/sources. The caller adds the image classes (img-fluid, figure-img, ...).'

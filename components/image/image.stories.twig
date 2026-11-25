@@ -1,0 +1,81 @@
+{% stories image with { title: 'Bootstrap Italia/Components/Image' } %}
+
+  {% story fluid with { name: '1. Responsive (img-fluid)' } %}
+    {% include 'bootstrap_italia:image' with {
+      src: 'https://placehold.co/1200x300/ebebeb/808080/?text=Immagine',
+      alt: 'Immagine responsive generica',
+      width: 1200,
+      height: 300,
+    } only %}
+  {% endstory %}
+
+  {% story frames with { name: '2. Thumbnail e angoli arrotondati (varianti)' } %}
+    {% include 'bootstrap_italia:image' with {
+      variant: 'thumbnail',
+      src: 'https://placehold.co/120x120/ebebeb/808080/?text=Immagine',
+      alt: 'Immagine segnaposto quadrata con cornice',
+    } only %}
+    {% include 'bootstrap_italia:image' with {
+      variant: 'rounded',
+      src: 'https://placehold.co/120x120/ebebeb/808080/?text=Immagine',
+      alt: 'Immagine segnaposto con angoli arrotondati',
+    } only %}
+  {% endstory %}
+
+  {% story align with { name: '3. Allineamento' } %}
+    <div class="clearfix">
+      {% include 'bootstrap_italia:image' with { frame: 'rounded', align: 'start', src: 'https://placehold.co/120x120/ebebeb/808080/?text=Start', alt: 'Immagine allineata a sinistra' } only %}
+      {% include 'bootstrap_italia:image' with { frame: 'rounded', align: 'end', src: 'https://placehold.co/120x120/ebebeb/808080/?text=End', alt: 'Immagine allineata a destra' } only %}
+    </div>
+    {% include 'bootstrap_italia:image' with { frame: 'rounded', align: 'center', src: 'https://placehold.co/120x120/ebebeb/808080/?text=Center', alt: 'Immagine centrata' } only %}
+  {% endstory %}
+
+  {% story picture with { name: '4. Picture' } %}
+    {% include 'bootstrap_italia:image' with {
+      variant: 'thumbnail',
+      src: 'https://placehold.co/240x120/ebebeb/808080/png?text=PNG',
+      alt: 'Immagine segnaposto in formato alternativo',
+      sources: [
+        { srcset: 'https://placehold.co/480x120/ebebeb/808080/png?text=Wide', media: '(min-width: 992px)' },
+        { srcset: 'https://placehold.co/240x120/ebebeb/808080/webp?text=WebP', type: 'image/webp' },
+      ],
+    } only %}
+  {% endstory %}
+
+  {% story figure with { name: '5. Figure con didascalia' } %}
+    {% include 'bootstrap_italia:image' with {
+      frame: 'rounded',
+      src: 'https://placehold.co/280x120/ebebeb/808080/?text=Immagine',
+      alt: 'Immagine segnaposto con angoli arrotondati in una figura',
+      caption: "Una didascalia per l'immagine sopra.",
+    } only %}
+    {% include 'bootstrap_italia:image' with {
+      frame: 'rounded',
+      src: 'https://placehold.co/280x120/ebebeb/808080/?text=Immagine',
+      alt: 'Immagine segnaposto con angoli arrotondati in una figura',
+      caption: "Una didascalia allineata a destra.",
+      caption_align: 'end',
+    } only %}
+  {% endstory %}
+
+  {% story ratio with { name: '6. Proporzioni fisse (ratio)' } %}
+    <div class="row">
+      {% for r in ['16x9', '4x3', '1x1'] %}
+        <div class="col-4">
+          {% include 'bootstrap_italia:image' with {
+            ratio: r,
+            src: 'https://picsum.photos/seed/city/800/600',
+            alt: '',
+            loading: 'lazy',
+          } only %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endstory %}
+
+  {% story slot with { name: '7. Markup immagine del chiamante (slot)' } %}
+    {% set image %}<img src="https://placehold.co/280x120/ebebeb/808080/?text=Slot" class="figure-img img-fluid" alt="Immagine fornita dal chiamante">{% endset %}
+    {% include 'bootstrap_italia:image' with { image: image, caption: 'Didascalia di un’immagine fornita da un formatter.' } only %}
+  {% endstory %}
+
+{% endstories %}

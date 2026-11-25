@@ -1,0 +1,158 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Image component.
+ *
+ * Responsive image with optional frame, alignment, `<picture>` sources,
+ * `<figure>` caption and fixed aspect ratio. CSS only, no JS.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/organizzare-i-contenuti/immagini/
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/sections/ (ratio
+ *    wrapper used by the card image)
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant       (string): Optional SDC variant deriving the default of
+ *                             `frame`: `thumbnail`, `rounded`.
+ *   - src           (string): Image URL (required unless the `image` slot is
+ *                             used).
+ *   - alt           (string): Text alternative; `alt=""` is always rendered.
+ *   - width, height (integer): Intrinsic size.
+ *   - srcset, sizes (string): Responsive image attributes of the `<img>`.
+ *   - loading       (string): `lazy`, `eager` or empty (omitted).
+ *   - sources       (array): `[{ srcset, type?, media?, sizes? }]`; wraps the
+ *                             image in `<picture>`.
+ *   - fluid         (boolean): `img-fluid`, default true.
+ *   - frame         (string): `thumbnail`, `rounded` or empty.
+ *   - align         (string): `start`, `end`, `center` or empty.
+ *   - caption       (string): Wraps the image in `<figure>` with a caption.
+ *   - caption_align (string): `start`, `center`, `end` or empty.
+ *   - ratio         (string): `1x1`, `3x2`, `4x3`, `16x9`, `21x9` or empty.
+ *                             Crops the image in `div.ratio > figure.img-full`;
+ *                             `fluid`, `align` and `caption` are ignored.
+ *   - attributes    (Drupal\Core\Template\Attribute): Attributes of the
+ *                             outermost element.
+ *
+ * Slots:
+ *   - image: Caller-owned `<img>`/`<picture>` markup used instead of the
+ *            generated one (the caller sets the image classes). Without
+ *            `caption` or `ratio` the slot is printed as is and `attributes`
+ *            are not applied.
+ *
+ * Accessibility:
+ *   - `alt` is part of the contract: describe the image when it conveys
+ *     information, leave it empty only when it is decorative (as the AGID
+ *     docs require for decorative card images);
+ *   - the caption is not a replacement for `alt`: a figure image still needs
+ *     its own text alternative unless the caption fully describes it;
+ *   - cropping with `ratio` can hide part of the image: do not rely on the
+ *     cropped area to convey information.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:image' with {
+ *     src: '/sites/default/files/foto.jpg',
+ *     alt: 'Piazza della Signoria al tramonto',
+ *     frame: 'rounded',
+ *     caption: 'Piazza della Signoria.',
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_tone = _variant_parts|length ? _variant_parts|first : '' %}
+  {% set _variant_frame = _variant_tone in ['thumbnail', 'rounded'] ? _variant_tone : '' %}
+
+  {% set _src = src|default('') %}
+  {% set _alt = alt|default('') %}
+  {% set _sources = sources|default([]) %}
+  {% set _fluid = fluid ?? true %}
+  {% set _frame = frame ?? _variant_frame %}
+  {% set _align = align|default('') %}
+  {% set _caption = caption|default('') %}
+  {% set _caption_align = caption_align|default('') %}
+  {% set _ratio = ratio|default('') %}
+  {% set _loading = loading|default('') %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _has_ratio = _ratio is not empty %}
+  {% set _has_figure = not _has_ratio and _caption is not empty %}
+  {% set _has_picture = _sources is not empty %}
+  {% set _frame_class = {thumbnail: 'img-thumbnail', rounded: 'rounded'}[_frame] ?? '' %}
+  {% set _align_classes = {
+    start: ['float-start'],
+    end: ['float-end'],
+    center: _has_figure or _has_picture ? ['d-block', 'text-center'] : ['mx-auto', 'd-block'],
+  }[_align] ?? [] %}
+  {% set _img_classes = [
+    _has_figure ? 'figure-img',
+    _fluid and not _has_ratio ? 'img-fluid',
+    _frame_class,
+  ]|merge(_has_figure or _has_ratio or _has_picture ? [] : _align_classes)|filter(c => c is not empty) %}
+
+  {# Outer element classes #}
+  {% if _has_ratio %}
+    {% set _outer_classes = ['ratio', 'ratio-' ~ _ratio] %}
+  {% elseif _has_figure %}
+    {% set _outer_classes = ['figure']|merge(_align_classes) %}
+  {% elseif _has_picture %}
+    {% set _outer_classes = _align_classes %}
+  {% else %}
+    {% set _outer_classes = _img_classes %}
+  {% endif %}
+  {% set _attributes = _attributes.setAttribute('class', _outer_classes|merge(_attributes.class|default([]))) %}
+  {% set _outer_is_img = not _has_ratio and not _has_figure and not _has_picture %}
+
+  {# The <img> (or picture) element #}
+  {% set _img_attributes = _outer_is_img ? _attributes : create_attribute({class: _img_classes}) %}
+  {% set _img_attributes = _img_attributes.setAttribute('src', _src).setAttribute('alt', _alt) %}
+  {% for _name in ['width', 'height', 'srcset', 'sizes'] %}
+    {% set _value = attribute(_context, _name)|default('') %}
+    {% if _value is not same as('') %}
+      {% set _img_attributes = _img_attributes.setAttribute(_name, _value) %}
+    {% endif %}
+  {% endfor %}
+  {% if _loading is not empty %}
+    {% set _img_attributes = _img_attributes.setAttribute('loading', _loading) %}
+  {% endif %}
+
+  {% set _img %}
+    {% if image is not empty %}
+      {{ image }}
+    {% elseif _src is not empty %}
+      {% if _has_picture %}
+        <picture{{ not _has_ratio and not _has_figure ? _attributes }}>
+          {% for _source in _sources %}
+            <source{{ create_attribute({
+              srcset: _source.srcset,
+              type: _source.type|default(null),
+              media: _source.media|default(null),
+              sizes: _source.sizes|default(null),
+            }|filter(v => v is not null)) }}>
+          {% endfor %}
+          <img{{ _img_attributes }}>
+        </picture>
+      {% else %}
+        <img{{ _img_attributes }}>
+      {% endif %}
+    {% endif %}
+  {% endset %}
+
+  {# Component #}
+  {% if _has_ratio %}
+    <div{{ _attributes }}>
+      <figure class="figure img-full">{{ _img }}</figure>
+    </div>
+  {% elseif _has_figure %}
+    <figure{{ _attributes }}>
+      {{ _img }}
+      <figcaption{{ create_attribute({class: ['figure-caption', _caption_align ? 'text-' ~ _caption_align]|filter(c => c)}) }}>{{ _caption }}</figcaption>
+    </figure>
+  {% else %}
+    {{ _img }}
+  {% endif %}
+{% endapply %}
