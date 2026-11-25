@@ -82,3 +82,32 @@ repository-specific instructions for AI agents and reviewers. It documents the
 v3 architectural direction, SDC component contract rules, Storybook exceptions,
 and review heuristics that should be followed when making or evaluating
 changes.
+
+## Licenza e provenienza
+
+Questo repository è un fork di
+[drupal/bootstrap_italia](https://git.drupalcode.org/project/bootstrap_italia)
+(curato dal progetto Drupal), mantenuto da Municipio Italia per le esigenze
+dei siti comunali.
+
+- **Licenza:** GNU General Public License v2.0 (vedi [LICENSE.txt](LICENSE.txt)).
+  Il codice deriva da un progetto GPL-2.0: il fork resta GPL-2.0 e non può
+  essere ricondotto a un'altra licenza.
+- **Upstream:** il remote `upstream` punta al repository canonico su
+  Drupalcode. La sincronizzazione avviene **solo in fetch**; il push verso
+  `upstream` è disabilitato per evitare invii accidentali.
+- **Libreria front-end:** `italia/bootstrap-italia` (Bootstrap Italia, di
+  Presidenza del Consiglio dei Ministri / Designers Italia) è una dipendenza
+  esterna, non inclusa in questo repository. I relativi font e icone sono
+  distribuiti con le proprie licenze (font: SIL OFL 1.1), consultabili nel
+  pacchetto originale.
+
+### Sincronizzazione con l'upstream
+
+```bash
+git fetch upstream
+git rebase upstream/3.x          # sul branch di lavoro, non su 3.x
+```
+
+Il branch `3.x` è un mirror dell'upstream e non deve contenere commit locali:
+serve come base pulita per proporre le modifiche a monte.
