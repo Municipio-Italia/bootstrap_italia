@@ -1,0 +1,77 @@
+{% stories timeline_point_list with { title: 'Bootstrap Italia/Components/Timeline point list' } %}
+
+  {% story generic with { name: '1. Contenuti generici: date e card (stack mobile)' } %}
+    {% include 'bootstrap_italia:timeline-point-list' with {
+      stack_mobile: true,
+      content_columns: 9,
+      items: [
+        {
+          label: '12 maggio 2026', datetime: '2026-05-12',
+          top: '2026', main: '12', bottom: 'mag', color: 'primary',
+          card: { title: 'Avvio del progetto', url: '#', text: 'Approvazione della delibera e nomina del gruppo di lavoro.', heading_level: 2 },
+        },
+        {
+          label: '3 giugno 2026', datetime: '2026-06-03',
+          top: '2026', main: '03', bottom: 'giu', color: 'success',
+          card: { title: 'Progettazione esecutiva', url: '#', text: 'Consegna del progetto esecutivo.', category: { label: 'Lavori pubblici', url: '#' }, heading_level: 2 },
+        },
+        {
+          label: '21 luglio 2026', datetime: '2026-07-21',
+          top: '2026', main: '21', bottom: 'lug', color: 'warning',
+          card: { title: 'Gara di appalto', url: '#', text: 'Pubblicazione del bando.', heading_level: 2 },
+        },
+        {
+          label: '1 ottobre 2026', datetime: '2026-10-01',
+          top: '2026', main: '01', bottom: 'ott', color: 'danger',
+          card: { title: 'Apertura del cantiere', url: '#', heading_level: 2 },
+        },
+      ],
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story editorial with { name: '2. Editoriale: card inline con immagine (allineamento in alto)' } %}
+    {% include 'bootstrap_italia:timeline-point-list' with {
+      align: 'top',
+      content_columns: 7,
+      items: [
+        {
+          label: '4 marzo 2026', datetime: '2026-03-04',
+          main: '04', bottom: 'mar', color: 'primary',
+          card: { layout: 'inline', title: 'Nuovo orario degli uffici', url: '#', text: 'Dal 4 marzo gli sportelli aprono anche il giovedì pomeriggio.', image: { src: 'https://picsum.photos/300/300?image=1036', alt: '' }, heading_level: 2 },
+        },
+        {
+          label: '18 marzo 2026', datetime: '2026-03-18',
+          main: '18', bottom: 'mar', color: 'info',
+          card: { layout: 'inline_mini', title: 'Consiglio comunale aperto', url: '#', image: { src: 'https://picsum.photos/300/300?image=1048', alt: '' }, heading_level: 2 },
+        },
+        {
+          label: '2 aprile 2026', datetime: '2026-04-02',
+          main: '02', bottom: 'apr', color: 'dark',
+          card: { layout: 'inline_reverse', title: 'Festa di primavera', url: '#', text: 'Programma degli eventi nel centro storico.', image: { src: 'https://picsum.photos/300/300?image=1043', alt: '' }, heading_level: 2 },
+        },
+      ],
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story icons with { name: '3. Passi con icona e numero (non date)' } %}
+    {% include 'bootstrap_italia:timeline-point-list' with {
+      items: [
+        { label: 'Passo 1 di 3 - completato', icon: { name: 'it-check' }, color: 'success', text: 'Domanda inviata.' },
+        { label: 'Passo 2 di 3 - in corso', icon: { name: 'it-clock' }, color: 'primary', text: 'Verifica dei requisiti da parte dell\'ufficio.' },
+        { label: 'Passo 3 di 3', main: '3', text: 'Comunicazione dell\'esito.' },
+      ],
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story colors_xs with { name: '4. Colori e dimensione xs' } %}
+    {% set _items = [] %}
+    {% for c in ['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'dark'] %}
+      {% set _items = _items|merge([{ label: 'Punto ' ~ loop.index ~ ' di 7', main: loop.index ~ '', color: c, text: 'point-aside-' ~ c }]) %}
+    {% endfor %}
+    {% include 'bootstrap_italia:timeline-point-list' with { size: 'xs', items: _items, attributes: create_attribute() } only %}
+  {% endstory %}
+
+{% endstories %}

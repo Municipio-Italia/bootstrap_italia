@@ -1,0 +1,151 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Timeline point list component.
+ *
+ * `ol.it-timeline-point-list[role=list](.it-timeline-point-list-stack-mobile)
+ * > li.timeline-point(.timeline-point-xs)(.timeline-point-align-top) >
+ * div.point-aside(.point-aside-{color}) > (time[datetime] | div) >
+ * span.visually-hidden + div.point-visual[aria-hidden] > .point-top +
+ * .point-main (text or icon) + .point-bottom`, then `div.point-content` with a
+ * paragraph and/or a `bootstrap_italia:card`, optionally inside
+ * `div.row.g-0 > div.col-lg-{7|9}`. Separate from `bootstrap_italia:timeline`
+ * because the root and the structure differ (AGENTS.md). CSS only.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/timeline/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - items           (array, required): points, each with:
+ *       - label           (string, required): hidden text read by screen
+ *                                             readers ("12 maggio 2026",
+ *                                             "Passo 1 di 3");
+ *       - datetime        (string): `<time datetime>`; empty = `<div>`;
+ *       - top, main, bottom (string): visual texts of the aside;
+ *       - icon            (object): decorative icon in `.point-main`
+ *                                   instead of `main` (default color primary);
+ *       - color           (string): `point-aside-{color}`;
+ *       - size            (string): `xs`;
+ *       - align           (string): `top`;
+ *       - text            (string): paragraph in `.point-content`;
+ *       - card            (object): `bootstrap_italia:card` context;
+ *       - content_columns (int): 7, 9 or 12 (default, no grid).
+ *   - size, align, content_columns: defaults for all items.
+ *   - stack_mobile    (bool): `it-timeline-point-list-stack-mobile`.
+ *   - attributes      (Attribute): attributes of the `ol`.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - the `ol` has `role="list"` (list semantics kept in Safari/VoiceOver
+ *     with `list-style: none`);
+ *   - the visual aside (`.point-visual`, split texts and icon) is
+ *     `aria-hidden`: `label` is the only text read, so it must be complete
+ *     (date with year, or "Passo N di M");
+ *   - dates use `<time datetime>`; cards keep their own heading level
+ *     (`card.heading_level`, pick it from the page outline).
+ *
+ * AGID deviations: none in the markup (as in AGID, `div.point-visual` sits
+ * inside `<time>`, which the HTML spec limits to phrasing content). Notes on
+ * the v3.0.0-beta.9 CSS:
+ *   - with `stack_mobile`, below 768px the line color is set only for
+ *     primary, secondary, success, warning and danger asides: `info` and
+ *     `dark` points keep the default line color there;
+ *   - the "Oggi" label overlap found in `bootstrap_italia:timeline`
+ *     (`.it-now-label` on odd elements) does not apply: this list has no
+ *     "now" label.
+ *
+ * Classes without rules in v3.0.0-beta.9 CSS: none.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:timeline-point-list' with {
+ *     stack_mobile: true,
+ *     items: [
+ *       { label: '12 maggio 2026', datetime: '2026-05-12', top: '2026',
+ *         main: '12', bottom: 'mag', color: 'primary',
+ *         card: { title: 'Avvio del progetto', url: '/avvio' } },
+ *       { label: 'Passo 2 di 3', icon: { name: 'it-check' },
+ *         text: 'Verifica dei requisiti.' },
+ *     ],
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _items = items|default([]) %}
+  {% set _size = size|default('') %}
+  {% set _align = align|default('') %}
+  {% set _content_columns = content_columns|default(12) %}
+  {% set _stack_mobile = stack_mobile ?? false %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes
+    .setAttribute('class', [
+      'it-timeline-point-list',
+      _stack_mobile ? 'it-timeline-point-list-stack-mobile',
+    ]|filter(c => c)|merge(_attributes.class|default([])))
+    .setAttribute('role', 'list')
+  %}
+
+  {# Component #}
+  <ol{{ _attributes }}>
+    {% for item in _items %}
+      {% set _item_size = item.size ?? _size %}
+      {% set _item_align = item.align ?? _align %}
+      {% set _item_columns = item.content_columns ?? _content_columns %}
+      {% set _color = item.color ?? '' %}
+      {% set _icon = item.icon|default({}) %}
+      {% set _aside_tag = item.datetime is not empty ? 'time' : 'div' %}
+      <li class="{{ [
+        'timeline-point',
+        _item_size == 'xs' ? 'timeline-point-xs',
+        _item_align == 'top' ? 'timeline-point-align-top',
+      ]|filter(c => c)|join(' ') }}">
+        <div class="{{ ['point-aside', _color ? 'point-aside-' ~ _color]|filter(c => c)|join(' ') }}">
+          <{{ _aside_tag }}{% if _aside_tag == 'time' %} datetime="{{ item.datetime }}"{% endif %}>
+            <span class="visually-hidden">{{ item.label }}</span>
+            <div class="point-visual" aria-hidden="true">
+              {% if item.top is not empty %}
+                <span class="point-top font-monospace">{{ item.top }}</span>
+              {% endif %}
+              <span class="point-main font-monospace">
+                {% if _icon.name is defined and _icon.name is not empty %}
+                  {% include 'bootstrap_italia:icon' with {
+                    name: _icon.name,
+                    color: _icon.color|default('primary'),
+                    attributes: create_attribute(_icon.attributes|default({})),
+                  } only %}
+                {% else %}
+                  {{ item.main }}
+                {% endif %}
+              </span>
+              {% if item.bottom is not empty %}
+                <span class="point-bottom font-monospace">{{ item.bottom }}</span>
+              {% endif %}
+            </div>
+          </{{ _aside_tag }}>
+        </div>
+        <div class="point-content">
+          {% set _content %}
+            {% if item.text is not empty %}
+              <p>{{ item.text }}</p>
+            {% endif %}
+            {% if item.card is defined and item.card is iterable %}
+              {% include 'bootstrap_italia:card' with item.card|merge({
+                attributes: create_attribute(item.card.attributes|default({})),
+              }) only %}
+            {% endif %}
+          {% endset %}
+          {% if _item_columns in [7, 9] %}
+            <div class="row g-0"><div class="col-lg-{{ _item_columns }}">{{ _content }}</div></div>
+          {% else %}
+            {{ _content }}
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+{% endapply %}

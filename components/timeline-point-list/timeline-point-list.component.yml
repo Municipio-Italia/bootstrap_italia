@@ -1,0 +1,103 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Timeline point list
+status: experimental
+description: 'AGID timeline point list: `ol.it-timeline-point-list` with one `li.timeline-point` per item, a colored aside (date or step: top, main or icon, bottom) and a content (paragraph or `bootstrap_italia:card`). CSS only.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/timeline/"
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      title: 'Items'
+      description: 'Points in order.'
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+            title: 'Accessible label'
+            description: 'Visually hidden text of the aside, e.g. "12 maggio 2026" or "Passo 1 di 3". The visual part is aria-hidden, so this is what screen readers read.'
+          datetime:
+            type: string
+            title: 'Datetime'
+            description: 'Machine-readable date (e.g. 2026-05-12). When set the aside content is a `<time datetime>`, otherwise a `<div>` (steps, non-date points).'
+          top:
+            type: string
+            title: 'Top text'
+            description: 'Small text above the main one (`.point-top`), e.g. the year.'
+          main:
+            type: string
+            title: 'Main text'
+            description: 'Large text (`.point-main`), e.g. the day or the step number. Ignored when `icon` is set.'
+          bottom:
+            type: string
+            title: 'Bottom text'
+            description: 'Small text below the main one (`.point-bottom`), e.g. the month.'
+          icon:
+            type: object
+            title: 'Icon'
+            description: 'Decorative icon shown in `.point-main` instead of the main text (context passed to `bootstrap_italia:icon`; `color` defaults to primary as in AGID).'
+            properties:
+              name:
+                type: string
+              color:
+                type: string
+              attributes:
+                type: object
+                description: 'Plain attribute map applied to the `<svg>`, converted with create_attribute().'
+          color:
+            type: string
+            title: 'Color'
+            description: 'Aside color (`point-aside-{color}`): text, line and dot.'
+            enum: ['', primary, secondary, success, info, warning, danger, dark]
+          size:
+            type: string
+            title: 'Size'
+            description: '`xs` (`timeline-point-xs`, narrow aside) or empty. Overrides the list `size`.'
+            enum: ['', xs]
+          align:
+            type: string
+            title: 'Alignment'
+            description: '`top` (`timeline-point-align-top`, aside aligned to the top of tall content) or empty (centered). Overrides the list `align`.'
+            enum: ['', top]
+          text:
+            type: string
+            title: 'Text'
+            description: 'Paragraph rendered in `.point-content` (before the card, if both are set).'
+          card:
+            type: object
+            title: 'Card'
+            description: 'Context passed to `bootstrap_italia:card` (title, url, text, image, layout, …), rendered in `.point-content`.'
+          content_columns:
+            type: integer
+            title: 'Content width'
+            description: 'Width of the content from 992px, in grid columns (AGID: 9 or 7, `row g-0 > col-lg-N`). Default 12: no grid wrapper. Overrides the list value.'
+            enum: [7, 9, 12]
+        required:
+          - label
+    size:
+      type: string
+      title: 'Size'
+      description: 'Default `size` of the items: `xs` or empty.'
+      enum: ['', xs]
+    align:
+      type: string
+      title: 'Alignment'
+      description: 'Default `align` of the items: `top` or empty.'
+      enum: ['', top]
+    content_columns:
+      type: integer
+      title: 'Content width'
+      description: 'Default `content_columns` of the items.'
+      enum: [7, 9, 12]
+    stack_mobile:
+      type: boolean
+      title: 'Stack on mobile'
+      description: 'Adds `it-timeline-point-list-stack-mobile`: below 768px the aside goes above the content, on a line on the left.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to `ol.it-timeline-point-list`.'
+  required:
+    - items
