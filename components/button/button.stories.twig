@@ -427,4 +427,13 @@
     </div>
   {% endstory %}
 
+  {% story progress with { name: '14. Progress (btn-progress)' } %}
+    <div class="d-flex gap-2 align-items-center flex-wrap mb-3">
+      {% include 'bootstrap_italia:button' with { label: 'Upload', color: 'primary', progress: 50, icon: { name: 'it-upload', decorative: true }, attributes: create_attribute({ id: 'btn-progress-primary' }) } only %}
+      {% include 'bootstrap_italia:button' with { label: 'Upload', color: 'secondary', progress: 25, progress_label: 'Upload progress', attributes: create_attribute({ id: 'btn-progress-secondary' }) } only %}
+      {% include 'bootstrap_italia:button' with { label: 'Upload', color: 'primary', progress: 100, disabled: false, attributes: create_attribute({ id: 'btn-progress-active' }) } only %}
+      {% include 'bootstrap_italia:button' with { label: 'Ignored on links', url: '#', progress: 50, attributes: create_attribute({ id: 'btn-progress-link' }) } only %}
+    </div>
+  {% endstory %}
+
 {% endstories %}

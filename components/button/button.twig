@@ -19,6 +19,13 @@
  *   - This component does not style non-interactive elements as buttons.
  *   - This component does not add `role="button"` to links, because links used
  *     here are expected to remain semantic navigation elements.
+ *   - Progress button (`progress` set): as in AGID the button is disabled while
+ *     the operation runs (`disabled` defaults to `true`; pass `false`
+ *     explicitly to keep it active). The inner bar has
+ *     `role="progressbar"`, `aria-valuenow/min/max` and an `aria-label`
+ *     (`progress_label`, default translated "Loading…"), which the AGID
+ *     example omits but ARIA requires. Update `aria-valuenow` and the width
+ *     from your own script; the library ships no plugin for it.
  *
  * Props:
  *   - variant       (string, optional): Optional SDC variant used as a
@@ -48,6 +55,15 @@
  *                                       `bootstrap_italia:icon` component.
  *   - icon_position (string, optional): Icon placement. Supported values:
  *                                       `before`, `after`. Default: `after`.
+ *   - progress      (number, optional): Progress value 0-100. On a
+ *                                       `<button>` adds `.btn-progress` and a
+ *                                       `span.progress > span.progress-bar`
+ *                                       (spans: a `<div>` is not allowed in a
+ *                                       button). Ignored when `url` is set.
+ *                                       AGID styles it for `primary` and
+ *                                       `secondary` only.
+ *   - progress_label (string, optional): aria-label of the inner progressbar.
+ *                                       Default: translated "Loading…".
  *   - attributes    (object, optional): Drupal Attribute object applied to the
  *                                       root element.
  *
@@ -83,6 +99,13 @@
  *       decorative: true,
  *     },
  *     icon_position: 'before',
+ *   } only %}
+ *
+ * ── Usage: button with progress bar ─────────────────────────────────────
+ *   {% include 'bootstrap_italia:button' with {
+ *     label: 'Upload',
+ *     color: 'primary',
+ *     progress: 50,
  *   } only %}
  *
  * ── Usage: custom trailing content via embed ─────────────────────────────
@@ -123,7 +146,9 @@
   {% set _size = size ?? _variant_size %}
   {% set _color = color|default(_variant_color ?: 'primary') %}
   {% set _outline = outline ?? _variant_outline %}
-  {% set _disabled = disabled ?? false %}
+  {% set _progress = progress is not null and url is empty ? max(0, min(100, progress)) : null %}
+  {% set _progress_label = progress_label|default('Loading…'|t) %}
+  {% set _disabled = disabled ?? (_progress is not null) %}
   {% set _icon = icon|default({}) %}
   {% set _icon_position = icon_position|default('after') %}
   {% set _attributes = attributes|default(create_attribute()) %}
@@ -154,6 +179,7 @@
     _size is not empty ? 'btn-' ~ _size,
     _disabled ? 'disabled',
     _icon is not empty ? 'btn-icon',
+    _progress is not null ? 'btn-progress',
   ] %}
 
   {% set _attributes = _attributes.setAttribute(
@@ -190,6 +216,12 @@
         }) only %}
       {% endif %}
     {% endblock %}
+
+    {% if _progress is not null %}
+      <span class="progress">
+        <span class="progress-bar" role="progressbar" style="width: {{ _progress }}%" aria-label="{{ _progress_label }}" aria-valuenow="{{ _progress }}" aria-valuemin="0" aria-valuemax="100"></span>
+      </span>
+    {% endif %}
   </{{ _tag }}>
 
 {% endapply %}

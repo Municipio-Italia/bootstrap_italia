@@ -5,6 +5,7 @@ description: 'Interactive button primitive. Renders a semantic `<button>` for in
 links:
   - "https://bootstrap-italia-git-3x-dip-trasformazione-digitale.vercel.app/docs/componenti/buttons/#pulsante-con-icona"
   - "https://italia.github.io/dev-kit-italia/?path=/docs/componenti-button--documentazione"
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/progress-indicators/#pulsante-con-progress-bar"
 variants:
   primary:
     title: 'Primary'
@@ -267,6 +268,16 @@ props:
       enum:
         - before
         - after
+    progress:
+      type: number
+      title: 'Progress'
+      description: 'Optional progress value (0-100). On a `<button>`, adds `.btn-progress` and renders a progress bar along the bottom edge. Ignored when `url` is set.'
+      minimum: 0
+      maximum: 100
+    progress_label:
+      type: string
+      title: 'Progress label'
+      description: 'aria-label of the progressbar inside the button. Defaults to a translated "Loading…".'
     attributes:
       type: Drupal\Core\Template\Attribute
       title: 'HTML Attributes'
