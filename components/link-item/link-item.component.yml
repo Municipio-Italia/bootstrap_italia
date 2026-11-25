@@ -1,0 +1,86 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Link item
+status: experimental
+description: 'Single entry of a link list or dropdown menu: `<a class="list-item">` for navigation, `<button class="list-item">` for actions, with optional icon and supporting text. The container (`ul.link-list > li`) belongs to the caller.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/organizzare-i-contenuti/liste/"
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/dropdown/"
+variants:
+  medium:
+    title: 'Medium'
+    description: 'Preconfigures size as medium (.medium).'
+  large:
+    title: 'Large'
+    description: 'Preconfigures size as large (.large).'
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: 'Label'
+      description: 'Visible text of the item.'
+    url:
+      type: string
+      title: 'URL'
+      description: 'Navigation target. When empty the item renders as `<button type="button">` (action).'
+    active:
+      type: boolean
+      title: 'Active'
+      description: 'Current item: adds `.active` and a visually hidden translated " active" ("attivo").'
+    disabled:
+      type: boolean
+      title: 'Disabled'
+      description: 'Adds `.disabled`; on links `aria-disabled="true"` and `tabindex="-1"`, on buttons the `disabled` attribute.'
+    size:
+      type: string
+      title: 'Size'
+      description: 'Text size modifier. Overrides the value derived from variant.'
+      enum: ['', 'medium', 'large']
+    icon:
+      type: object
+      title: 'Icon'
+      description: 'Context passed to `bootstrap_italia:icon`. Defaults: decorative, color primary, size sm (none on the left in a link list).'
+      properties:
+        name:
+          type: string
+        label:
+          type: string
+        size:
+          type: string
+          enum: ['', xs, sm, lg, xl]
+        color:
+          type: string
+          enum: ['', primary, secondary, success, warning, danger, disabled, inverse]
+        decorative:
+          type: boolean
+        attributes:
+          type: object
+          title: 'HTML attributes (plain map)'
+          description: 'Plain attribute map converted with create_attribute(). Do not pass a Drupal Attribute object.'
+      required:
+        - name
+    icon_position:
+      type: string
+      title: 'Icon position'
+      description: 'Icon before or after the label. Default: `after`.'
+      enum: [before, after]
+    description:
+      type: string
+      title: 'Description'
+      description: 'Supporting text rendered as `<p>` below the title (link list, `<a>` only: block content is not allowed in a `<button>`; wrap the list in `.link-list-wrapper.multiline`).'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: 'Renders the title as `<hN class="list-item-title">` (multiline lists, `<a>` only). Empty: `<span>`.'
+      enum: [2, 3, 4, 5, 6]
+    layout:
+      type: string
+      title: 'Layout'
+      description: 'Class family: `list` (link list: .icon-left/.icon-right, title wrapper) or `dropdown` (.dropdown-item, .left-icon/.right-icon, icon .left/.right). Default: `list`. Prefer `bootstrap_italia:dropdown-item` for menus.'
+      enum: [list, dropdown]
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `<a>`/`<button>` root.'
+  required:
+    - label

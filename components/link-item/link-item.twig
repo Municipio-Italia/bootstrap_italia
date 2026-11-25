@@ -1,0 +1,141 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Link item component.
+ *
+ * One entry of a link list (`.link-list-wrapper > ul.link-list > li`) or of a
+ * dropdown menu. It renders only the interactive element: the `<li>`, the
+ * list, dividers and headings belong to the container.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/organizzare-i-contenuti/liste/
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/dropdown/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant       (string): Optional SDC variant deriving `size`:
+ *                             `medium`, `large`.
+ *   - label         (string, required): Visible text.
+ *   - url           (string): Navigation target; empty renders a
+ *                             `<button type="button">` (action item).
+ *   - active        (boolean): Current item.
+ *   - disabled      (boolean): Disabled item.
+ *   - size          (string): `medium`, `large` or empty.
+ *   - icon          (object): Context for `bootstrap_italia:icon`
+ *                             (`attributes` as plain map).
+ *   - icon_position (string): `before` or `after` (default).
+ *   - description   (string): Supporting `<p>` (link list, links only).
+ *   - heading_level (integer): 2-6, renders the title as a heading (links
+ *                             only: a `<button>` allows phrasing content
+ *                             only).
+ *   - layout        (string): `list` (default) or `dropdown`.
+ *   - attributes    (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - `<a>` only for navigation, `<button>` for in-page actions (AGID);
+ *   - the label is always wrapped in an element (AGID: text inside `<span>`);
+ *   - the active item carries a visually hidden " active" ("attivo", AGID
+ *     dropdown wording), so the state is not conveyed by color only;
+ *   - disabled links get `aria-disabled="true"` and leave the tab order;
+ *   - icons are decorative by default (the label names the item);
+ *   - the container must provide `role="list"` on `ul.link-list` outside a
+ *     `<nav>` and the heading level of `.link-list-heading`.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   <div class="link-list-wrapper"><ul class="link-list"><li>
+ *     {% include 'bootstrap_italia:link-item' with {
+ *       label: 'Servizi',
+ *       url: '/servizi',
+ *       icon: { name: 'it-chevron-right' },
+ *     } only %}
+ *   </li></ul></div>
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_size = _variant_parts|filter(p => p in ['medium', 'large'])|first|default('') %}
+
+  {% set _label = label|default('') %}
+  {% set _url = url|default('') %}
+  {% set _active = active ?? false %}
+  {% set _disabled = disabled ?? false %}
+  {% set _size = size ?? _variant_size %}
+  {% set _icon = icon|default({}) %}
+  {% set _icon_position = icon_position|default('after') %}
+  {% set _description = url is not empty ? description|default('') : '' %}
+  {% set _heading_level = url is not empty ? heading_level|default(0) : 0 %}
+  {% set _layout = layout|default('list') %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _dropdown = _layout == 'dropdown' %}
+  {% set _has_icon = _icon.name is not empty %}
+  {% set _before = _icon_position == 'before' %}
+  {% set _tag = _url is not empty ? 'a' : 'button' %}
+
+  {% set _classes = [
+    _dropdown ? 'dropdown-item',
+    'list-item',
+    _has_icon ? (_dropdown ? (_before ? 'left-icon' : 'right-icon') : (_before ? 'icon-left' : 'icon-right')),
+    _size,
+    _active ? 'active',
+    _disabled ? 'disabled',
+  ]|filter(c => c) %}
+  {% set _attributes = _attributes.setAttribute('class', _classes|merge(_attributes.class|default([]))) %}
+
+  {% if _tag == 'a' %}
+    {% set _attributes = _attributes.setAttribute('href', _url) %}
+    {% if _disabled %}
+      {% set _attributes = _attributes.setAttribute('aria-disabled', 'true').setAttribute('tabindex', '-1') %}
+    {% endif %}
+  {% else %}
+    {% set _attributes = _attributes.setAttribute('type', 'button') %}
+    {% if _disabled %}
+      {% set _attributes = _attributes.setAttribute('disabled', true) %}
+    {% endif %}
+  {% endif %}
+
+  {% if _has_icon %}
+    {% set _icon_attrs = _icon.attributes|default({}) %}
+    {% set _icon_class = _icon_attrs.class|default([]) %}
+    {% set _icon_class = _icon_class is iterable ? _icon_class : [_icon_class] %}
+    {% if _dropdown %}
+      {% set _icon_class = [_before ? 'left' : 'right']|merge(_icon_class) %}
+    {% endif %}
+    {% set _icon_context = {
+      decorative: true,
+      color: 'primary',
+      size: _dropdown or not _before ? 'sm' : '',
+    }|merge(_icon)|merge({
+      attributes: create_attribute(_icon_attrs|merge({ class: _icon_class })),
+    }) %}
+  {% endif %}
+
+  {% set _active_text %}{% if _active %}<span class="visually-hidden"> {{ 'active'|t({}, {'context': 'Bootstrap Italia current item'}) }}</span>{% endif %}{% endset %}
+  {% set _title_tag = _heading_level ? 'h' ~ _heading_level : 'span' %}
+
+  {# Component #}
+  <{{ _tag }}{{ _attributes }}>
+    {% if _dropdown %}
+      {% if _has_icon and _before %}{% include 'bootstrap_italia:icon' with _icon_context only %}{% endif %}
+      <span>{{ _label }}{{ _active_text }}</span>
+      {% if _has_icon and not _before %}{% include 'bootstrap_italia:icon' with _icon_context only %}{% endif %}
+    {% elseif _has_icon or _description is not empty or _heading_level %}
+      <span class="list-item-title-icon-wrapper">
+        {% if _has_icon and _before %}{% include 'bootstrap_italia:icon' with _icon_context only %}{% endif %}
+        <{{ _title_tag }} class="list-item-title">{{ _label }}{{ _active_text }}</{{ _title_tag }}>
+        {% if _has_icon and not _before %}{% include 'bootstrap_italia:icon' with _icon_context only %}{% endif %}
+      </span>
+      {% if _description is not empty %}
+        <p>{{ _description }}</p>
+      {% endif %}
+    {% else %}
+      <span>{{ _label }}{{ _active_text }}</span>
+    {% endif %}
+  </{{ _tag }}>
+{% endapply %}

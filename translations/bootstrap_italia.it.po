@@ -17,3 +17,7 @@ msgstr "Percorso di navigazione"
 msgctxt "Bootstrap Italia progress bar label"
 msgid "Progress"
 msgstr "Progresso"
+
+msgctxt "Bootstrap Italia current item"
+msgid "active"
+msgstr "attivo"

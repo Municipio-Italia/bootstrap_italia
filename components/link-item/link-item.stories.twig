@@ -1,0 +1,58 @@
+{% stories link_item with { title: 'Bootstrap Italia/Components/Link item' } %}
+
+  {% story list with { name: '1. Lista di link: stati' } %}
+    <div class="link-list-wrapper">
+      <ul class="link-list" role="list">
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Link lista 1', url: '#', attributes: create_attribute({ id: 'li-base' }) } only %}</li>
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Link lista 2 (attivo)', url: '#', active: true, attributes: create_attribute({ id: 'li-active' }) } only %}</li>
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Link lista 3 (disabilitato)', url: '#', disabled: true, attributes: create_attribute({ id: 'li-disabled' }) } only %}</li>
+        <li><span class="divider" role="separator"></span></li>
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Azione (button)', attributes: create_attribute({ id: 'li-button' }) } only %}</li>
+      </ul>
+    </div>
+  {% endstory %}
+
+  {% story heading with { name: '2. Con intestazione e dimensioni' } %}
+    <div class="link-list-wrapper">
+      <h3 class="link-list-heading" id="ll-heading">Intestazione</h3>
+      <ul class="link-list" role="list" aria-labelledby="ll-heading">
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Large (variante)', url: '#', variant: 'large', attributes: create_attribute({ id: 'li-large' }) } only %}</li>
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Medium', url: '#', size: 'medium', attributes: create_attribute({ id: 'li-medium' }) } only %}</li>
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Variante large con size vuoto esplicito', url: '#', variant: 'large', size: '', attributes: create_attribute({ id: 'li-size-empty' }) } only %}</li>
+      </ul>
+    </div>
+  {% endstory %}
+
+  {% story icons with { name: '3. Con icona' } %}
+    <div class="link-list-wrapper">
+      <ul class="link-list" role="list">
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Icona a sinistra', url: '#', icon: { name: 'it-star-full' }, icon_position: 'before', attributes: create_attribute({ id: 'li-icon-left' }) } only %}</li>
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Icona a destra', url: '#', icon: { name: 'it-chevron-right' }, attributes: create_attribute({ id: 'li-icon-right' }) } only %}</li>
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Icona colore esplicito', url: '#', icon: { name: 'it-chevron-right', color: 'secondary' }, active: true } only %}</li>
+      </ul>
+    </div>
+  {% endstory %}
+
+  {% story multiline with { name: '4. Multilinea con descrizione' } %}
+    <div class="link-list-wrapper multiline">
+      <ul class="link-list" role="list">
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Titolo voce', url: '#', heading_level: 4, description: 'Testo di supporto della voce, su più righe.', icon: { name: 'it-chevron-right' }, attributes: create_attribute({ id: 'li-multiline' }) } only %}</li>
+        <li><span class="divider" role="separator"></span></li>
+        <li>{% include 'bootstrap_italia:link-item' with { label: 'Seconda voce', url: '#', heading_level: 4, description: 'Altro testo di supporto.' } only %}</li>
+      </ul>
+    </div>
+  {% endstory %}
+
+  {% story dropdown_layout with { name: '5. Layout dropdown (anteprima statica)' } %}
+    <div class="dropdown-menu show position-static" role="group" aria-label="Anteprima">
+      <div class="link-list-wrapper">
+        <ul class="link-list">
+          <li>{% include 'bootstrap_italia:link-item' with { label: 'Azione', url: '#', layout: 'dropdown', attributes: create_attribute({ id: 'li-dd' }) } only %}</li>
+          <li>{% include 'bootstrap_italia:link-item' with { label: 'Icona sinistra', url: '#', layout: 'dropdown', icon: { name: 'it-star-full' }, icon_position: 'before', attributes: create_attribute({ id: 'li-dd-left' }) } only %}</li>
+          <li>{% include 'bootstrap_italia:link-item' with { label: 'Icona destra', url: '#', layout: 'dropdown', active: true, icon: { name: 'it-chevron-right' }, attributes: create_attribute({ id: 'li-dd-right' }) } only %}</li>
+        </ul>
+      </div>
+    </div>
+  {% endstory %}
+
+{% endstories %}
