@@ -8,14 +8,14 @@ props:
     items:
       type: array
       title: 'Items'
-      description: 'Breadcrumb trail items. The last item receives aria-current="page" automatically. Set url to empty to render the item without a link.'
+      description: 'Breadcrumb trail items. The last item is the current page: it receives aria-current="page" and is rendered without a link. Other items without url are rendered as plain text.'
       items:
         type: object
         properties:
           url:
             type: string
             title: 'URL'
-            description: 'Link href. Omit or leave empty for the current page (no <a> rendered).'
+            description: 'Link href. Ignored on the last item (current page).'
           label:
             type: string
             title: 'Label'
@@ -23,7 +23,7 @@ props:
           icon:
             type: object
             title: 'Icon'
-            description: 'Optional leading icon. Accepts name, size, color — passed directly to bootstrap_italia:icon.'
+            description: 'Optional decorative leading icon forwarded to bootstrap_italia:icon. Defaults: size sm, color secondary (inverse when dark).'
             properties:
               name:
                 type: string
@@ -44,8 +44,6 @@ props:
                   - success
                   - warning
                   - danger
-                  - light
-                  - white
                   - disabled
                   - inverse
     aria_label:
@@ -59,11 +57,11 @@ props:
     separator:
       type: string
       title: 'Separator'
-      description: 'Text character used as CSS divider between items. Defaults to "/". Ignored when separator_icon is set.'
+      description: 'Separator text rendered in span.separator after every item but the last. Defaults to "/". Ignored when separator_icon is set.'
     separator_icon:
       type: object
       title: 'Separator icon'
-      description: 'Subset of bootstrap_italia:icon props (name, size, color) used as separator. When set, overrides the separator string and renders an icon element between each item.'
+      description: 'Decorative icon forwarded to bootstrap_italia:icon and rendered inside span.separator instead of the separator text.'
       properties:
         name:
           type: string
@@ -84,9 +82,11 @@ props:
             - success
             - warning
             - danger
-            - light
-            - white
             - disabled
             - inverse
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root nav.breadcrumb-container element.'
   required:
     - items

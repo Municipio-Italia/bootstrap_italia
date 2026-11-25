@@ -3,30 +3,42 @@
  * @file
  * Bootstrap Italia v3 – Breadcrumb component.
  *
- * Semantic <nav><ol><li> breadcrumb trail. The separator is rendered via the
- * CSS custom property --bs-breadcrumb-divider by default (no DOM element).
- * When separator_icon is provided, the icon is rendered as an aria-hidden DOM
- * element inside each non-last <li> and the CSS divider is suppressed.
+ * Semantic `nav > ol > li` breadcrumb trail. As in the library, the separator
+ * is a DOM element (`span.separator`, hidden from assistive technologies)
+ * placed after the link of every item except the last one: the CSS
+ * `::before` divider of Bootstrap is disabled by Bootstrap Italia.
  *
  * Refs:
- *  - https://italia.github.io/dev-kit-italia/?path=/docs/componenti-breadcrumbs--documentazione
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/breadcrumbs/
  *
- * Last revision: v3.0.0-alpha.6
+ * Last revision: v3.0.0-alpha.8
  *
  * Props:
  *   - items          (array, required): Breadcrumb trail items.
- *                    Each item: { url?, label, icon?: { name, size?, color? } }
- *                    The last item receives aria-current="page" automatically.
- *                    If url is empty, the item is rendered without a link.
- *   - aria_label     (string): aria-label on <nav>.
- *                    Defaults to "Breadcrumb".
- *   - dark           (bool):   Adds dark class to <ol>. Defaults to false.
- *   - separator      (string): CSS divider character. Defaults to "/".
- *                    Ignored when separator_icon is set.
- *   - separator_icon (object): Icon props { name, size?, color? } used as separator.
- *                    When set, overrides separator string.
+ *                    Each item: { url?, label, icon?: { name, size?, color?,
+ *                    attributes? } }. The last item is the current page: it
+ *                    receives `.active` and `aria-current="page"` and is
+ *                    rendered without a link. Other items without `url` are
+ *                    rendered as plain text.
+ *   - aria_label     (string): `aria-label` of the `<nav>`. Defaults to
+ *                    `Breadcrumb` (translated).
+ *   - dark           (bool):   Adds the `dark` class to the `<ol>` for use on
+ *                    dark backgrounds. Defaults to `false`.
+ *   - separator      (string): Text of the separator. Defaults to `/`.
+ *                    Ignored when `separator_icon` is set.
+ *   - separator_icon (object): Context forwarded to `bootstrap_italia:icon`,
+ *                    rendered inside `span.separator` instead of the text.
+ *   - attributes     (Drupal\Core\Template\Attribute): Attributes applied to
+ *                    the root `<nav>` element.
  *
  * Slots: none.
+ *
+ * Accessibility:
+ *   - the `<nav>` is a landmark: give it a distinct `aria_label` when a page
+ *     contains more than one navigation;
+ *   - the current page is marked with `aria-current="page"`;
+ *   - separators and item icons are decorative and hidden from assistive
+ *     technologies.
  *
  * ── Usage: basic ──────────────────────────────────────────────────────────
  *   {% include 'bootstrap_italia:breadcrumb' with {
@@ -40,9 +52,9 @@
  * ── Usage: dark + icon separator ──────────────────────────────────────────
  *   {% include 'bootstrap_italia:breadcrumb' with {
  *     dark: true,
- *     separator_icon: { name: 'it-chevron-right', size: 'sm', color: 'white' },
+ *     separator_icon: { name: 'it-chevron-right', size: 'sm', color: 'inverse' },
  *     items: [
- *       { url: '/', label: 'Home', icon: { name: 'it-pa', size: 'sm' } },
+ *       { url: '/', label: 'Home', icon: { name: 'it-pa' } },
  *       { label: 'Current page' },
  *     ],
  *   } only %}
@@ -54,60 +66,60 @@
   {% set _aria_label = aria_label|default('Breadcrumb'|t) %}
   {% set _dark = dark ?? false %}
   {% set _separator = separator|default('/') %}
-  {% set _separator_icon = separator_icon|default(null) %}
+  {% set _separator_icon = separator_icon|default({}) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
 
   {# Configuration #}
-  {% set _ol_classes = ['breadcrumb', _dark ? 'dark'] %}
-
-  {% if _separator_icon %}
-    {% set _nav_style = "--bs-breadcrumb-divider: ''" %}
-  {% else %}
-    {% set _nav_style = "--bs-breadcrumb-divider: '" ~ _separator|e('css') ~ "'" %}
-  {% endif %}
+  {% set _attributes = _attributes
+    .setAttribute('class', ['breadcrumb-container']|merge(_attributes.class|default([])))
+    .setAttribute('aria-label', _aria_label)
+  %}
+  {% set _icon_color = _dark ? 'inverse' : 'secondary' %}
 
   {# Component #}
-  <nav aria-label="{{ _aria_label }}" style="{{ _nav_style }}">
-    <ol class="{{ _ol_classes|filter|join(' ') }}">
+  <nav{{ _attributes }}>
+    <ol class="breadcrumb{{ _dark ? ' dark' }}">
       {% for item in _items %}
         {% set _is_last = loop.last %}
-        {% set _li_classes = ['breadcrumb-item', _is_last ? 'active'] %}
+        {% set _icon = item.icon|default({}) %}
+        {%- set _icon_markup -%}
+          {%- if _icon.name is not empty -%}
+            {% include 'bootstrap_italia:icon' with _icon|merge({
+              size: _icon.size|default('sm'),
+              color: _icon.color|default(_icon_color),
+              label: '',
+              decorative: true,
+              attributes: (_icon.attributes|default(create_attribute())).addClass(['align-top', 'me-1']),
+            }) only -%}
+          {%- endif -%}
+        {%- endset -%}
 
-        <li class="{{ _li_classes|filter|join(' ') }}"{{ _is_last ? ' aria-current="page"' }}>
-          {% if item.url %}
-            <a href="{{ item.url }}">
-              {% if item.icon.name is defined %}
-                {% include 'bootstrap_italia:icon' with {
-                  name:       item.icon.name,
-                  size:       item.icon.size|default('sm'),
-                  color:      item.icon.color|default(''),
+        {% if _is_last %}
+          <li class="breadcrumb-item active" aria-current="page">
+            {{- _icon_markup -}}{{- item.label -}}
+          </li>
+        {% else %}
+          <li class="breadcrumb-item">
+            {{- "" -}}
+            {% if item.url is not empty %}
+              <a href="{{ item.url }}">{{- _icon_markup -}}{{- item.label -}}</a>
+            {%- else -%}
+              {{- _icon_markup -}}{{- item.label -}}
+            {%- endif -%}
+            <span class="separator" aria-hidden="true">
+              {%- if _separator_icon.name is not empty -%}
+                {% include 'bootstrap_italia:icon' with _separator_icon|merge({
+                  size: _separator_icon.size|default('sm'),
+                  label: '',
                   decorative: true,
-                } only %}
-              {% endif %}
-              <span>{{ item.label }}</span>
-            </a>
-          {% else %}
-            {% if item.icon.name is defined %}
-              {% include 'bootstrap_italia:icon' with {
-                name:       item.icon.name,
-                size:       item.icon.size|default('sm'),
-                color:      item.icon.color|default(''),
-                decorative: true,
-              } only %}
-            {% endif %}
-            <span>{{ item.label }}</span>
-          {% endif %}
-
-          {% if not _is_last and _separator_icon %}
-            <span aria-hidden="true">
-              {% include 'bootstrap_italia:icon' with {
-                name:       _separator_icon.name,
-                size:       _separator_icon.size|default('sm'),
-                color:      _separator_icon.color|default(''),
-                decorative: true,
-              } only %}
+                  attributes: _separator_icon.attributes|default(create_attribute()),
+                }) only %}
+              {%- else -%}
+                {{- _separator -}}
+              {%- endif -%}
             </span>
-          {% endif %}
-        </li>
+          </li>
+        {% endif %}
       {% endfor %}
     </ol>
   </nav>
