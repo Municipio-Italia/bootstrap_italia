@@ -8,7 +8,11 @@
  * script loads (ProgressDonut, Masonry, NavScroll, VideoPlayer), on window
  * load (Carousel, ScrollSpy) or on the first scroll (Sticky, HeaderSticky,
  * BackToTop). Elements added afterwards (AJAX, Views pagers, Layout Builder,
- * BigPipe) stay inert. AcceptOverlay is not registered by default: it needs
+ * BigPipe) stay inert. Tooltip and Popover are never initialized by the
+ * library (opt-in, as in Bootstrap): they are registered here so that every
+ * `[data-bs-toggle="tooltip|popover"]` works, AJAX content included; dispose
+ * on unload also removes a tooltip or popover still open on replaced markup.
+ * AcceptOverlay is not registered by default: it needs
  * a per-element config (`service`) that a generic call cannot pass.
  *
  * This behavior calls `getOrCreateInstance()` for every element matching a

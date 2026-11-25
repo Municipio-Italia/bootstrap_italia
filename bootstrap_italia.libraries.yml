@@ -61,3 +61,5 @@ plugins:
         Carousel: '[data-bs-carousel-splide]'
         ScrollSpy: '[data-bs-spy="scroll"]'
         VideoPlayer: '[data-bs-video]'
+        Tooltip: '[data-bs-toggle="tooltip"]'
+        Popover: '[data-bs-toggle="popover"]'

@@ -162,7 +162,8 @@ Current theme-wide integration:
   `drupalSettings.bootstrapItalia.plugins`, a map of plugin name (a key of
   `window.bootstrap`) to selector. Defaults: `ProgressDonut`, `Sticky`,
   `HeaderSticky`, `BackToTop`, `Masonry`, `NavScroll`, `Carousel`,
-  `ScrollSpy`, `VideoPlayer`.
+  `ScrollSpy`, `VideoPlayer`, plus `Tooltip` and `Popover`, which the
+  library never initializes by itself (opt-in, as in Bootstrap).
 - The behavior is idempotent: `once()` per plugin plus
   `getOrCreateInstance()`, so it never re-initializes an element the library
   or a previous attach already initialized. On detach with the `unload`
