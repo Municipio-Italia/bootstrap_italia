@@ -59,6 +59,10 @@ Stato al 26/11/2026.
   selettore (`VideoPlayer: '[data-bs-video]'`, `HeaderSticky`, `Tab`, …), che il
   sottotema può modificare con `hook_js_settings_alter()`.
 - `bootstrap_italia.info.yml`: nessuna regione dichiarata.
+- `components/megamenu` (9daeb8f) e `components/bottomnav` (4cb5c25):
+  componenti di presentazione con markup beta.9. Ricevono dati già costruiti
+  (colonne, titoli, immagine, CTA; voci con icona, badge, segnalazione) e non
+  conoscono i menu Drupal.
 
 **Oggi nel figlio (`tema-municipio3`), da ripartire con questa regola**
 
@@ -73,9 +77,47 @@ Stato al 26/11/2026.
   in `municipio3.info.yml` → restano nel figlio.
 - `data-element` del footer (modello Comuni, valutazione AGID) → figlio.
 
-**Mancano nel padre** (da fare, non ancora implementati): `templates/` con
-`menu.html.twig` generico e template dei form del core; componenti `megamenu`
-e `bottomnav`; componente `video-player`.
+**Mancano nel padre**: vedi "Stato di avanzamento".
+
+## Stato di avanzamento
+
+Checklist per applicare il criterio. Stato al 26/11/2026.
+
+**Fatto**
+
+- [x] Criterio scritto (questo documento) e richiamato in AGENTS.md.
+- [x] Nessuna regione nel padre.
+- [x] Mappa generica dei plugin in `js/plugins.js`, modificabile dal sottotema.
+- [x] Componente `megamenu` (9daeb8f).
+- [x] Componente `bottomnav` (4cb5c25).
+
+**Da fare nel padre**
+
+- [ ] `templates/` con un `menu.html.twig` generico (stile del design system,
+  nessun nome di menu).
+- [ ] Template dei form del core (`input`, `select`, `fieldset`,
+  `form-element`…).
+- [ ] Inizializzazione dei plugin `Input`, `InputNumber` e `InputPassword` sui
+  form aggiunti via AJAX (oggi non sono nella mappa di `js/plugins.js`).
+- [ ] Componente `video-player` e overlay di consenso (vedi "Caso guida").
+
+**Di competenza del figlio o di un modulo (non nel padre)**
+
+- [ ] Policy di consenso: servizi esterni ammessi, testi, memorizzazione della
+  scelta, integrazione con la CMP, collegamento overlay → video.
+
+**Lavoro futuro su `tema-municipio3`** (fuori da questo repo, non eseguito
+qui; emerso dall'implementazione di megamenu e bottomnav)
+
+- [ ] `templates/navigation/menu--main.html.twig` oggi rende un dropdown
+  semplice (`a[href="#"][role=button].dropdown-toggle` +
+  `ul.dropdown-menu`). Dovrà includere `bootstrap_italia:megamenu` per ogni
+  voce di primo livello, passando i dati strutturati (colonne, titoli,
+  immagine, CTA) ricavati dal menu e dai campi aggiuntivi.
+- [ ] Le impostazioni legacy `navigation_header_megamenu_columns_lg` e
+  `navigation_header_megamenu_columns_xl` non hanno equivalente nel padre: lì
+  la larghezza di colonna deriva dal numero di colonne passate. Il figlio
+  decide se dismetterle o tradurle in quante colonne costruire.
 
 ## Caso guida: video player
 
