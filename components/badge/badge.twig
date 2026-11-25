@@ -15,13 +15,13 @@
  *                          to derive internal defaults using the pattern
  *                          `{tone}[__{modifier}]*`. Supported tones:
  *                          `primary`, `secondary`, `success`, `warning`,
- *                          `danger`, `disabled`, `inverse`, `light`, `white`.
- *                          Supported modifiers: `small`.
+ *                          `danger`, `inverse`. Supported modifiers: `small`.
  *   - label      (string, required): Short badge text, such as a count, status,
  *                                    or compact keyword.
- *   - color      (string): Optional color modifier such as `primary`,
- *                          `secondary`, `success`, `warning`, `danger`,
- *                          `disabled`, `inverse`, `light`, or `white`.
+ *   - color      (string): Optional color modifier from the library
+ *                          `$colors-palette` map: `primary`, `secondary`,
+ *                          `success`, `warning`, `danger`, or `inverse`.
+ *                          Defaults to `secondary`.
  *   - small      (bool): Adds the compact `badge-sm` modifier. Useful when the
  *                        badge is nested inside buttons or dense UI.
  *   - rounded    (bool): Adds the `rounded-pill` modifier.
@@ -31,6 +31,12 @@
  *                          rendered badge element.
  *
  * Slots: none.
+ *
+ * Accessibility:
+ *   - screen readers read the badge as plain text; when the label alone is
+ *     not meaningful (for example a counter inside a button), add a
+ *     `<span class="visually-hidden">` with the context next to the badge;
+ *   - do not convey meaning through the color only.
  *
  * ── Usage: simple badge ────────────────────────────────────────────────────
  *   {% include 'bootstrap_italia:badge' with {
@@ -69,7 +75,7 @@
   {% set _variant_parts = _variant ? _variant|split('__') : [] %}
   {% set _variant_tone = _variant_parts|length ? _variant_parts|first : '' %}
   {% set _variant_modifiers = _variant_parts|slice(1) %}
-  {% set _variant_color = _variant_tone in ['primary', 'secondary', 'success', 'warning', 'danger', 'disabled', 'inverse', 'light', 'white'] ? _variant_tone : '' %}
+  {% set _variant_color = _variant_tone in ['primary', 'secondary', 'success', 'warning', 'danger', 'inverse'] ? _variant_tone : '' %}
   {% set _variant_small = 'small' in _variant_modifiers %}
   {% set _label = label|default('') %}
   {% set _color = color|default(_variant_color ?: 'secondary') %}

@@ -3,7 +3,7 @@ name: Badge
 status: experimental
 description: 'Inline badge label with optional link behavior. The base `.badge` class is always injected automatically.'
 links:
-  - "https://bootstrap-italia-git-3x-dip-trasformazione-digitale.vercel.app/docs/componenti/badge/"
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/badge/"
   - "https://italia.github.io/dev-kit-italia/?path=/docs/componenti-badge--documentazione"
 variants:
   primary:
@@ -21,18 +21,9 @@ variants:
   danger:
     title: 'Danger'
     description: 'Preconfigures the badge color as danger.'
-  disabled:
-    title: 'Disabled'
-    description: 'Preconfigures the badge color as disabled.'
   inverse:
     title: 'Inverse'
     description: 'Preconfigures the badge color as inverse.'
-  light:
-    title: 'Light'
-    description: 'Preconfigures the badge color as light.'
-  white:
-    title: 'White'
-    description: 'Preconfigures the badge color as white.'
   primary__small:
     title: 'Primary small'
     description: 'Preconfigures the badge color as primary and enables the small modifier.'
@@ -48,39 +39,27 @@ variants:
   danger__small:
     title: 'Danger small'
     description: 'Preconfigures the badge color as danger and enables the small modifier.'
-  disabled__small:
-    title: 'Disabled small'
-    description: 'Preconfigures the badge color as disabled and enables the small modifier.'
   inverse__small:
     title: 'Inverse small'
     description: 'Preconfigures the badge color as inverse and enables the small modifier.'
-  light__small:
-    title: 'Light small'
-    description: 'Preconfigures the badge color as light and enables the small modifier.'
-  white__small:
-    title: 'White small'
-    description: 'Preconfigures the badge color as white and enables the small modifier.'
 props:
   type: object
   properties:
     label:
       type: string
       title: 'Label'
-      description: 'Short badge text, such as a count, status, or compact keyword.'
+      description: 'Short badge text, such as a count, status, or compact keyword. When the text alone is not meaningful (for example a counter), add context with visually-hidden text next to the badge.'
     color:
       type: string
       title: 'Color'
-      description: 'Optional color modifier.'
+      description: 'Color modifier from the library `$colors-palette` map, appended as `.badge-{color}`. Defaults to `secondary`.'
       enum:
         - primary
         - secondary
         - success
         - warning
         - danger
-        - disabled
         - inverse
-        - light
-        - white
     small:
       type: boolean
       title: 'Small'

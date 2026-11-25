@@ -55,16 +55,6 @@
       {% include 'bootstrap_italia:badge' with { label: 'Success', color: 'success', attributes: create_attribute() } only %}
       {% include 'bootstrap_italia:badge' with { label: 'Warning', color: 'warning', attributes: create_attribute() } only %}
       {% include 'bootstrap_italia:badge' with { label: 'Danger', color: 'danger', attributes: create_attribute() } only %}
-      {% include 'bootstrap_italia:badge' with {
-        label: 'Light',
-        color: 'light',
-        attributes: create_attribute({'class': ['bg-dark']}),
-      } only %}
-      {% include 'bootstrap_italia:badge' with {
-        label: 'White',
-        color: 'white',
-        attributes: create_attribute({'class': ['bg-dark']}),
-      } only %}
       {% include 'bootstrap_italia:badge' with { label: 'Inverse', color: 'inverse', attributes: create_attribute() } only %}
     </div>
   {% endstory %}
