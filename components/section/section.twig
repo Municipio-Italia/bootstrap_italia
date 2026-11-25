@@ -1,0 +1,95 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Section component.
+ *
+ * Full-width horizontal layout block with a background: `.section` wraps
+ * `.section-content`, which wraps an optional `.container`. CSS only, no JS.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/sections/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant    (string): Optional SDC variant deriving the default of
+ *                          `background`: `muted`, `primary`, `emphasis`.
+ *   - background (string): `muted`, `primary`, `emphasis`, `image` or empty.
+ *   - image      (object): `{ src }`, background image of the `image`
+ *                          background (inline `background-image`).
+ *   - labelledby (string): id of the heading naming the section.
+ *   - container  (boolean): Wraps the content in `.container` (default true).
+ *   - inverse    (boolean): `white-color` on the content wrapper (default
+ *                          true on primary, emphasis and image).
+ *   - attributes (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots:
+ *   - content: Section content.
+ *
+ * Accessibility:
+ *   - a semantic section is a `<section>` named by its visible heading
+ *     through `aria-labelledby` (`labelledby`); without it the root is a
+ *     decorative `<div>`, as the AGID docs require for decorative sections;
+ *   - the heading level inside `content` must follow the page outline;
+ *   - on primary, emphasis and image backgrounds the text is inverted
+ *     (`white-color`); the image background keeps the library dark overlay
+ *     so the text keeps its contrast: do not disable it without checking
+ *     the contrast;
+ *   - the background image is decorative (CSS): information it carries must
+ *     also be in the content.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% set content %}<h2 id="sec-news">Notizie</h2><p>…</p>{% endset %}
+ *   {% include 'bootstrap_italia:section' with {
+ *     variant: 'muted',
+ *     labelledby: 'sec-news',
+ *     content: content,
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_tone = _variant_parts|length ? _variant_parts|first : '' %}
+  {% set _variant_background = _variant_tone in ['muted', 'primary', 'emphasis'] ? _variant_tone : '' %}
+
+  {% set _image_src = image.src|default('') %}
+  {% set _background = background ?? (_image_src is not empty ? 'image' : _variant_background) %}
+  {% if _background == 'image' and _image_src is empty %}
+    {% set _background = '' %}
+  {% endif %}
+  {% set _labelledby = labelledby|default('') %}
+  {% set _container = container ?? true %}
+  {% set _inverse = inverse ?? (_background in ['primary', 'emphasis', 'image']) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _tag = _labelledby is not empty ? 'section' : 'div' %}
+  {% set _classes = [
+    'section',
+    _background is not empty ? 'section-' ~ _background,
+  ]|filter(c => c is not empty) %}
+  {% set _attributes = _attributes.setAttribute('class', _classes|merge(_attributes.class|default([]))) %}
+  {% if _labelledby is not empty %}
+    {% set _attributes = _attributes.setAttribute('aria-labelledby', _labelledby) %}
+  {% endif %}
+  {% if _background == 'image' %}
+    {# Quotes and parentheses are percent-encoded so the URL cannot break out
+       of url('…'). #}
+    {% set _url = _image_src|replace({"'": '%27', '"': '%22', '(': '%28', ')': '%29', '\\': '%5C'}) %}
+    {% set _attributes = _attributes.setAttribute('style', "background-image: url('" ~ _url ~ "')") %}
+  {% endif %}
+  {% set _inner_classes = _inverse ? ['white-color'] : [] %}
+
+  {# Component #}
+  <{{ _tag }}{{ _attributes }}>
+    {% if _container %}
+      <div class="section-content">
+        <div{{ create_attribute({class: ['container']|merge(_inner_classes)}) }}>{{ content }}</div>
+      </div>
+    {% else %}
+      <div{{ create_attribute({class: ['section-content']|merge(_inner_classes)}) }}>{{ content }}</div>
+    {% endif %}
+  </{{ _tag }}>
+{% endapply %}

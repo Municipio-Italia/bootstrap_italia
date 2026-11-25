@@ -1,0 +1,42 @@
+{% stories section with { title: 'Bootstrap Italia/Components/Section' } %}
+
+  {% story default with { name: '1. Base' } %}
+    {% set content %}
+      <div class="row mb-3"><div class="col-12"><h2 id="sec-base">Morbi fermentum amet</h2></div></div>
+      <div class="row">
+        <div class="col-12 col-lg-6 col-xl-4"><p>Platea dictumst vestibulum rhoncus est pellentesque elit ullamcorper dignissim cras.</p></div>
+        <div class="col-12 col-lg-6 col-xl-4"><p>Eget egestas purus viverra accumsan. Diam maecenas ultricies mi eget mauris pharetra et.</p></div>
+        <div class="col-12 col-lg-6 col-xl-4"><p>Euismod lacinia at quis risus sed vulputate. Mattis enim ut tellus elementum sagittis.</p></div>
+      </div>
+    {% endset %}
+    {% include 'bootstrap_italia:section' with { labelledby: 'sec-base', content: content } only %}
+  {% endstory %}
+
+  {% story backgrounds with { name: '2. Sfondi (varianti)' } %}
+    {% for tone in ['muted', 'primary', 'emphasis'] %}
+      {% set content %}
+        <div class="row mb-3"><div class="col-12"><h2 id="sec-{{ tone }}">Sezione {{ tone }}</h2></div></div>
+        <div class="row"><div class="col-12 col-lg-6"><p>Platea dictumst vestibulum rhoncus est pellentesque elit ullamcorper dignissim cras.</p></div></div>
+      {% endset %}
+      {% include 'bootstrap_italia:section' with { variant: tone, labelledby: 'sec-' ~ tone, content: content } only %}
+    {% endfor %}
+  {% endstory %}
+
+  {% story image with { name: '3. Immagine di sfondo' } %}
+    {% set content %}
+      <div class="row mb-3"><div class="col-12"><h2 id="sec-image">Morbi fermentum amet</h2></div></div>
+      <div class="row"><div class="col-12 col-lg-6"><p>Eget egestas purus viverra accumsan. Diam maecenas ultricies mi eget mauris pharetra et.</p></div></div>
+    {% endset %}
+    {% include 'bootstrap_italia:section' with {
+      image: { src: 'https://picsum.photos/1280/720?image=811' },
+      labelledby: 'sec-image',
+      content: content,
+    } only %}
+  {% endstory %}
+
+  {% story decorative with { name: '4. Decorativa, senza container' } %}
+    {% set content %}<p class="mb-0">Fascia decorativa: radice &lt;div&gt; senza aria-labelledby, contenuto senza .container.</p>{% endset %}
+    {% include 'bootstrap_italia:section' with { variant: 'muted', container: false, content: content } only %}
+  {% endstory %}
+
+{% endstories %}

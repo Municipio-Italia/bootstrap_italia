@@ -1,0 +1,52 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Section
+status: experimental
+description: 'Full-width horizontal block (.section > .section-content) with optional muted, primary, emphasis or image background and an inner container.'
+variants:
+  muted:
+    title: 'Muted'
+    description: 'Preconfigures background as muted (section-muted).'
+  primary:
+    title: 'Primary'
+    description: 'Preconfigures background as primary (section-primary, inverse text).'
+  emphasis:
+    title: 'Emphasis'
+    description: 'Preconfigures background as emphasis (section-emphasis, inverse text).'
+props:
+  type: object
+  properties:
+    background:
+      type: string
+      title: 'Background'
+      description: 'Empty (transparent), muted, primary, emphasis or image. Overrides the value derived from variant; image requires image.src.'
+      enum: ['', 'muted', 'primary', 'emphasis', 'image']
+    image:
+      type: object
+      title: 'Background image'
+      description: 'Background image of the image background (section-image, dark overlay). Setting src selects the image background unless background is set explicitly.'
+      properties:
+        src:
+          type: string
+          title: 'URL'
+      required:
+        - src
+    labelledby:
+      type: string
+      title: 'Labelled by'
+      description: 'id of the heading that names the section. When set the root is <section aria-labelledby>, otherwise a decorative <div>.'
+    container:
+      type: boolean
+      title: 'Container'
+      description: 'Wraps the content in .container. Defaults to true.'
+    inverse:
+      type: boolean
+      title: 'Inverse text'
+      description: 'Adds white-color for dark backgrounds. Defaults to true for primary, emphasis and image.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root .section element.'
+slots:
+  content:
+    title: 'Content'
+    description: 'Section content (heading, grid rows, cards...). The heading referenced by labelledby lives here.'
