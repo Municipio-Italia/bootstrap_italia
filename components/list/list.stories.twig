@@ -1,0 +1,86 @@
+{% stories list with { title: 'Bootstrap Italia/Components/List' } %}
+
+  {% story simple with { name: '1. Solo testo, avatar, icona, immagine' } %}
+    {% include 'bootstrap_italia:list' with {
+      items: [
+        { text: 'Testo semplice' },
+        { text: 'Anna Barbieri', avatar: { image: { src: 'https://picsum.photos/80/80?image=1005' } } },
+        { text: 'Delibere', icon: { name: 'it-folder' } },
+        { text: 'Foto del mercato', image: { src: 'https://picsum.photos/160/90?image=1056', alt: '' } },
+        { text: 'Foto quadrata', image: { src: 'https://picsum.photos/80/80?image=1057', alt: '', ratio: '1x1' } },
+      ],
+      attributes: create_attribute({ id: 'ls-simple' }),
+    } only %}
+  {% endstory %}
+
+  {% story links with { name: '2. Elementi link con freccia, metadata' } %}
+    {% include 'bootstrap_italia:list' with {
+      label: 'Servizi',
+      items: [
+        { text: 'Anagrafe', url: '#anagrafe', icon: { name: 'it-user' }, arrow: true },
+        { text: 'Tributi', url: '#tributi', icon: { name: 'it-card' }, arrow: true },
+        { text: 'Bandi', url: '#bandi', metadata: '12 aperti' },
+      ],
+      attributes: create_attribute({ id: 'ls-links' }),
+    } only %}
+  {% endstory %}
+
+  {% story actions with { name: '3. Azioni multiple, testo aggiuntivo e metadata' } %}
+    {% include 'bootstrap_italia:list' with {
+      heading_level: 3,
+      items: [
+        {
+          text: 'Delibera n. 12', url: '#d12', description: 'Approvazione del bilancio',
+          metadata: '2 MB', metadata_url: '#d12-meta',
+          actions: [
+            { url: '#d12-scarica', label: 'Delibera n. 12 - Scarica', icon: 'it-download' },
+            { url: '#d12-condividi', label: 'Delibera n. 12 - Condividi', icon: 'it-share' },
+          ],
+        },
+        {
+          text: 'Delibera n. 13',
+          actions: [ { url: '#d13-scarica', label: 'Delibera n. 13 - Scarica', icon: 'it-download' } ],
+        },
+      ],
+      attributes: create_attribute({ id: 'ls-actions' }),
+    } only %}
+  {% endstory %}
+
+  {% story link_list with { name: '4. Lista di link: intestazione, attivo, disabilitato, divisore, large' } %}
+    {% include 'bootstrap_italia:list' with {
+      variant: 'links',
+      heading: 'Intestazione con link',
+      heading_url: '#intestazione',
+      items: [
+        { label: 'Link lista 1', url: '#l1', active: true },
+        { label: 'Link lista 2', url: '#l2', disabled: true },
+        { divider: true },
+        { label: 'Link lista 3', url: '#l3', size: 'large' },
+      ],
+      attributes: create_attribute({ id: 'ls-linklist' }),
+    } only %}
+  {% endstory %}
+
+  {% story multiline with { name: '5. Lista di link multiline con icona' } %}
+    {% include 'bootstrap_italia:list' with {
+      variant: 'multiline',
+      items: [
+        { label: 'Titolo 1', url: '#m1', description: 'Testo di supporto', heading_level: 3, icon: { name: 'it-code-circle' } },
+        { label: 'Titolo 2', url: '#m2', description: 'Testo di supporto', heading_level: 3, icon: { name: 'it-code-circle' }, active: true },
+      ],
+      attributes: create_attribute({ id: 'ls-multi' }),
+    } only %}
+  {% endstory %}
+
+  {% story slot with { name: '6. Slot content e layout vuoto esplicito (variant links + layout content)' } %}
+    {% set body %}<li><div class="list-item"><div class="it-right-zone"><span class="text">Riga dal chiamante</span></div></div></li>{% endset %}
+    {% include 'bootstrap_italia:list' with {
+      variant: 'links',
+      layout: '',
+      items: [ { text: 'Voce da items' } ],
+      content: body,
+      attributes: create_attribute({ id: 'ls-slot' }),
+    } only %}
+  {% endstory %}
+
+{% endstories %}

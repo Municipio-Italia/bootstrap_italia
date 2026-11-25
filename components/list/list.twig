@@ -1,0 +1,200 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – List component.
+ *
+ * Two AGID families sharing the "Liste" page:
+ *  - content list: `div.it-list-wrapper > ul.it-list[role=list] > li >
+ *    (a|div).list-item > [avatar | .it-rounded-icon | .it-thumb] +
+ *    .it-right-zone > (.text | div > hN.text + p.small) + [arrow |
+ *    .it-multiple actions | .metadata]`;
+ *  - link list: `div.link-list-wrapper(.multiline) > hN.link-list-heading +
+ *    ul.link-list[role=list] > li > bootstrap_italia:link-item`, with
+ *    `li > span.divider[role=separator]` dividers.
+ * CSS only, no JS.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/organizzare-i-contenuti/liste/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant       (string): `links`, `multiline`.
+ *   - layout        (string): `content` (default) or `links`.
+ *   - multiline     (bool): links only, `.multiline` wrapper.
+ *   - heading       (string): links only, `.link-list-heading`.
+ *   - heading_url   (string): links only, heading link.
+ *   - heading_level (int): list heading / item title level (default 4).
+ *   - label         (string): `aria-label` of the `<ul>`.
+ *   - items         (array): see Usage.
+ *   - attributes    (Attribute): wrapper attributes.
+ *
+ * Content item keys: text (required), url (the item becomes a link),
+ * description (`p.small`, the text becomes `hN.text.m-0`), avatar
+ * (bootstrap_italia:avatar props), icon {name, label}, image {src, alt,
+ * ratio 16x9|4x3|1x1}, arrow (bool), metadata, metadata_url, actions
+ * [{url, label, icon}], attributes (plain map on `.list-item`).
+ *
+ * Slots:
+ *   - content: caller-rendered `<li>` entries, printed after `items`.
+ *
+ * Accessibility:
+ *   - `role="list"` on the `<ul>`: Safari/VoiceOver drop the list semantics
+ *     of `list-style: none` lists (AGID note); harmless elsewhere;
+ *   - an item with actions must not be a link itself (no nested
+ *     interactive content): with `actions` the item is a `div` and `url`
+ *     links the text only (AGID "link" example);
+ *   - each action is a link named by its `label` (`aria-label`), the icon is
+ *     decorative;
+ *   - the arrow and the rounded icon are decorative unless `icon.label` is
+ *     set; the avatar follows bootstrap_italia:avatar (empty label =
+ *     decorative, the item text names it).
+ *
+ * AGID deviations:
+ *   - the AGID arrow/action icons carry a `<title>` ("Freccia destra",
+ *     "Codice"): here they are decorative (`aria-hidden`), because the item
+ *     text or the action `aria-label` already names the control; an extra
+ *     title would be read twice or out of context.
+ *
+ * Not covered: lists with controls (toggle/checkbox, List plugin with
+ * `data-bs-list-checkbox`) and nested collapsible link lists
+ * (`.link-sublist`): see the project document.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:list' with {
+ *     items: [
+ *       { text: 'Anna Barbieri', url: '/persone/anna', avatar: { image: { src: '/a.jpg' } }, arrow: true },
+ *       { text: 'Delibere', icon: { name: 'it-folder' }, metadata: '12 file' },
+ *     ],
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_layout = ('links' in _variant_parts or 'multiline' in _variant_parts) ? 'links' : '' %}
+
+  {% set _layout = layout ?? _variant_layout %}
+  {% set _layout = _layout ?: 'content' %}
+  {% set _multiline = multiline ?? ('multiline' in _variant_parts) %}
+  {% set _heading = heading|default('') %}
+  {% set _heading_url = heading_url|default('') %}
+  {% set _heading_tag = 'h' ~ heading_level|default(4) %}
+  {% set _label = label|default('') %}
+  {% set _items = items|default([]) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _links = _layout == 'links' %}
+  {% set _attributes = _attributes.setAttribute('class', [
+    _links ? 'link-list-wrapper' : 'it-list-wrapper',
+    _links and _multiline ? 'multiline',
+  ]|filter(c => c)|merge(_attributes.class|default([]))) %}
+  {% set _ul_attributes = create_attribute({class: [_links ? 'link-list' : 'it-list'], role: 'list'}) %}
+  {% if _label is not empty %}
+    {% set _ul_attributes = _ul_attributes.setAttribute('aria-label', _label) %}
+  {% endif %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    {% if _links and _heading is not empty %}
+      <{{ _heading_tag }} class="link-list-heading">
+        {%- if _heading_url is not empty -%}<a href="{{ _heading_url }}">{{ _heading }}</a>{%- else -%}{{ _heading }}{%- endif -%}
+      </{{ _heading_tag }}>
+    {% endif %}
+    <ul{{ _ul_attributes }}>
+      {% for _item in _items %}
+        {% if _links %}
+          <li>
+            {% if _item.divider ?? false %}
+              <span class="divider" role="separator"></span>
+            {% else %}
+              {% include 'bootstrap_italia:link-item' with _item|merge({
+                attributes: create_attribute(_item.attributes|default({})),
+              }) only %}
+            {% endif %}
+          </li>
+        {% else %}
+          {% set _actions = _item.actions|default([]) %}
+          {% set _url = _actions is empty ? _item.url|default('') : '' %}
+          {% set _text_url = _actions is not empty ? _item.url|default('') : '' %}
+          {% set _description = _item.description|default('') %}
+          {% set _item_attributes = create_attribute(_item.attributes|default({})) %}
+          {% set _item_attributes = _item_attributes.addClass('list-item') %}
+          {% if _url is not empty %}
+            {% set _item_attributes = _item_attributes.setAttribute('href', _url) %}
+          {% endif %}
+          {% set _item_tag = _url is not empty ? 'a' : 'div' %}
+          <li>
+            <{{ _item_tag }}{{ _item_attributes }}>
+              {% if _item.avatar is defined and _item.avatar is not empty %}
+                {% include 'bootstrap_italia:avatar' with _item.avatar|merge({
+                  attributes: create_attribute(_item.avatar.attributes|default({})),
+                }) only %}
+              {% elseif _item.icon.name is defined and _item.icon.name is not empty %}
+                <div class="it-rounded-icon">
+                  {% include 'bootstrap_italia:icon' with {
+                    name: _item.icon.name,
+                    label: _item.icon.label|default(''),
+                    attributes: create_attribute(),
+                  } only %}
+                </div>
+              {% elseif _item.image.src is defined and _item.image.src is not empty %}
+                <div class="it-thumb ratio ratio-{{ _item.image.ratio|default('') ?: '16x9' }}">
+                  <img src="{{ _item.image.src }}" alt="{{ _item.image.alt|default('') }}">
+                </div>
+              {% endif %}
+              <div class="it-right-zone">
+                {% if _description is not empty %}
+                  <div>
+                    <{{ _heading_tag }} class="text m-0">{% if _text_url is not empty %}<a href="{{ _text_url }}">{{ _item.text }}</a>{% else %}{{ _item.text }}{% endif %}</{{ _heading_tag }}>
+                    <p class="small m-0">{{ _description }}</p>
+                  </div>
+                {% else %}
+                  {% if _text_url is not empty %}
+                    <a href="{{ _text_url }}"><span class="text">{{ _item.text }}</span></a>
+                  {% else %}
+                    <span class="text">{{ _item.text }}</span>
+                  {% endif %}
+                {% endif %}
+                {% if _actions is not empty %}
+                  <span class="it-multiple">
+                    {% if _item.metadata|default('') is not empty %}
+                      <span class="metadata">
+                        {%- if _item.metadata_url|default('') is not empty -%}<a href="{{ _item.metadata_url }}">{{ _item.metadata }}</a>{%- else -%}{{ _item.metadata }}{%- endif -%}
+                      </span>
+                    {% endif %}
+                    {% for _action in _actions %}
+                      <a href="{{ _action.url }}" aria-label="{{ _action.label }}">
+                        {% include 'bootstrap_italia:icon' with {
+                          name: _action.icon,
+                          color: 'primary',
+                          decorative: true,
+                          attributes: create_attribute(),
+                        } only %}
+                      </a>
+                    {% endfor %}
+                  </span>
+                {% elseif _item.metadata|default('') is not empty %}
+                  <span class="metadata">
+                    {%- if _item.metadata_url|default('') is not empty -%}<a href="{{ _item.metadata_url }}">{{ _item.metadata }}</a>{%- else -%}{{ _item.metadata }}{%- endif -%}
+                  </span>
+                {% elseif _item.arrow ?? false %}
+                  {% include 'bootstrap_italia:icon' with {
+                    name: 'it-chevron-right',
+                    color: 'primary',
+                    size: 'sm',
+                    decorative: true,
+                    attributes: create_attribute(),
+                  } only %}
+                {% endif %}
+              </div>
+            </{{ _item_tag }}>
+          </li>
+        {% endif %}
+      {% endfor %}
+      {{ content }}
+    </ul>
+  </div>
+{% endapply %}

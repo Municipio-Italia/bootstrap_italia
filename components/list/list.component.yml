@@ -1,0 +1,109 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: List
+status: experimental
+description: 'AGID list: content list (`div.it-list-wrapper > ul.it-list`) with avatar, icon or thumbnail, supporting text, metadata, arrow and actions; or link list (`div.link-list-wrapper > ul.link-list`) of link-item entries with heading and dividers.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/organizzare-i-contenuti/liste/"
+variants:
+  links:
+    title: 'Link list'
+    description: 'Preconfigures layout as links (link-list-wrapper, items are link-item props).'
+  multiline:
+    title: 'Multiline link list'
+    description: 'Preconfigures layout as links with the multiline wrapper (titles with supporting text).'
+props:
+  type: object
+  properties:
+    layout:
+      type: string
+      title: 'Layout'
+      description: 'content (it-list) or links (link-list). Overrides the value derived from variant. Default: content.'
+      enum: ['', content, links]
+    multiline:
+      type: boolean
+      title: 'Multiline'
+      description: 'Links layout only: adds `.multiline` to the wrapper (use with link-item description/heading_level).'
+    heading:
+      type: string
+      title: 'Heading'
+      description: 'Links layout only: list heading `hN.link-list-heading`.'
+    heading_url:
+      type: string
+      title: 'Heading URL'
+      description: 'Links layout only: makes the heading a link.'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: 'Level of the list heading (links) and of the item titles with description (content). Default 4 (AGID examples).'
+      enum: [2, 3, 4, 5, 6]
+    label:
+      type: string
+      title: 'Accessible label'
+      description: 'Optional `aria-label` of the `<ul>`.'
+    items:
+      type: array
+      title: 'Items'
+      description: 'Content layout: item objects (see Usage). Links layout: `bootstrap_italia:link-item` props, or `{ divider: true }`.'
+      items:
+        type: object
+        properties:
+          text:
+            type: string
+          url:
+            type: string
+          description:
+            type: string
+          avatar:
+            type: object
+            title: 'Avatar props (bootstrap_italia:avatar)'
+          icon:
+            type: object
+            title: 'Icon in .it-rounded-icon (name, label)'
+            properties:
+              name:
+                type: string
+              label:
+                type: string
+          image:
+            type: object
+            title: 'Thumbnail .it-thumb'
+            properties:
+              src:
+                type: string
+              alt:
+                type: string
+              ratio:
+                type: string
+                enum: ['', '16x9', '4x3', '1x1']
+          arrow:
+            type: boolean
+          metadata:
+            type: string
+          metadata_url:
+            type: string
+          actions:
+            type: array
+            items:
+              type: object
+              properties:
+                url:
+                  type: string
+                label:
+                  type: string
+                icon:
+                  type: string
+              required: [url, label, icon]
+          divider:
+            type: boolean
+          attributes:
+            type: object
+            title: 'HTML attributes (plain map)'
+            description: 'Plain attribute map applied to the `.list-item` (content) or passed to link-item (links).'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the wrapper `div`.'
+slots:
+  content:
+    title: 'Content'
+    description: 'Caller-rendered `<li>` entries (e.g. a Views row loop), printed after the items.'
