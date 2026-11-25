@@ -1,0 +1,44 @@
+{% stories carousel with { title: 'Bootstrap Italia/Components/Carousel' } %}
+
+  {% story default with { name: '1. Tre colonne con titolo' } %}
+    {% set _cards = [] %}
+    {% for i in 1..5 %}
+      {% set _cards = _cards|merge([{ title: 'Notizia ' ~ i, url: '#notizia-' ~ i, text: i is odd ? 'Testo breve.' : 'Testo più lungo che occupa più righe per verificare le altezze delle card nella stessa pagina del carosello.', rounded: true, shadow: 'sm', border: true }]) %}
+    {% endfor %}
+    <div class="container">
+      {% include 'bootstrap_italia:carousel' with { id: 'cr-base', title: 'Ultime notizie', items: _cards } only %}
+    </div>
+  {% endstory %}
+
+  {% story arrows with { name: '2. Frecce, separatori, altezze uguali' } %}
+    {% set _cards = [] %}
+    {% for i in 1..6 %}
+      {% set _cards = _cards|merge([{ title: 'Evento ' ~ i, url: '#evento-' ~ i, signature: 'Ufficio stampa', text: i is odd ? 'Breve.' : 'Descrizione più lunga dell’evento, su più righe, per misurare l’uguaglianza delle altezze.', rounded: true, shadow: 'sm', border: true }]) %}
+    {% endfor %}
+    <div class="container">
+      {% include 'bootstrap_italia:carousel' with { id: 'cr-arrows', variant: 'three_cols_arrows', label: 'Eventi in programma', lined: true, equal_height: true, items: _cards } only %}
+    </div>
+  {% endstory %}
+
+  {% story single with { name: '3. Una card per pagina (inline con immagine)' } %}
+    {% set _cards = [] %}
+    {% for i in 1..3 %}
+      {% set _cards = _cards|merge([{ title: 'Progetto ' ~ i, url: '#progetto-' ~ i, text: 'Descrizione del progetto ' ~ i ~ '.', image: { src: 'https://picsum.photos/seed/cr' ~ i ~ '/640/360', alt: '' }, rounded: true, shadow: 'sm', border: true }]) %}
+    {% endfor %}
+    <div class="container">
+      {% include 'bootstrap_italia:carousel' with { id: 'cr-single', variant: 'single', title: 'Progetti', heading_level: 3, items: _cards } only %}
+    </div>
+  {% endstory %}
+
+  {% story empty with { name: '4. Layout vuoto esplicito (prevale sulla variante) e slot' } %}
+    {% set _slides %}
+      {% for i in 1..4 %}
+        <li class="splide__slide"><div class="it-single-slide-wrapper p-2">{% include 'bootstrap_italia:card' with { title: 'Da slot ' ~ i, url: '#slot-' ~ i, border: true, attributes: create_attribute() } only %}</div></li>
+      {% endfor %}
+    {% endset %}
+    <div class="container">
+      {% include 'bootstrap_italia:carousel' with { id: 'cr-empty', variant: 'single', layout: '', label: 'Carosello da slot', content: _slides } only %}
+    </div>
+  {% endstory %}
+
+{% endstories %}

@@ -1,0 +1,74 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Carousel
+status: experimental
+description: 'AGID card carousel (div.it-carousel-wrapper.splide[data-bs-carousel-splide]) with optional header title. Slides, arrows, pagination, keyboard and swipe come from the library Carousel plugin (Splide); the theme behavior bootstrap_italia/plugins initializes it, AJAX content included.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/carousel/"
+variants:
+  three_cols:
+    title: 'Three columns'
+    description: 'Up to three cards per page, pagination dots (.it-carousel-landscape-abstract-three-cols). Default.'
+  three_cols_arrows:
+    title: 'Three columns with arrows'
+    description: 'As three columns, plus previous/next arrows (.it-carousel-landscape-abstract-three-cols-arrow-visible).'
+  single:
+    title: 'Single card'
+    description: 'One card per page, inline cards by default (.it-carousel-landscape-abstract).'
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'ID'
+      description: 'Carousel id. Generated when empty. The title gets `{id}-title`.'
+    title:
+      type: string
+      title: 'Title'
+      description: 'Header block title (.it-header-block-title); it names the carousel region (Splide `labelledby`).'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: 'Title heading level, default 2.'
+      minimum: 2
+      maximum: 6
+    label:
+      type: string
+      title: 'Accessible label'
+      description: 'Name of the carousel region when there is no title (Splide `label`). Recommended: without title and label the region has no name.'
+    layout:
+      type: string
+      title: 'Layout'
+      description: 'Overrides the variant. Empty: three_cols.'
+      enum: ['', three_cols, three_cols_arrows, single]
+    lined:
+      type: boolean
+      title: 'Divider lines'
+      description: 'Vertical divider after each slide (.lined_slide). Styled only in the three_cols_arrows layout.'
+    equal_height:
+      type: boolean
+      title: 'Equal height'
+      description: 'Slides of a page as tall as the tallest one (AGID: .h-100 on the slide wrapper, cards .it-card-height-full, Splide height auto).'
+    options:
+      type: object
+      title: 'Splide options'
+      description: 'Plain map serialized in `data-splide`, merged by Splide over the layout configuration of the library (e.g. {"gap": ".5rem"}, {"autoplay": true}).'
+    items:
+      type: array
+      title: 'Cards'
+      description: 'bootstrap_italia:card props, one object per slide; `attributes` as a plain map. In the single layout the card layout defaults to inline.'
+      items:
+        type: object
+        properties:
+          title:
+            type: string
+          attributes:
+            type: object
+        required:
+          - title
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+slots:
+  content:
+    title: 'Content'
+    description: 'Slides rendered by the caller (e.g. a view), after `items`: each one `li.splide__slide > div.it-single-slide-wrapper.p-2 > card`.'
