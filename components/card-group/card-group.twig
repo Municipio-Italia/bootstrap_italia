@@ -1,0 +1,111 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Card group component.
+ *
+ * AGID card organization, CSS only:
+ *   - group: div.it-card-group[-2-cols|-3-cols|-4-cols][-center|-end]
+ *     [-container-aware][-equal-height] > article.it-card;
+ *   - list:  ul.it-card-list.row[role=list][aria-label] > li.col-* >
+ *     article.it-card.
+ * Cards come from `items` (bootstrap_italia:card props) and/or the
+ * `content` slot.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/card/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant         (string): `cols_2`, `cols_3`, `cols_4`, `list`.
+ *   - columns         (string): '2', '3', '4' or empty (overrides variant).
+ *   - list            (boolean): List mode (overrides variant).
+ *   - label           (string): aria-label of the list.
+ *   - align           (string): '', `center`, `end` (group mode).
+ *   - container_aware (boolean): Container query columns (group mode).
+ *   - equal_height    (boolean): .it-card-group-equal-height (group mode).
+ *                               Beta.9: the flex group already gives cards
+ *                               the row height; this modifier sets
+ *                               height:100%, which only works when the group
+ *                               has a definite height and otherwise disables
+ *                               the stretch. Leave it off by default.
+ *   - column_classes  (string): li classes in list mode, default
+ *                               "col-12 col-md-6 col-lg-4".
+ *   - items           (array): Card props.
+ *   - attributes      (Drupal\Core\Template\Attribute): Wrapper attributes.
+ *
+ * Slots:
+ *   - content: extra cards (articles in group mode, li in list mode).
+ *
+ * Accessibility:
+ *   - use list mode when the cards are a set of homogeneous results, so
+ *     screen readers announce the number of items; give the list a `label`;
+ *   - `role="list"` is explicit because `list-style: none` removes list
+ *     semantics in some browsers;
+ *   - card heading levels must follow the page outline (set
+ *     `heading_level` on each item).
+ *
+ * ── Usage: list of results ───────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:card-group' with {
+ *     variant: 'list',
+ *     label: 'Risultati della ricerca: ',
+ *     items: [ { title: 'Notizia', url: '/notizie/1' } ],
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_columns = {cols_2: '2', cols_3: '3', cols_4: '4'}[_variant] ?? '' %}
+
+  {% set _columns = columns ?? _variant_columns %}
+  {% set _list = list ?? (_variant == 'list') %}
+  {% set _label = label|default('') %}
+  {% set _align = align ?? '' %}
+  {% set _container_aware = container_aware ?? false %}
+  {% set _equal_height = equal_height ?? false %}
+  {% set _column_classes = column_classes ?? 'col-12 col-md-6 col-lg-4' %}
+  {% set _items = items|default([]) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% if _list %}
+    {% set _classes = ['it-card-list', 'row'] %}
+    {% set _attributes = _attributes.setAttribute('role', 'list') %}
+  {% else %}
+    {% set _classes = [
+      'it-card-group',
+      _columns ? 'it-card-group-' ~ _columns ~ '-cols',
+      _align ? 'it-card-group-' ~ _align,
+      _container_aware ? 'it-card-group-container-aware',
+      _equal_height ? 'it-card-group-equal-height',
+    ]|filter(c => c) %}
+  {% endif %}
+  {% set _attributes = _attributes.setAttribute('class', _classes|merge(_attributes.class|default([]))) %}
+  {% if _label is not empty and (_list or _attributes.role is not empty) %}
+    {% set _attributes = _attributes.setAttribute('aria-label', _label) %}
+  {% endif %}
+
+  {# Component #}
+  {% if _list %}
+    <ul{{ _attributes }}>
+      {% for _item in _items %}
+        <li{% if _column_classes is not empty %} class="{{ _column_classes }}"{% endif %}>
+          {% include 'bootstrap_italia:card' with _item|merge({
+            attributes: create_attribute(_item.attributes|default({})),
+          }) only %}
+        </li>
+      {% endfor %}
+      {{ content }}
+    </ul>
+  {% else %}
+    <div{{ _attributes }}>
+      {% for _item in _items %}
+        {% include 'bootstrap_italia:card' with _item|merge({
+          attributes: create_attribute(_item.attributes|default({})),
+        }) only %}
+      {% endfor %}
+      {{ content }}
+    </div>
+  {% endif %}
+{% endapply %}

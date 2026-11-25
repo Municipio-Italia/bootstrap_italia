@@ -1,0 +1,73 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Card group
+status: experimental
+description: 'AGID card organization: flex group (.it-card-group with column, alignment, container-aware and equal-height modifiers) or semantic list (ul.it-card-list.row > li.col-*). Renders bootstrap_italia:card items or a slot.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/card/"
+variants:
+  cols_2:
+    title: '2 columns'
+    description: 'At most two cards per row (.it-card-group-2-cols).'
+  cols_3:
+    title: '3 columns'
+    description: 'At most three cards per row (.it-card-group-3-cols).'
+  cols_4:
+    title: '4 columns'
+    description: 'Explicit four columns (.it-card-group-4-cols): 2/3/4 per row by breakpoint.'
+  list:
+    title: 'List'
+    description: 'Semantic list ul.it-card-list.row with li.col-* items (search results, archives).'
+props:
+  type: object
+  properties:
+    columns:
+      type: string
+      title: 'Columns'
+      description: 'Group mode: 2, 3, 4 or empty (library default: 1/2/3/4 per row by breakpoint). Overrides the variant.'
+      enum: ['', '2', '3', '4']
+    list:
+      type: boolean
+      title: 'List mode'
+      description: 'Renders ul.it-card-list.row[role=list] instead of div.it-card-group. Overrides the variant.'
+    label:
+      type: string
+      title: 'Accessible label'
+      description: 'aria-label of the list (e.g. "Risultati della ricerca: "). Recommended in list mode; in group mode it is applied only with a role (see `attributes`).'
+    align:
+      type: string
+      title: 'Alignment'
+      description: 'Group mode: center (.it-card-group-center) or end (.it-card-group-end) for incomplete rows.'
+      enum: ['', center, end]
+    container_aware:
+      type: boolean
+      title: 'Container aware'
+      description: 'Group mode: columns from the container width instead of the viewport (.it-card-group-container-aware).'
+    equal_height:
+      type: boolean
+      title: 'Equal height'
+      description: 'Group mode: .it-card-group-equal-height (cards height:100%). Only useful when the group has a definite height: in beta.9 the flex group already stretches cards to the row height, and this modifier disables that stretch otherwise. In list mode set `full_height` on the cards.'
+    column_classes:
+      type: string
+      title: 'List column classes'
+      description: 'List mode: classes of each li. Default: "col-12 col-md-6 col-lg-4". Empty string: none.'
+    items:
+      type: array
+      title: 'Cards'
+      description: 'bootstrap_italia:card props, one object per card; `attributes` as a plain map.'
+      items:
+        type: object
+        properties:
+          title:
+            type: string
+          attributes:
+            type: object
+        required:
+          - title
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the wrapper (div or ul).'
+slots:
+  content:
+    title: 'Content'
+    description: 'Cards rendered by the caller (e.g. a view), after `items`. Group mode: card articles; list mode: li elements with column classes.'

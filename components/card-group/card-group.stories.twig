@@ -1,0 +1,81 @@
+{% stories card_group with { title: 'Bootstrap Italia/Components/Card group' } %}
+
+  {% story default with { name: '1. Gruppo predefinito (1/2/3/4 colonne)' } %}
+    {% set cards = [
+      { title: 'Notizia uno', url: '#', text: 'Testo breve.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia due con un titolo più lungo', url: '#', text: 'Testo breve della seconda notizia, più lungo per mostrare l’altezza.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia tre', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia quattro', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia cinque', url: '#', text: 'Testo breve.' },
+    ] %}
+    {% include 'bootstrap_italia:card-group' with { items: cards, attributes: create_attribute({ id: 'cg-default' }) } only %}
+  {% endstory %}
+
+  {% story columns with { name: '2. Colonne 2, 3, 4' } %}
+    {% set cards = [
+      { title: 'Notizia uno', url: '#', text: 'Testo breve.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia due con un titolo più lungo', url: '#', text: 'Testo breve della seconda notizia, più lungo per mostrare l’altezza.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia tre', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia quattro', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia cinque', url: '#', text: 'Testo breve.' },
+    ] %}
+    {% for v in ['cols_2', 'cols_3', 'cols_4'] %}
+      <p class="mt-4">{{ v }}</p>
+      {% include 'bootstrap_italia:card-group' with { variant: v, items: cards, attributes: create_attribute({ id: 'cg-' ~ v }) } only %}
+    {% endfor %}
+  {% endstory %}
+
+  {% story align with { name: '3. Allineamento center/end' } %}
+    {% set cards = [
+      { title: 'Notizia uno', url: '#', text: 'Testo breve.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia due con un titolo più lungo', url: '#', text: 'Testo breve della seconda notizia, più lungo per mostrare l’altezza.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia tre', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia quattro', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia cinque', url: '#', text: 'Testo breve.' },
+    ] %}
+    {% include 'bootstrap_italia:card-group' with { variant: 'cols_3', align: 'center', items: cards|slice(0, 2), attributes: create_attribute({ id: 'cg-center' }) } only %}
+    <p class="mt-4">end</p>
+    {% include 'bootstrap_italia:card-group' with { variant: 'cols_3', align: 'end', items: cards|slice(0, 2), attributes: create_attribute({ id: 'cg-end' }) } only %}
+  {% endstory %}
+
+  {% story container with { name: '4. Container aware (colonna stretta)' } %}
+    {% set cards = [
+      { title: 'Notizia uno', url: '#', text: 'Testo breve.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia due con un titolo più lungo', url: '#', text: 'Testo breve della seconda notizia, più lungo per mostrare l’altezza.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia tre', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia quattro', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia cinque', url: '#', text: 'Testo breve.' },
+    ] %}
+    <div class="row"><div class="col-6">
+      {% include 'bootstrap_italia:card-group' with { container_aware: true, items: cards|slice(0, 4), attributes: create_attribute({ id: 'cg-container' }) } only %}
+    </div></div>
+  {% endstory %}
+
+  {% story list with { name: '5. Lista it-card-list' } %}
+    {% set cards = [
+      { title: 'Notizia uno', url: '#', text: 'Testo breve.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia due con un titolo più lungo', url: '#', text: 'Testo breve della seconda notizia, più lungo per mostrare l’altezza.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia tre', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia quattro', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia cinque', url: '#', text: 'Testo breve.' },
+    ] %}
+    {% include 'bootstrap_italia:card-group' with {
+      variant: 'list',
+      label: 'Risultati della ricerca: ',
+      items: cards|map(c => c|merge({ full_height: true, heading_level: 3 })),
+      attributes: create_attribute({ id: 'cg-list' }),
+    } only %}
+  {% endstory %}
+
+  {% story empty with { name: '6. Valori vuoti espliciti (variant cols_3, columns vuoto)' } %}
+    {% set cards = [
+      { title: 'Notizia uno', url: '#', text: 'Testo breve.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia due con un titolo più lungo', url: '#', text: 'Testo breve della seconda notizia, più lungo per mostrare l’altezza.', category: { label: 'Notizie', url: '#' } },
+      { title: 'Notizia tre', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia quattro', url: '#', text: 'Testo breve.' },
+      { title: 'Notizia cinque', url: '#', text: 'Testo breve.' },
+    ] %}
+    {% include 'bootstrap_italia:card-group' with { variant: 'cols_3', columns: '', list: false, items: cards|slice(0, 3), attributes: create_attribute({ id: 'cg-empty' }) } only %}
+  {% endstory %}
+
+{% endstories %}
