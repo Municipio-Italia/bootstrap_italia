@@ -1,0 +1,16 @@
+{% stories tooltip with { title: 'Bootstrap Italia/Components/Tooltip' } %}
+
+  {% story default with { name: '1. Quattro posizioni (button)' } %}
+    <div class="d-flex flex-wrap gap-3 p-5 justify-content-center">
+      {% include 'bootstrap_italia:tooltip' with { text: 'Tooltip in alto', trigger: { label: 'In alto', color: 'secondary', attributes: { id: 'tt-top' } } } only %}
+      {% include 'bootstrap_italia:tooltip' with { variant: 'bottom', text: 'Tooltip in basso', trigger: { label: 'In basso', color: 'secondary', attributes: { id: 'tt-bottom' } } } only %}
+      {% include 'bootstrap_italia:tooltip' with { variant: 'left', text: 'Tooltip a sinistra', trigger: { label: 'A sinistra', color: 'secondary', attributes: { id: 'tt-left' } } } only %}
+      {% include 'bootstrap_italia:tooltip' with { placement: 'right', text: 'Tooltip a destra', trigger: { label: 'A destra', color: 'secondary', attributes: { id: 'tt-right' } } } only %}
+    </div>
+  {% endstory %}
+
+  {% story link with { name: '2. Su link testuale' } %}
+    <p>Testo con un {% include 'bootstrap_italia:tooltip' with { text: 'Apre la pagina dei contatti', trigger: { label: 'link con tooltip', url: '#contatti', attributes: { id: 'tt-link' } } } only %} nel paragrafo.</p>
+  {% endstory %}
+
+{% endstories %}

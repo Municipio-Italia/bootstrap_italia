@@ -1,0 +1,57 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Tooltip
+status: experimental
+description: 'Natively interactive trigger (bootstrap_italia:button or bootstrap_italia:link) carrying an AGID tooltip (data-bs-toggle="tooltip"). The library Tooltip plugin is opt-in: the theme behavior bootstrap_italia/plugins initializes it, AJAX content included.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/tooltip/"
+variants:
+  top:
+    title: 'Top'
+    description: 'Tooltip above the trigger (default).'
+  bottom:
+    title: 'Bottom'
+    description: 'Tooltip below the trigger.'
+  left:
+    title: 'Left'
+    description: 'Tooltip on the left of the trigger.'
+  right:
+    title: 'Right'
+    description: 'Tooltip on the right of the trigger.'
+props:
+  type: object
+  required:
+    - text
+    - trigger
+  properties:
+    text:
+      type: string
+      title: 'Tooltip text'
+      description: 'Plain text of the tooltip (`title` attribute, as in AGID). HTML is not supported. Supplementary only: never the sole carrier of information needed to act.'
+    placement:
+      type: string
+      title: 'Placement'
+      description: 'Default top. The plugin flips it when there is no room.'
+      enum: [top, bottom, left, right]
+    trigger:
+      type: object
+      title: 'Trigger'
+      description: 'Trigger props. With `url` and no `color` it is a plain `bootstrap_italia:link`; otherwise a `bootstrap_italia:button` (color default primary). Always a natively focusable element.'
+      properties:
+        label:
+          type: string
+        label_suffix:
+          type: string
+          description: 'Visually hidden text after the label (buttons only).'
+        url:
+          type: string
+        color:
+          type: string
+        outline:
+          type: boolean
+        size:
+          type: string
+        attributes:
+          type: object
+          description: 'Plain attribute map.'
+      required:
+        - label
