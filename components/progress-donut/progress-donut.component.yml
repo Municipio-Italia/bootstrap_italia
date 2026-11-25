@@ -1,0 +1,25 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Progress donut
+status: experimental
+description: 'Circular progress indicator drawn by the library ProgressDonut plugin (data-bs-progress-donut).'
+props:
+  type: object
+  properties:
+    value:
+      type: number
+      title: 'Value'
+      description: 'Progress in percent (0-100), clamped. Emitted as aria-valuenow and as data-bs-value (0-1) for the plugin.'
+      minimum: 0
+      maximum: 100
+    label:
+      type: string
+      title: 'Accessible name'
+      description: 'aria-label of the progressbar. Defaults to a translated "Loading…".'
+    animate:
+      type: boolean
+      title: 'Animate'
+      description: 'Animates the arc up to the value. Defaults to true.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root .progress-donut-wrapper element.'

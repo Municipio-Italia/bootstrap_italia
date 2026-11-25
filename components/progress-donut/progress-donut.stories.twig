@@ -1,0 +1,20 @@
+{% stories progress_donut with { title: 'Bootstrap Italia/Components/Progress donut' } %}
+
+  {% story states with { name: '1. Stato iniziale e attivo' } %}
+    <div class="row">
+      <div class="col-12 col-sm-6">
+        <p><strong>Stato iniziale</strong></p>
+        {% include 'bootstrap_italia:progress-donut' with { attributes: create_attribute({ id: 'donut-0' }) } only %}
+      </div>
+      <div class="col-12 col-sm-6">
+        <p><strong>Attivo</strong></p>
+        {% include 'bootstrap_italia:progress-donut' with { value: 75, label: 'Profilo completato', attributes: create_attribute({ id: 'donut-75' }) } only %}
+      </div>
+    </div>
+  {% endstory %}
+
+  {% story static with { name: '2. Senza animazione' } %}
+    {% include 'bootstrap_italia:progress-donut' with { value: 40, animate: false, attributes: create_attribute({ id: 'donut-40' }) } only %}
+  {% endstory %}
+
+{% endstories %}
