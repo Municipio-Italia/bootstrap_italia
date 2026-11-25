@@ -3,8 +3,10 @@
  * Initializes the Bootstrap Italia JS plugins on Drupal-attached content.
  *
  * Most library plugins use event delegation on `document` (collapse, alert,
- * chip, dropdown, modal, tab, …) and work on any markup, including content
- * added later. A few plugins instead look for their elements once: when the
+ * chip, dropdown, modal, notification, …) and work on any markup, including
+ * content added later. Tab is only half delegated: click works everywhere,
+ * but arrow keys and the roving tabindex need an instance per tab, which the
+ * library creates on window load only. A few plugins instead look for their elements once: when the
  * script loads (ProgressDonut, Masonry, NavScroll, VideoPlayer), on window
  * load (Carousel, ScrollSpy) or on the first scroll (Sticky, HeaderSticky,
  * BackToTop). Elements added afterwards (AJAX, Views pagers, Layout Builder,

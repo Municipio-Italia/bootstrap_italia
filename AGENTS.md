@@ -156,14 +156,17 @@ Current theme-wide integration:
 #### Library plugins and Drupal behaviors
 
 - Plugins that use event delegation on `document` (collapse, alert, chip,
-  dropdown, modal, tab, button, …) need nothing: they work on any markup.
+  dropdown, modal, notification, button, …) need nothing: they work on any
+  markup. Tab is only half delegated: click works on any markup, but arrow
+  keys and the roving tabindex need an instance per tab, created by the
+  library on window load only, so `Tab` is in the map too.
 - Plugins that bind to their elements only once (at script load, window load
   or first scroll) are registered in
   `drupalSettings.bootstrapItalia.plugins`, a map of plugin name (a key of
   `window.bootstrap`) to selector. Defaults: `ProgressDonut`, `Sticky`,
   `HeaderSticky`, `BackToTop`, `Masonry`, `NavScroll`, `Carousel`,
-  `ScrollSpy`, `VideoPlayer`, plus `Tooltip` and `Popover`, which the
-  library never initializes by itself (opt-in, as in Bootstrap).
+  `ScrollSpy`, `VideoPlayer`, `Tab`, plus `Tooltip` and `Popover`, which
+  the library never initializes by itself (opt-in, as in Bootstrap).
 - The behavior is idempotent: `once()` per plugin plus
   `getOrCreateInstance()`, so it never re-initializes an element the library
   or a previous attach already initialized. On detach with the `unload`

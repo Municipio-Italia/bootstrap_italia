@@ -63,3 +63,4 @@ plugins:
         VideoPlayer: '[data-bs-video]'
         Tooltip: '[data-bs-toggle="tooltip"]'
         Popover: '[data-bs-toggle="popover"]'
+        Tab: '[data-bs-toggle="tab"], [data-bs-toggle="pill"], [data-bs-toggle="list"]'
