@@ -1,0 +1,19 @@
+{% stories rating with { title: 'Bootstrap Italia/Components/Rating' } %}
+
+  {% story default with { name: '1. Valutazione interattiva' } %}
+    {% include 'bootstrap_italia:rating' with { name: 'rt-a' } only %}
+  {% endstory %}
+
+  {% story label with { name: '2. Con etichetta del valore' } %}
+    {% include 'bootstrap_italia:rating' with { name: 'rt-b', value: 4, variant: 'label' } only %}
+  {% endstory %}
+
+  {% story readonly with { name: '3. Sola lettura' } %}
+    {% include 'bootstrap_italia:rating' with { name: 'rt-c', value: 4, variant: 'readonly' } only %}
+  {% endstory %}
+
+  {% story one with { name: '4. Sola lettura, una stella' } %}
+    {% include 'bootstrap_italia:rating' with { name: 'rt-d', value: 1, variant: 'readonly' } only %}
+  {% endstory %}
+
+{% endstories %}

@@ -1,0 +1,46 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Rating
+status: experimental
+description: 'AGID star rating: `fieldset.rating` with a legend and one radio + label per star (1 to max), interactive, with visible value, or read only. CSS only.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/rating/"
+variants:
+  label:
+    title: 'With label'
+    description: 'Preconfigures the visible value in the legend (rating-label).'
+  readonly:
+    title: 'Read only'
+    description: 'Preconfigures read only (rating-read-only, disabled and hidden radios).'
+props:
+  type: object
+  properties:
+    name:
+      type: string
+      title: 'Name'
+      description: 'Radio group name (form field name). Default: generated. Also the ID prefix of the radios.'
+    value:
+      type: integer
+      title: 'Value'
+      description: 'Selected stars (0 = none).'
+    max:
+      type: integer
+      title: 'Stars'
+      description: 'Number of stars. Default 5.'
+    legend:
+      type: string
+      title: 'Legend'
+      description: 'Legend text. Default translated "Rating" ("Valutazione"). With label/read only it is the hidden prefix of the value.'
+    show_value:
+      type: boolean
+      title: 'Show value'
+      description: 'Visible value in the legend (rating-label).'
+    read_only:
+      type: boolean
+      title: 'Read only'
+    required:
+      type: boolean
+      title: 'Required'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `<fieldset>`.'

@@ -1,0 +1,92 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Rating component.
+ *
+ * `fieldset.rating(.rating-label | .rating-read-only) > legend +
+ * (input[type=radio] + label.full > span.visually-hidden)×max`. Stars go
+ * from 1 to max (keyboard order = visual order). The star is drawn by the
+ * library CSS (mask on `label::before`). CSS only, no JS.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/rating/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant    (string): `label`, `readonly` (joined by `__`).
+ *   - name       (string): radio group name and ID prefix. Default:
+ *                          generated.
+ *   - value      (int): selected stars, 0 = none.
+ *   - max        (int): stars, default 5.
+ *   - legend     (string): default translated "Rating".
+ *   - show_value (bool): visible value in the legend (`rating-label`).
+ *   - read_only  (bool): `rating-read-only`.
+ *   - required   (bool): `required` on the radios.
+ *   - attributes (Attribute): attributes of the `<fieldset>`.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - each star label has a hidden text "Valuta N stella/stelle su M";
+ *   - read only: hidden legend "Valutazione N stelle su M", radios
+ *     `disabled` + `aria-hidden`, labels `aria-hidden` (AGID), so only
+ *     the legend is announced;
+ *   - with `show_value` the visible value reflects `value` as rendered:
+ *     there is no JS, it does not follow a new selection.
+ *
+ * AGID deviations:
+ *   - default legend "Valutazione" instead of the English "Rating" of the
+ *     AGID base example.
+ *
+ * Classes without rules in v3.0.0-beta.9 CSS, kept as AGID markup:
+ * `rating-label`, `full`.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:rating' with {
+ *     name: 'voto', value: 4, variant: 'readonly',
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+
+  {% set _name = name|default('rating-' ~ random()) %}
+  {% set _value = value|default(0) %}
+  {% set max = max|default(5) %}
+  {% set _legend = legend ?? ('Rating'|t({}, {'context': 'Bootstrap Italia rating'})) %}
+  {% set _show_value = show_value ?? ('label' in _variant_parts) %}
+  {% set _read_only = read_only ?? ('readonly' in _variant_parts) %}
+  {% set _required = required ?? false %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes.setAttribute('class', [
+    'rating',
+    _show_value and not _read_only ? 'rating-label',
+    _read_only ? 'rating-read-only',
+  ]|filter(c => c)|merge(_attributes.class|default([]))) %}
+  {% set count = _value %}
+
+  {# Component #}
+  <fieldset{{ _attributes }}>
+    {% if _read_only %}
+      <legend class="visually-hidden">{{ _legend }} {% trans with {'context': 'Bootstrap Italia rating'} %}{{ count }} star out of {{ max }}{% plural count %}{{ count }} stars out of {{ max }}{% endtrans %}</legend>
+    {% elseif _show_value %}
+      <legend><span class="visually-hidden">{{ _legend }} </span><span>{% trans with {'context': 'Bootstrap Italia rating'} %}{{ count }} star{% plural count %}{{ count }} stars{% endtrans %}</span><span class="visually-hidden"> {{ 'out of @max'|t({'@max': max}, {'context': 'Bootstrap Italia rating'}) }}</span></legend>
+    {% else %}
+      <legend>{{ _legend }}</legend>
+    {% endif %}
+    {% for count in 1..max %}
+      {% set _id = _name|clean_id ~ '-' ~ count %}
+      {% set _input = create_attribute({type: 'radio', id: _id, name: _name, value: count}) %}
+      {% if count == _value %}{% set _input = _input.setAttribute('checked', true) %}{% endif %}
+      {% if _required and not _read_only %}{% set _input = _input.setAttribute('required', true) %}{% endif %}
+      {% if _read_only %}{% set _input = _input.setAttribute('disabled', true).setAttribute('aria-hidden', 'true') %}{% endif %}
+      <input{{ _input }}>
+      <label class="full" for="{{ _id }}"{{ _read_only ? ' aria-hidden="true"' }}><span class="visually-hidden">{% trans with {'context': 'Bootstrap Italia rating'} %}Rate {{ count }} star out of {{ max }}{% plural count %}Rate {{ count }} stars out of {{ max }}{% endtrans %}</span></label>
+    {% endfor %}
+  </fieldset>
+{% endapply %}
