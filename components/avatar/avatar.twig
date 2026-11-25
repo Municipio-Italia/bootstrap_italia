@@ -70,7 +70,7 @@
   {% set _icon = icon|default({}) %}
   {% set _initials = initials|default('') %}
   {% set _size = size|default('') %}
-  {% set _color = color|default(_variant_color) %}
+  {% set _color = color ?? _variant_color %}
   {% set _url = url|default('') %}
   {% set _presence = presence|default('') %}
   {% set _status = status|default('') %}
