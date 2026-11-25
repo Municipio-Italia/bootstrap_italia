@@ -1,0 +1,62 @@
+{% stories dimmer with { title: 'Bootstrap Italia/Components/Dimmer' } %}
+
+  {% story default with { name: '1. Dimmer attivo con icona e interruttore' } %}
+    {% set cnt %}<div class="col-12 col-md-6 my-3"><p class="p-5 border">Contenuto oscurato</p></div><div class="col-12 col-md-6 my-3"><p class="p-5 border">Altro contenuto <a href="#" id="dm-link">con link</a></p></div>{% endset %}
+    {% include 'bootstrap_italia:dimmer' with {
+      id: 'dm-1',
+      icon: 'it-unlocked',
+      text: 'Contenuto disponibile dopo l’accesso.',
+      toggle: true,
+      content: cnt,
+      attributes: create_attribute({ class: ['row'] }),
+    } only %}
+  {% endstory %}
+
+  {% story hidden with { name: '2. Dimmer spento all’avvio' } %}
+    {% set cnt %}<p class="p-5 border">Contenuto visibile</p>{% endset %}
+    {% include 'bootstrap_italia:dimmer' with {
+      id: 'dm-2',
+      variant: 'hidden',
+      icon: 'it-unlocked',
+      text: 'Contenuto disponibile dopo l’accesso.',
+      toggle: true,
+      content: cnt,
+    } only %}
+  {% endstory %}
+
+  {% story primary with { name: '3. Colore primario, solo testo' } %}
+    {% set cnt %}<p class="p-5 border" style="min-height: 15rem">Contenuto oscurato</p>{% endset %}
+    {% include 'bootstrap_italia:dimmer' with {
+      id: 'dm-3',
+      variant: 'primary',
+      text: 'Servizio in manutenzione.',
+      toggle: true,
+      content: cnt,
+    } only %}
+  {% endstory %}
+
+  {% story actions with { name: '4. Con azioni' } %}
+    {% set cnt %}<p class="p-5 border" style="min-height: 15rem">Contenuto oscurato</p>{% endset %}
+    {% include 'bootstrap_italia:dimmer' with {
+      id: 'dm-4',
+      heading: 'Titolo Dimmer',
+      actions: [
+        { label: 'Azione secondaria', outline: true },
+        { label: 'Azione primaria' },
+      ],
+      content: cnt,
+    } only %}
+  {% endstory %}
+
+  {% story single with { name: '5. Colore primario, azione singola' } %}
+    {% set cnt %}<p class="p-5 border" style="min-height: 15rem">Contenuto oscurato</p>{% endset %}
+    {% include 'bootstrap_italia:dimmer' with {
+      id: 'dm-5',
+      variant: 'primary',
+      heading: 'Titolo Dimmer',
+      actions: [{ label: 'Azione primaria' }],
+      content: cnt,
+    } only %}
+  {% endstory %}
+
+{% endstories %}

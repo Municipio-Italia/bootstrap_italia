@@ -101,3 +101,7 @@ msgstr "Torna indietro"
 msgctxt "Bootstrap Italia back"
 msgid "Up one level"
 msgstr "Livello superiore"
+
+msgctxt "Bootstrap Italia dimmer"
+msgid "Dimmer active"
+msgstr "Dimmer attivo"

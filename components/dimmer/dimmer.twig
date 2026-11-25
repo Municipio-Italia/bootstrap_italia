@@ -1,0 +1,128 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Dimmer component.
+ *
+ * `[toggle] + div.dimmable > div.dimmer(.dimmer-primary).fade(.show) >
+ * div.dimmer-inner + content`. Inner: `.dimmer-icon` (icon + text) or a
+ * heading with `.dimmer-buttons(.single-button).bg-dark`. The toggle is the
+ * AGID switch (`input[data-bs-toggle=dimmer][data-bs-target]`), handled by
+ * the library delegated click (show if checked, hide otherwise).
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/dimmer/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant       (string): `primary`, `hidden` (joined by `__`).
+ *   - id            (string): dimmer ID. Default: generated.
+ *   - active        (bool): shown at load. Default true (`hidden` → false).
+ *   - primary       (bool): `dimmer-primary`.
+ *   - icon          (string): decorative icon name (`.dimmer-icon`, xl).
+ *   - text          (string): paragraph.
+ *   - heading       (string): heading (default `h4`, AGID).
+ *   - heading_level (int): 2–6, default 4.
+ *   - actions       (array): bootstrap_italia:button contexts.
+ *   - toggle        (bool): render the AGID switch before the container.
+ *   - toggle_label  (string): default translated "Dimmer active".
+ *   - attributes    (Attribute): attributes of `.dimmable`.
+ *
+ * Slots:
+ *   - content: dimmable content.
+ *   - inner:   caller-owned `.dimmer-inner` content.
+ *
+ * Accessibility:
+ *   - an inactive dimmer has `aria-hidden="true"` (the library CSS hides
+ *     it, the plugin toggles the attribute);
+ *   - the dimmer is a visual layer, not a modal: content below stays
+ *     focusable and announced. Use a modal when the content must be
+ *     blocked;
+ *   - the icon is decorative: the meaning goes in `text` or `heading`.
+ *
+ * AGID deviations: none.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:dimmer' with {
+ *     icon: 'it-unlocked', text: 'Contenuto riservato', toggle: true,
+ *     content: cards,
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+
+  {% set _id = id|default('dimmer-' ~ random()) %}
+  {% set _active = active ?? ('hidden' not in _variant_parts) %}
+  {% set _primary = primary ?? ('primary' in _variant_parts) %}
+  {% set _icon = icon|default('') %}
+  {% set _text = text|default('') %}
+  {% set _heading = heading|default('') %}
+  {% set _heading_level = heading_level|default(4) %}
+  {% set _actions = actions|default([]) %}
+  {% set _toggle = toggle ?? false %}
+  {% set _toggle_label = toggle_label ?? ('Dimmer active'|t({}, {'context': 'Bootstrap Italia dimmer'})) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes.setAttribute('class', ['dimmable']|merge(_attributes.class|default([]))) %}
+  {% set _dimmer_attributes = create_attribute({
+    id: _id,
+    class: ['dimmer', _primary ? 'dimmer-primary', 'fade', _active ? 'show']|filter(c => c),
+  }) %}
+  {% if not _active %}
+    {% set _dimmer_attributes = _dimmer_attributes.setAttribute('aria-hidden', 'true') %}
+  {% endif %}
+  {% set _toggle_id = _id ~ '-toggle' %}
+
+  {# Component #}
+  {% if _toggle %}
+    <div class="form-check form-check-inline">
+      <div class="toggles">
+        <label for="{{ _toggle_id }}">
+          {{ _toggle_label }}
+          <input type="checkbox" id="{{ _toggle_id }}" data-bs-toggle="dimmer" data-bs-target="#{{ _id }}"{{ _active ? ' checked' }}>
+          <span class="lever"></span>
+        </label>
+      </div>
+    </div>
+  {% endif %}
+  <div{{ _attributes }}>
+    <div{{ _dimmer_attributes }}>
+      <div class="dimmer-inner">
+        {% if inner is not empty %}
+          {{ inner }}
+        {% else %}
+          {% if _icon is not empty %}
+            <div class="dimmer-icon">
+              {% include 'bootstrap_italia:icon' with {
+                name: _icon,
+                size: 'xl',
+                decorative: true,
+                attributes: create_attribute(),
+              } only %}
+            </div>
+          {% endif %}
+          {% if _heading is not empty %}
+            <h{{ _heading_level }}>{{ _heading }}</h{{ _heading_level }}>
+          {% endif %}
+          {% if _text is not empty %}
+            <p>{{ _text }}</p>
+          {% endif %}
+          {% if _actions is not empty %}
+            <div class="{{ ['dimmer-buttons', _actions|length == 1 ? 'single-button', 'bg-dark']|filter(c => c)|join(' ') }}">
+              {% for _action in _actions %}
+                {% include 'bootstrap_italia:button' with _action|merge({
+                  attributes: create_attribute(_action.attributes|default({})),
+                }) only %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+    {{ content }}
+  </div>
+{% endapply %}

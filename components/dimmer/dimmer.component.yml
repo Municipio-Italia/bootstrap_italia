@@ -1,0 +1,68 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Dimmer
+status: experimental
+description: 'AGID dimmer: `.dimmable` container with a `.dimmer` layer (icon and text, or heading and actions) and an optional toggle switch wired to the library Dimmer plugin.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/dimmer/"
+variants:
+  primary:
+    title: 'Primary'
+    description: 'Preconfigures the primary color (dimmer-primary).'
+  hidden:
+    title: 'Hidden'
+    description: 'Preconfigures the dimmer as off at load (aria-hidden="true", no show).'
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'Dimmer ID'
+      description: 'ID of the `.dimmer` (toggle target). Default: generated.'
+    active:
+      type: boolean
+      title: 'Active'
+      description: 'Dimmer shown at load (default true). False renders aria-hidden="true" and an unchecked toggle.'
+    primary:
+      type: boolean
+      title: 'Primary'
+    icon:
+      type: string
+      title: 'Icon'
+      description: 'Sprite name of the decorative icon (.dimmer-icon, icon-xl).'
+    text:
+      type: string
+      title: 'Text'
+      description: 'Paragraph in the dimmer.'
+    heading:
+      type: string
+      title: 'Heading'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      enum: [2, 3, 4, 5, 6]
+      description: 'Default 4 (AGID).'
+    actions:
+      type: array
+      title: 'Actions'
+      description: 'bootstrap_italia:button contexts in .dimmer-buttons.bg-dark (one action: single-button).'
+      items:
+        type: object
+    toggle:
+      type: boolean
+      title: 'Toggle'
+      description: 'Render the AGID switch (data-bs-toggle="dimmer") before the container.'
+    toggle_label:
+      type: string
+      title: 'Toggle label'
+      description: 'Default translated "Dimmer active" ("Dimmer attivo").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `.dimmable` container (e.g. class row).'
+slots:
+  content:
+    title: 'Content'
+    description: 'Dimmable content covered by the dimmer.'
+  inner:
+    title: 'Dimmer content'
+    description: 'Caller-owned content of .dimmer-inner, instead of icon/text/heading/actions.'
