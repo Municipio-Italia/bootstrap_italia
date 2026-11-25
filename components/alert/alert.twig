@@ -4,8 +4,10 @@
  * Bootstrap Italia v3 – Alert component.
  *
  * Thin wrapper around the Bootstrap Italia alert pattern.
- * The component always renders a root `<div>` with `role="alert"` and injects
- * the base `.alert` class plus the contextual `.alert-{color}` class.
+ * The component renders a root `<div>` with `role="alert"` (as in the library
+ * markup) and injects the base `.alert` class plus the contextual
+ * `.alert-{color}` class. A `role` passed through `attributes` replaces the
+ * default one.
  * By default it renders a single `<p class="mb-0">` containing the optional
  * leading icon and the `content` slot.
  *
@@ -16,11 +18,12 @@
  *                            to derive internal defaults using the pattern
  *                            `{tone}[__{modifier}]*`. Supported tones:
  *                            `primary`, `secondary`, `success`, `warning`,
- *                            `danger`, `info`. Supported modifiers:
- *                            `dismissible`.
- *   - color        (string): Optional contextual variant such as `primary`,
- *                            `secondary`, `info`, `success`, `warning`, or
- *                            `danger`. Defaults to `info`.
+ *                            `danger`. Supported modifiers: `dismissible`.
+ *   - color        (string): Optional contextual variant: `primary`,
+ *                            `secondary`, `success`, `warning`, or `danger`.
+ *                            Defaults to `secondary`, which is the "info"
+ *                            alert of Bootstrap Italia (the library has no
+ *                            `.alert-info`).
  *   - icon         (object): Optional context forwarded to the
  *                            `bootstrap_italia:icon` component.
  *   - default_icon (bool):   When `true` and `icon` is empty, a preset icon is
@@ -31,11 +34,21 @@
  *   - dismissible_effects (array): Optional extra classes added only when
  *                            `dismissible` is `true`. Defaults to
  *                            `['fade', 'show']`.
- *   - dismiss_label (string): Optional accessible label applied to the close
- *                            button when `dismissible` is `true`. Defaults to
- *                            `Close this alert`.
+ *   - dismiss_label (string): Accessible label of the close button when
+ *                            `dismissible` is `true`. Defaults to
+ *                            `Close this alert` (translated); prefer a
+ *                            contextual label.
  *   - attributes   (Drupal\Core\Template\Attribute): Attributes applied to the
- *                            root `<div>`.
+ *                            root `<div>`. A `role` given here (for example
+ *                            `status` for a polite live region) replaces
+ *                            `role="alert"`.
+ *
+ * Accessibility:
+ *   - `role="alert"` makes the content an assertive live region; for messages
+ *     that are not urgent pass another role through `attributes`;
+ *   - meaning must not depend on color only: give the icon a `label` or
+ *     put the meaning in the text;
+ *   - the close button always has an `aria-label`.
  *
  * Slots:
  *   - content: Inline alert body rendered inside the default
@@ -110,11 +123,13 @@
   {% set _default_icon = default_icon ?? false %}
   {% set _dismissible = dismissible ?? _variant_dismissible %}
   {% set _dismissible_effects = dismissible_effects|default(['fade', 'show']) %}
-  {% set _dismiss_label = dismiss_label|default('Close this alert') %}
+  {% set _dismiss_label = dismiss_label|default('Close this alert'|t) %}
   {% set _attributes = attributes|default(create_attribute()) %}
 
   {# Accessibility settings #}
-  {% set _attributes = _attributes.setAttribute('role', 'alert') %}
+  {% if not _attributes.hasAttribute('role') %}
+    {% set _attributes = _attributes.setAttribute('role', 'alert') %}
+  {% endif %}
 
   {# Configuration #}
   {% set _classes = [
@@ -159,7 +174,7 @@
       </p>
     {% endblock %}
     {% if _dismissible %}
-      <button type="button" class="btn-close" data-bs-dismiss="alert"{% if _dismiss_label is not empty %} aria-label="{{ _dismiss_label }}"{% endif %}>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ _dismiss_label }}">
         {% include 'bootstrap_italia:icon' with {
           name: 'it-close',
           decorative: true,

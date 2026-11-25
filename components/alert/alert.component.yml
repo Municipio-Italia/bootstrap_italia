@@ -21,9 +21,6 @@ variants:
   danger:
     title: 'Danger'
     description: 'Preconfigures the alert color as danger.'
-  info:
-    title: 'Info'
-    description: 'Preconfigures the alert color as info.'
   primary__dismissible:
     title: 'Primary dismissible'
     description: 'Preconfigures the alert color as primary and enables dismissible mode.'
@@ -39,20 +36,16 @@ variants:
   danger__dismissible:
     title: 'Danger dismissible'
     description: 'Preconfigures the alert color as danger and enables dismissible mode.'
-  info__dismissible:
-    title: 'Info dismissible'
-    description: 'Preconfigures the alert color as info and enables dismissible mode.'
 props:
   type: object
   properties:
     color:
       type: string
       title: 'Color'
-      description: 'Contextual alert variant appended as `.alert-{color}`.'
+      description: 'Contextual alert variant appended as `.alert-{color}`. Defaults to `secondary`, which is the "info" alert of Bootstrap Italia (the library has no `.alert-info`).'
       enum:
         - primary
         - secondary
-        - info
         - success
         - warning
         - danger
@@ -128,11 +121,11 @@ props:
     dismiss_label:
       type: string
       title: 'Dismiss label'
-      description: 'Optional accessible label applied to the close button when `dismissible` is `true`.'
+      description: 'Accessible label of the close button when `dismissible` is `true`. Defaults to "Close this alert" (translated); prefer a contextual label such as "Close notice".'
     attributes:
       type: Drupal\Core\Template\Attribute
       title: 'HTML Attributes'
-      description: 'Drupal Attribute object applied to the root alert `<div>`.'
+      description: 'Drupal Attribute object applied to the root alert `<div>`. A `role` given here replaces the default `role="alert"`.'
 slots:
   content:
     title: 'Content'
