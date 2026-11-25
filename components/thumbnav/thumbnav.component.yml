@@ -1,0 +1,65 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Thumbnav
+status: experimental
+description: 'AGID thumbnail navigation (`ul.thumb-nav`): links with 3:2 image thumbnails, active item, small size, hover effects, vertical orientation, fixed or automatic grid and overlay positions.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/thumbnav/"
+variants:
+  small:
+    title: 'Small'
+    description: 'Preconfigures small (thumb-nav-small).'
+  vertical:
+    title: 'Vertical'
+    description: 'Preconfigures vertical (thumb-nav-vertical).'
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      title: 'Items'
+      items:
+        type: object
+        properties:
+          url:
+            type: string
+          src:
+            type: string
+          alt:
+            type: string
+            description: 'Accessible name of the link: describe the action (AGID: "Visualizza immagine N").'
+          active:
+            type: boolean
+          attributes:
+            type: object
+            title: 'HTML attributes (plain map) of the link'
+        required: [url, src, alt]
+    small:
+      type: boolean
+      title: 'Small'
+    vertical:
+      type: boolean
+      title: 'Vertical'
+    hover:
+      type: string
+      title: 'Hover effect'
+      description: 'Empty: zoom (default); nozoom, black or primary layer.'
+      enum: ['', nozoom, black, primary]
+    grid:
+      type: string
+      title: 'Grid'
+      description: 'fixed (240px / 120px small) or auto (columns).'
+      enum: ['', fixed, auto]
+    columns:
+      type: integer
+      title: 'Columns'
+      description: 'With grid auto: thumb-nav-auto-{2..5}.'
+      enum: [2, 3, 4, 5]
+    position:
+      type: string
+      title: 'Overlay position'
+      description: 'Places the nav over an image (thumb-nav-{position}); the caller wraps nav and image in a `.position-relative` element. left/right also set vertical.'
+      enum: ['', top, bottom, left, right]
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `<ul>`.'

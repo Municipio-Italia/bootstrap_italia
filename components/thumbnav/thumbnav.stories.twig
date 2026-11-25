@@ -1,0 +1,58 @@
+{% stories thumbnav with { title: 'Bootstrap Italia/Components/Thumbnav' } %}
+
+  {% story default with { name: '1. Base con elemento attivo' } %}
+    {% include 'bootstrap_italia:thumbnav' with {
+      items: [
+        { url: '#tn1', src: 'https://picsum.photos/240/160?image=1015', alt: 'Visualizza immagine 1', active: true },
+        { url: '#tn2', src: 'https://picsum.photos/240/160?image=1016', alt: 'Visualizza immagine 2' },
+        { url: '#tn3', src: 'https://picsum.photos/240/160?image=1018', alt: 'Visualizza immagine 3' },
+      ],
+      attributes: create_attribute({ id: 'tn-base' }),
+    } only %}
+  {% endstory %}
+
+  {% story small_black with { name: '2. Small, layer nero, griglia fissa' } %}
+    {% include 'bootstrap_italia:thumbnav' with {
+      variant: 'small',
+      hover: 'black',
+      grid: 'fixed',
+      items: [
+        { url: '#tn4', src: 'https://picsum.photos/240/160?image=1019', alt: 'Visualizza immagine 4' },
+        { url: '#tn5', src: 'https://picsum.photos/240/160?image=1020', alt: 'Visualizza immagine 5' },
+      ],
+      attributes: create_attribute({ id: 'tn-small' }),
+    } only %}
+  {% endstory %}
+
+  {% story auto with { name: '3. Griglia automatica a 3 colonne, layer primary' } %}
+    <div class="container">
+      {% include 'bootstrap_italia:thumbnav' with {
+        grid: 'auto',
+        columns: 3,
+        hover: 'primary',
+        items: [
+          { url: '#tn6', src: 'https://picsum.photos/240/160?image=1021', alt: 'Visualizza immagine 6' },
+          { url: '#tn7', src: 'https://picsum.photos/240/160?image=1022', alt: 'Visualizza immagine 7' },
+          { url: '#tn8', src: 'https://picsum.photos/240/160?image=1023', alt: 'Visualizza immagine 8' },
+        ],
+        attributes: create_attribute({ id: 'tn-auto' }),
+      } only %}
+    </div>
+  {% endstory %}
+
+  {% story overlay with { name: '4. Sovrapposta a destra di un’immagine (verticale implicita)' } %}
+    <div class="position-relative" style="max-width: 640px">
+      <img class="img-fluid" src="https://picsum.photos/640/360?image=1015" alt="Immagine principale">
+      {% include 'bootstrap_italia:thumbnav' with {
+        variant: 'small',
+        position: 'right',
+        items: [
+          { url: '#tn9', src: 'https://picsum.photos/240/160?image=1015', alt: 'Visualizza immagine 1', active: true },
+          { url: '#tn10', src: 'https://picsum.photos/240/160?image=1016', alt: 'Visualizza immagine 2' },
+        ],
+        attributes: create_attribute({ id: 'tn-ovl' }),
+      } only %}
+    </div>
+  {% endstory %}
+
+{% endstories %}
