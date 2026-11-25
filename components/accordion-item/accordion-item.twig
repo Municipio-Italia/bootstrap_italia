@@ -80,16 +80,18 @@
         {{ heading }}
       </button>
     </{{ _heading_tag }}>
-    <div
-      id="{{ id }}"
-      class="accordion-collapse collapse{{ _expanded ? ' show' }}"
-      {% if _parent_id is not empty %}data-bs-parent="#{{ _parent_id }}"{% endif %}
-      role="region"
-      aria-labelledby="{{ id }}-heading"
-    >
+    {% set _panel_body %}
       <div class="accordion-body">
         {{ body }}
       </div>
-    </div>
+    {% endset %}
+    {% include 'bootstrap_italia:collapse' with {
+      id: id,
+      expanded: _expanded,
+      parent_id: _parent_id,
+      labelledby: id ~ '-heading',
+      attributes: create_attribute({ class: ['accordion-collapse'] }),
+      content: _panel_body,
+    } only %}
   </div>
 {% endapply %}
