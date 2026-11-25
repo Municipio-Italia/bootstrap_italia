@@ -8,8 +8,12 @@ global:
   css:
     theme:
       /libraries/italia.bootstrap-italia/css/bootstrap-italia.min.css: { minified: true }
+  # The bundle build: bootstrap-italia.min.js expects Popper, Splide,
+  # anime.js and video.js as globals, which the distribution does not ship
+  # separately (dropdown, tooltip, popover, carousel and video player would
+  # fail with "createPopper is not a function" and similar errors).
   js:
-    /libraries/italia.bootstrap-italia/js/bootstrap-italia.min.js: { minified: true }
+    /libraries/italia.bootstrap-italia/js/bootstrap-italia.bundle.min.js: { minified: true }
 
 # Web fonts of the library (Titillium, Lora, Roboto Mono). The library CSS has
 # no @font-face rules: js/fonts.js injects them with bootstrap.loadFonts().
