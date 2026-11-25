@@ -6,6 +6,13 @@
  * Thin <svg> wrapper. The caller controls all modifier classes via the
  * attributes prop. The base .icon class is always added automatically.
  *
+ * Accessibility:
+ *   - a labelled icon is `role="img"` with a `<title>` (as in AGID) and the
+ *     same text as `aria-label`, so the name does not depend on `<title>`
+ *     support in the screen reader and no generated id is needed (stable
+ *     markup, safe in render cache);
+ *   - a decorative icon is `role="presentation"` + `aria-hidden="true"`.
+ *
  * Last revision: v3.0.0-beta.9
  *
  * Props:
@@ -98,10 +105,9 @@
   {% endif %}
 
   {% if _label is not empty %}
-    {% set _label_id = _name ~ '--label-' ~ random() %}
     {% set _attributes = _attributes
       .setAttribute('role', 'img')
-      .setAttribute('aria-labelledby', _label_id)
+      .setAttribute('aria-label', _label)
     %}
   {% else %}
     {% set _attributes = _attributes
@@ -135,7 +141,7 @@
   {# Component #}
   <svg{{ _attributes }}>
     {% if _label is not empty %}
-      <title id="{{ _label_id }}">{{ _label }}</title>
+      <title>{{ _label }}</title>
     {% endif %}
     <use href="{{ _href }}" xlink:href="{{ _href }}"></use>
   </svg>
