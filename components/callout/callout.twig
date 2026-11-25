@@ -101,7 +101,7 @@
   {% endif %}
 
   {% set _title = title|default('') %}
-  {% set _color = color|default(_variant_color) %}
+  {% set _color = color ?? _variant_color %}
   {% set _layout = layout|default(_variant_layout) %}
   {% set _icon = icon|default({}) %}
   {% set _collapse_id = collapse_id|default('') %}

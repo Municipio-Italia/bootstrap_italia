@@ -322,7 +322,18 @@ Rules:
   redundant `props.variant` entry
 - parse `variant` locally in the component Twig
 - derive internal defaults from `variant`
-- explicit props always override variant-derived defaults
+- explicit props always override variant-derived defaults, including an
+  explicit empty value: when the prop enum allows `''` ("none"), resolve it
+  with `??`, not `|default()`, because `|default()` treats `''` as missing and
+  would let the variant win:
+
+  ```twig
+  {% set _color = color ?? _variant_color %}
+  {% set _size = size ?? _variant_size %}
+  ```
+
+  `|default()` stays for props whose enum has no empty value (for example a
+  required color with a fallback).
 
 Variants must not:
 
