@@ -131,3 +131,31 @@ msgid "Rate @count star out of @max"
 msgid_plural "Rate @count stars out of @max"
 msgstr[0] "Valuta @count stella su @max"
 msgstr[1] "Valuta @count stelle su @max"
+
+msgctxt "Bootstrap Italia cookiebar"
+msgid "Preferences"
+msgstr "Preferenze"
+
+msgctxt "Bootstrap Italia cookiebar"
+msgid "I accept"
+msgstr "Accetto"
+
+msgctxt "Bootstrap Italia cookiebar"
+msgid "Cookie management"
+msgstr "Gestione dei cookies"
+
+msgctxt "Bootstrap Italia cookiebar"
+msgid "This site uses technical, analytics and third-party cookies."
+msgstr "Questo sito utilizza cookie tecnici, analytics e di terze parti."
+
+msgctxt "Bootstrap Italia cookiebar"
+msgid "By continuing to browse you accept the use of cookies."
+msgstr "Proseguendo nella navigazione accetti l’utilizzo dei cookie."
+
+msgctxt "Bootstrap Italia cookiebar"
+msgid "cookies"
+msgstr "cookies"
+
+msgctxt "Bootstrap Italia cookiebar"
+msgid "the cookies"
+msgstr "i cookies"

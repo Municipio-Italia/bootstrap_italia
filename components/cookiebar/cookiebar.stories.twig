@@ -1,0 +1,11 @@
+{% stories cookiebar with { title: 'Bootstrap Italia/Components/Cookiebar' } %}
+
+  {% story default with { name: '1. Cookiebar' } %}
+    {% include 'bootstrap_italia:cookiebar' with {
+      preferences_url: '/vetrina',
+      attributes: create_attribute({ id: 'cb-1' }),
+    } only %}
+    <p>La barra compare in basso al caricamento se il cookie di consenso manca.</p>
+  {% endstory %}
+
+{% endstories %}

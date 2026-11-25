@@ -1,0 +1,44 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Cookiebar
+status: experimental
+description: 'AGID cookie bar: `section.cookiebar` with text, a link to the cookie preferences page and an accept button (data-bs-accept="cookiebar"). Shown by the library on page load when the consent cookie is missing.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/cookiebar/"
+variants:
+  top:
+    title: 'Top'
+    description: 'Preconfigures the bar at the top of the viewport (cookiebar-top, library CSS; not in the AGID examples).'
+props:
+  type: object
+  properties:
+    text:
+      type: string
+      title: 'Text'
+      description: 'Bar text. Default: the translated AGID text. The content slot wins.'
+    preferences_url:
+      type: string
+      title: 'Preferences URL'
+      description: 'Cookie preferences page. Without it the "Preferenze" link is not rendered.'
+    preferences_label:
+      type: string
+      title: 'Preferences label'
+      description: 'Default translated "Preferences" ("Preferenze") + hidden "cookies".'
+    accept_label:
+      type: string
+      title: 'Accept label'
+      description: 'Default translated "I accept" ("Accetto") + hidden " i cookies".'
+    label:
+      type: string
+      title: 'Region label'
+      description: 'aria-label of the section. Default translated "Cookie management" ("Gestione dei cookies").'
+    top:
+      type: boolean
+      title: 'Top'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `<section>`.'
+slots:
+  content:
+    title: 'Content'
+    description: 'Caller-owned text (inline content of the paragraph).'

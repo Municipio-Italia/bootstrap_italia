@@ -1,0 +1,91 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Cookiebar component.
+ *
+ * `section.cookiebar.fade[aria-label] > p + div.cookiebar-buttons >
+ * a.cookiebar-btn + button.cookiebar-btn.cookiebar-confirm
+ * [data-bs-accept=cookiebar]`. The library shows every `.cookiebar` on
+ * window load when the `cookies_consent` cookie is missing; accepting sets
+ * it (30 days, path /, SameSite=Strict) and hides the bar.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/cookiebar/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant           (string): `top`.
+ *   - text              (string): default translated AGID text.
+ *   - preferences_url   (string): preferences page; no link without it.
+ *   - preferences_label (string): default translated "Preferences".
+ *   - accept_label      (string): default translated "I accept".
+ *   - label             (string): section aria-label, default translated
+ *                                 "Cookie management".
+ *   - top               (bool): `cookiebar-top`.
+ *   - attributes        (Attribute): attributes of the `<section>`.
+ *
+ * Slots:
+ *   - content: caller-owned paragraph content.
+ *
+ * Accessibility:
+ *   - the section is a labelled region; when shown the library adds
+ *     `aria-live="polite"`, when accepted `aria-hidden="true"`;
+ *   - place it right after `<body>` (AGID), so it comes first in the
+ *     reading and tab order;
+ *   - generic button texts get hidden completions ("Preferenze cookies",
+ *     "Accetto i cookies").
+ *
+ * Library limits (v3.0.0-beta.9):
+ *   - the bar is shown only on window `load`: markup inserted later
+ *     (AJAX, BigPipe placeholders after load) stays hidden;
+ *   - there is no reject action and no per-category consent; the default
+ *     AGID text ("Proseguendo nella navigazione accetti…") reflects the
+ *     2014 Garante provision. Reject and granular consent are not invented
+ *     here: they need a decision (consent module or own JS).
+ *
+ * AGID deviations:
+ *   - no "Preferenze" link without `preferences_url` (AGID uses `#`).
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:cookiebar' with {
+ *     preferences_url: '/privacy/cookie',
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+
+  {% set _ctx = {'context': 'Bootstrap Italia cookiebar'} %}
+  {% set _preferences_url = preferences_url|default('') %}
+  {% set _preferences_label = preferences_label ?? ('Preferences'|t({}, _ctx)) %}
+  {% set _accept_label = accept_label ?? ('I accept'|t({}, _ctx)) %}
+  {% set _label = label ?? ('Cookie management'|t({}, _ctx)) %}
+  {% set _top = top ?? ('top' in _variant_parts) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes
+    .setAttribute('class', ['cookiebar', _top ? 'cookiebar-top', 'fade']|filter(c => c)|merge(_attributes.class|default([])))
+    .setAttribute('aria-label', _label)
+  %}
+
+  {# Component #}
+  <section{{ _attributes }}>
+    <p>
+      {% if content is not empty %}
+        {{ content }}
+      {% else %}
+        {{ 'This site uses technical, analytics and third-party cookies.'|t({}, _ctx) }}<br>{{ 'By continuing to browse you accept the use of cookies.'|t({}, _ctx) }}
+      {% endif %}
+    </p>
+    <div class="cookiebar-buttons">
+      {% if _preferences_url is not empty %}
+        <a href="{{ _preferences_url }}" class="cookiebar-btn">{{ _preferences_label }}<span class="visually-hidden"> {{ 'cookies'|t({}, _ctx) }}</span></a>
+      {% endif %}
+      <button type="button" class="cookiebar-btn cookiebar-confirm" data-bs-accept="cookiebar">{{ _accept_label }}<span class="visually-hidden"> {{ 'the cookies'|t({}, _ctx) }}</span></button>
+    </div>
+  </section>
+{% endapply %}
