@@ -1,0 +1,20 @@
+{% stories back with { title: 'Bootstrap Italia/Components/Back' } %}
+
+  {% story default with { name: '1. Link testuale con icona' } %}
+    {% include 'bootstrap_italia:back' with { url: '/vetrina', attributes: create_attribute({ id: 'bk-link' }) } only %}
+  {% endstory %}
+
+  {% story buttons with { name: '2. Pulsanti: indietro, livello superiore (history), solo icona' } %}
+    <div class="d-flex gap-2">
+      {% include 'bootstrap_italia:back' with { variant: 'button', attributes: create_attribute({ id: 'bk-btn' }) } only %}
+      {% include 'bootstrap_italia:back' with { variant: 'button__up', attributes: create_attribute({ id: 'bk-up' }) } only %}
+      {% include 'bootstrap_italia:back' with { variant: 'button', icon_only: true, attributes: create_attribute({ id: 'bk-icon' }) } only %}
+      {% include 'bootstrap_italia:back' with { variant: 'button__up', icon_only: true, attributes: create_attribute({ id: 'bk-up-icon' }) } only %}
+    </div>
+  {% endstory %}
+
+  {% story up_url with { name: '3. Livello superiore con URL (link reale) e button vuoto esplicito' } %}
+    {% include 'bootstrap_italia:back' with { variant: 'button__up', button: false, url: '/vetrina', attributes: create_attribute({ id: 'bk-up-url' }) } only %}
+  {% endstory %}
+
+{% endstories %}

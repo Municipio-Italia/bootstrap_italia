@@ -1,0 +1,92 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Back component.
+ *
+ * `a.go-back[href][data-bs-toggle=historyback]` or
+ * `button.btn.btn-primary.go-back[data-bs-toggle=historyback]` with icon
+ * `it-arrow-left` and the label "Torna indietro" (visually hidden when icon
+ * only). The library HistoryBack plugin is delegated on document
+ * (`history.back()`), AJAX content included.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/torna-indietro/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant    (string): `button`, `up` (joined by `__`).
+ *   - label      (string): default "Torna indietro" / "Livello superiore".
+ *   - url        (string): href of the link without JS (default `#`).
+ *   - button     (bool): `button.btn.btn-primary`.
+ *   - icon_only  (bool): label in `span.visually-hidden`.
+ *   - up         (bool): "Livello superiore", icon `it-arrow-up`.
+ *   - attributes (Attribute): attributes of the root.
+ *
+ * Accessibility:
+ *   - the label is always in the DOM (visually hidden when icon only); the
+ *     icon is decorative;
+ *   - a link needs a real `href` to be focusable: pass `url` (e.g. the
+ *     parent page) so that the link also works without JS; with JS the
+ *     plugin cancels it and goes back in history;
+ *   - history back leaves the site when the page was opened directly:
+ *     prefer `url` for "up one level" navigation.
+ *
+ * Known library defect (v3.0.0-beta.9):
+ *   - the data API handler runs in capture phase, creates the instance
+ *     and the instance binds its own click listener on the element, so a
+ *     single click calls `history.back()` twice (two steps back). To be
+ *     fixed upstream; the template does not patch it with own JS.
+ *
+ * AGID deviations:
+ *   - `up` with `url` renders a plain navigation link to `url` (no
+ *     `historyback`): AGID wires "Livello superiore" to history back too,
+ *     which does not go up one level.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:back' with { url: '/servizi' } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+
+  {% set _up = up ?? ('up' in _variant_parts) %}
+  {% set _label = label|default('') ?: (_up
+    ? 'Up one level'|t({}, {'context': 'Bootstrap Italia back'})
+    : 'Back'|t({}, {'context': 'Bootstrap Italia back'})) %}
+  {% set _url = url|default('') %}
+  {% set _button = button ?? ('button' in _variant_parts) %}
+  {% set _icon_only = icon_only ?? false %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _history = not (_up and _url is not empty) %}
+  {% set _tag = _button and _history ? 'button' : 'a' %}
+  {% set _attributes = _attributes.setAttribute('class', [
+    _button ? 'btn',
+    _button ? 'btn-primary',
+    'go-back',
+  ]|filter(c => c)|merge(_attributes.class|default([]))) %}
+  {% if _tag == 'a' %}
+    {% set _attributes = _attributes.setAttribute('href', _url ?: '#') %}
+  {% else %}
+    {% set _attributes = _attributes.setAttribute('type', 'button') %}
+  {% endif %}
+  {% if _history %}
+    {% set _attributes = _attributes.setAttribute('data-bs-toggle', 'historyback') %}
+  {% endif %}
+
+  {# Component #}
+  <{{ _tag }}{{ _attributes }}>
+    {% include 'bootstrap_italia:icon' with {
+      name: _up ? 'it-arrow-up' : 'it-arrow-left',
+      size: 'sm',
+      color: _button ? 'inverse' : 'primary',
+      decorative: true,
+      attributes: create_attribute({class: _icon_only ? [] : ['me-2']}),
+    } only %}
+    {% if _icon_only %}<span class="visually-hidden">{{ _label }}</span>{% else %}{{ _label }}{% endif %}
+  </{{ _tag }}>
+{% endapply %}

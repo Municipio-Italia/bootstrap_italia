@@ -93,3 +93,11 @@ msgstr "Chiudi notifica"
 msgctxt "Bootstrap Italia forward"
 msgid "Go to: @target"
 msgstr "Vai a: @target"
+
+msgctxt "Bootstrap Italia back"
+msgid "Back"
+msgstr "Torna indietro"
+
+msgctxt "Bootstrap Italia back"
+msgid "Up one level"
+msgstr "Livello superiore"

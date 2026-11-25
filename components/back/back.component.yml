@@ -1,0 +1,38 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Back
+status: experimental
+description: 'AGID "Torna indietro": link or button with `data-bs-toggle=historyback` (browser history back), with icon, optional icon-only form and "Livello superiore" variant.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/torna-indietro/"
+variants:
+  button:
+    title: 'Button'
+    description: 'Preconfigures button (btn btn-primary).'
+  up:
+    title: 'Up one level'
+    description: 'Preconfigures up ("Livello superiore", it-arrow-up).'
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: 'Label'
+      description: 'Default "Torna indietro" ("Livello superiore" with up).'
+    url:
+      type: string
+      title: 'Fallback URL'
+      description: 'href of the link used without JavaScript (default `#`). With up and a URL the link navigates to it (no history back).'
+    button:
+      type: boolean
+      title: 'Button'
+      description: 'Renders `button.btn.btn-primary` (or `a.btn` for an up link with URL).'
+    icon_only:
+      type: boolean
+      title: 'Icon only'
+      description: 'Hides the label visually (visually-hidden).'
+    up:
+      type: boolean
+      title: 'Up one level'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
