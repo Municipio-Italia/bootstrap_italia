@@ -19,7 +19,7 @@
       {% include 'bootstrap_italia:accordion-item' with { id: 'acc-bg-active-1', parent_id: 'acc-bg-active', heading: 'Primo pannello', expanded: true, body: body_1 } only %}
       {% include 'bootstrap_italia:accordion-item' with { id: 'acc-bg-active-2', parent_id: 'acc-bg-active', heading: 'Secondo pannello', body: body_2 } only %}
     {% endset %}
-    {% include 'bootstrap_italia:accordion' with { id: 'acc-bg-active', variant: 'background-active', items: items } only %}
+    {% include 'bootstrap_italia:accordion' with { id: 'acc-bg-active', variant: 'background__active', items: items } only %}
   {% endstory %}
 
   {% story background_hover with { name: '3. Background Hover' } %}
@@ -29,7 +29,7 @@
       {% include 'bootstrap_italia:accordion-item' with { id: 'acc-bg-hover-1', parent_id: 'acc-bg-hover', heading: 'Primo pannello', expanded: true, body: body_1 } only %}
       {% include 'bootstrap_italia:accordion-item' with { id: 'acc-bg-hover-2', parent_id: 'acc-bg-hover', heading: 'Secondo pannello', body: body_2 } only %}
     {% endset %}
-    {% include 'bootstrap_italia:accordion' with { id: 'acc-bg-hover', variant: 'background-hover', items: items } only %}
+    {% include 'bootstrap_italia:accordion' with { id: 'acc-bg-hover', variant: 'background__hover', items: items } only %}
   {% endstory %}
 
   {% story left_icon with { name: '4. Left Icon' } %}
@@ -39,7 +39,7 @@
       {% include 'bootstrap_italia:accordion-item' with { id: 'acc-left-icon-1', parent_id: 'acc-left-icon', heading: 'Primo pannello', expanded: true, body: body_1 } only %}
       {% include 'bootstrap_italia:accordion-item' with { id: 'acc-left-icon-2', parent_id: 'acc-left-icon', heading: 'Secondo pannello', body: body_2 } only %}
     {% endset %}
-    {% include 'bootstrap_italia:accordion' with { id: 'acc-left-icon', variant: 'left-icon', items: items } only %}
+    {% include 'bootstrap_italia:accordion' with { id: 'acc-left-icon', variant: 'icon__left', items: items } only %}
   {% endstory %}
 
   {% story independent with { name: '5. Independent panels (no parent_id)' } %}
@@ -50,6 +50,28 @@
       {% include 'bootstrap_italia:accordion-item' with { id: 'acc-independent-2', heading: 'Secondo pannello', expanded: true, body: body_2 } only %}
     {% endset %}
     {% include 'bootstrap_italia:accordion' with { id: 'acc-independent', items: items } only %}
+  {% endstory %}
+
+  {% story nested with { name: '6. Nested (heading_level 3)' } %}
+    {% set inner_body %}<p>Pannello annidato: il titolo è un <code>h3</code>.</p>{% endset %}
+    {% set inner_items %}
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-nested-inner-1', heading: 'Pannello annidato', heading_level: 3, body: inner_body } only %}
+    {% endset %}
+    {% set outer_body %}
+      {% include 'bootstrap_italia:accordion' with { id: 'acc-nested-inner', items: inner_items } only %}
+    {% endset %}
+    {% set items %}
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-nested-1', heading: 'Pannello esterno', expanded: true, body: outer_body } only %}
+    {% endset %}
+    {% include 'bootstrap_italia:accordion' with { id: 'acc-nested', items: items } only %}
+  {% endstory %}
+
+  {% story style_override with { name: '7. Explicit style overrides variant' } %}
+    {% set body_1 %}<p>La variante <code>background__hover</code> è sovrascritta da <code>style: 'icon-left'</code>.</p>{% endset %}
+    {% set items %}
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-override-1', heading: 'Primo pannello', expanded: true, body: body_1 } only %}
+    {% endset %}
+    {% include 'bootstrap_italia:accordion' with { id: 'acc-override', variant: 'background__hover', style: 'icon-left', items: items } only %}
   {% endstory %}
 
 {% endstories %}

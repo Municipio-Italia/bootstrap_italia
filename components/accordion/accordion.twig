@@ -6,23 +6,34 @@
  * Collapsible panel group. Compose with one or more `accordion-item`
  * components passed via the `items` slot.
  *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/accordion/
+ *
  * Last revision: v3.0.0-alpha.8
  *
  * Props:
- *   - id         (string, required):                         Unique HTML id for the
- *                                                            accordion wrapper. Required
- *                                                            for data-bs-parent wiring
- *                                                            in accordion items.
- *   - variant    (string, optional):                         Visual variant:
- *                                                            `background-active`,
- *                                                            `background-hover`, or
- *                                                            `left-icon`.
- *   - attributes (Drupal\Core\Template\Attribute, optional): Attributes applied to
- *                                                            the root `.accordion`
- *                                                            element.
+ *   - variant    (string): Optional SDC variant used as a convenience layer
+ *                          with the pattern `{tone}[__{modifier}]*`:
+ *                          `default`, `background__active`,
+ *                          `background__hover`, `icon__left`. It only derives
+ *                          the default of `style`.
+ *   - style      (string): Visual style: `default`, `background-active`,
+ *                          `background-hover`, or `icon-left`. Overrides the
+ *                          value derived from `variant`.
+ *   - id         (string): HTML id of the `.accordion` wrapper. Needed when
+ *                          items set `parent_id` to close each other on open.
+ *   - attributes (Drupal\Core\Template\Attribute): Attributes applied to the
+ *                          root `.accordion` element.
  *
  * Slots:
  *   - items: One or more accordion-item components.
+ *
+ * Behaviour:
+ *   - mutual exclusion (opening one item closes the others) is not a visual
+ *     style: it is enabled per item by passing this accordion `id` as the
+ *     item `parent_id`.
+ *
+ * Accessibility: see `accordion-item` (heading level, aria wiring).
  *
  * ── Usage ─────────────────────────────────────────────────────────────────
  *   {% set body_1 %}<p>Contenuto del primo pannello.</p>{% endset %}
@@ -44,26 +55,35 @@
  *   {% endset %}
  *   {% include 'bootstrap_italia:accordion' with {
  *     id: 'acc-1',
- *     variant: 'background-active',
+ *     variant: 'background__active',
  *     items: items,
  *   } only %}
  */
 #}
 {% apply spaceless %}
   {# Defaults #}
-  {% set _variant = variant|default('') %}
+  {% set _variant = variant|default('default') %}
+  {% set _variant_style = _variant|replace({'__': '-'}) %}
+  {% set _styles = {
+    'default': '',
+    'background-active': 'accordion-background-active',
+    'background-hover': 'accordion-background-hover',
+    'icon-left': 'accordion-left-icon',
+  } %}
+  {% set _style = style|default(_variant_style in _styles|keys ? _variant_style : 'default') %}
+  {% set _id = id|default('') %}
   {% set _attributes = attributes|default(create_attribute()) %}
 
   {# Configuration #}
   {% set _classes = [
     'accordion',
-    _variant is not empty ? 'accordion-' ~ _variant,
-  ] %}
+    _styles[_style]|default(''),
+  ]|filter(c => c is not empty) %}
 
-  {% set _attributes = _attributes
-    .setAttribute('id', id)
-    .setAttribute('class', _classes|merge(_attributes.class|default([])))
-  %}
+  {% set _attributes = _attributes.setAttribute('class', _classes|merge(_attributes.class|default([]))) %}
+  {% if _id is not empty %}
+    {% set _attributes = _attributes.setAttribute('id', _id) %}
+  {% endif %}
 
   {# Component #}
   <div{{ _attributes }}>

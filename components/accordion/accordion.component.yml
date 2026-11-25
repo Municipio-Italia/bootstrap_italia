@@ -2,24 +2,35 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schema
 name: Accordion
 status: experimental
 description: 'Collapsible panel group. Compose with accordion-item components via the items slot.'
+variants:
+  default:
+    title: 'Default'
+    description: 'Plain accordion, plus/minus icon on the right.'
+  background__active:
+    title: 'Background on active item'
+    description: 'Preconfigures style as background-active: the header of the open item is filled with the primary color.'
+  background__hover:
+    title: 'Background on hover'
+    description: 'Preconfigures style as background-hover: headers are filled with the primary color on hover.'
+  icon__left:
+    title: 'Icon on the left'
+    description: 'Preconfigures style as icon-left: the plus/minus icon is placed before the heading text.'
 props:
   type: object
   properties:
     id:
       type: string
       title: 'ID'
-      description: 'Unique HTML id for the accordion container. Required for data-bs-parent wiring in accordion items.'
-    variant:
+      description: 'HTML id of the accordion container. Needed when items use parent_id (data-bs-parent) to close the other items on open.'
+    style:
       type: string
-      title: 'Variant'
-      description: 'Visual variant. background-active colors active headers, background-hover colors on hover, left-icon shows plus/minus icon on the left.'
-      enum: ['background-active', 'background-hover', 'left-icon']
+      title: 'Style'
+      description: 'Visual style. Overrides the value derived from variant.'
+      enum: ['default', 'background-active', 'background-hover', 'icon-left']
     attributes:
       type: Drupal\Core\Template\Attribute
       title: 'HTML Attributes'
       description: 'Drupal Attribute object for the .accordion wrapper.'
-  required:
-    - id
 slots:
   items:
     title: Items
