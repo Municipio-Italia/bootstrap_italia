@@ -1,0 +1,47 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Progress bar
+status: experimental
+description: 'Determinate or indeterminate horizontal progress bar (.progress > .progress-bar[role=progressbar]) with optional visible percentage.'
+variants:
+  success:
+    title: 'Success'
+    description: 'Preconfigures color as success (bg-success).'
+  info:
+    title: 'Info'
+    description: 'Preconfigures color as info (bg-info).'
+  warning:
+    title: 'Warning'
+    description: 'Preconfigures color as warning (bg-warning).'
+  danger:
+    title: 'Danger'
+    description: 'Preconfigures color as danger (bg-danger).'
+props:
+  type: object
+  properties:
+    value:
+      type: number
+      title: 'Value'
+      description: 'Progress in percent (0-100), clamped. Ignored when indeterminate.'
+      minimum: 0
+      maximum: 100
+    indeterminate:
+      type: boolean
+      title: 'Indeterminate'
+      description: 'Animated bar without a value (progress-indeterminate, no aria-valuenow).'
+    label:
+      type: string
+      title: 'Accessible name'
+      description: 'aria-label of the progressbar. Defaults to a translated "Loading…" ("Processing..." when indeterminate).'
+    show_value:
+      type: boolean
+      title: 'Show value'
+      description: 'Shows the percentage above the bar (progress-bar-wrapper + progress-bar-label). Ignored when indeterminate.'
+    color:
+      type: string
+      title: 'Color'
+      description: 'Bar color utility (bg-*). Overrides the value derived from variant.'
+      enum: ['', 'success', 'info', 'warning', 'danger']
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root element (.progress-bar-wrapper when show_value, otherwise .progress).'

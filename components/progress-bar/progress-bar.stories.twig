@@ -1,0 +1,26 @@
+{% stories progress_bar with { title: 'Bootstrap Italia/Components/Progress bar' } %}
+
+  {% story default with { name: '1. Base' } %}
+    {% include 'bootstrap_italia:progress-bar' with { value: 50 } only %}
+  {% endstory %}
+
+  {% story labels with { name: '2. Con percentuale visibile' } %}
+    {% include 'bootstrap_italia:progress-bar' with { value: 35, show_value: true, label: 'Caricamento documenti' } only %}
+  {% endstory %}
+
+  {% story indeterminate with { name: '3. Indeterminato' } %}
+    {% include 'bootstrap_italia:progress-bar' with { indeterminate: true } only %}
+  {% endstory %}
+
+  {% story colors with { name: '4. Colori (varianti)' } %}
+    {% for tone in ['success', 'info', 'warning', 'danger'] %}
+      {% include 'bootstrap_italia:progress-bar' with { variant: tone, value: 25 + loop.index0 * 15, attributes: create_attribute({ class: ['mb-3'] }) } only %}
+    {% endfor %}
+  {% endstory %}
+
+  {% story bounds with { name: '5. Valori limite' } %}
+    {% include 'bootstrap_italia:progress-bar' with { value: 0, show_value: true, attributes: create_attribute({ class: ['mb-3'] }) } only %}
+    {% include 'bootstrap_italia:progress-bar' with { value: 100, show_value: true } only %}
+  {% endstory %}
+
+{% endstories %}

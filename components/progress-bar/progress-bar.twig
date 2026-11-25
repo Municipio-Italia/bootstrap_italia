@@ -1,0 +1,93 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Progress bar component.
+ *
+ * Horizontal progress bar. CSS only, no JS: to update it at runtime change
+ * the inline `width`, `aria-valuenow` and the visible label together.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/progress-indicators/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant       (string): Optional SDC variant deriving `color`:
+ *                             `success`, `info`, `warning`, `danger`.
+ *   - value         (number): Percent 0-100 (clamped).
+ *   - indeterminate (boolean): Bar without a value.
+ *   - label         (string): Accessible name (`aria-label`).
+ *   - show_value    (boolean): Visible percentage above the bar.
+ *   - color         (string): `success`, `info`, `warning`, `danger` or
+ *                             empty.
+ *   - attributes    (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - the bar is `role="progressbar"` with `aria-valuemin="0"`,
+ *     `aria-valuemax="100"` and `aria-valuenow`; the indeterminate bar omits
+ *     `aria-valuenow`, as the ARIA spec and the AGID docs require;
+ *   - the bar always has an accessible name (`label`, default translated
+ *     "Loading…" / "Processing..."): name what is progressing when the page
+ *     has more than one bar;
+ *   - the visible percentage starts with a visually hidden translated
+ *     "Progress" so it is not read as a bare number;
+ *   - the color must not be the only cue for a state (success, danger...):
+ *     say it in the label or in the surrounding text.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:progress-bar' with {
+ *     value: 35,
+ *     label: 'Caricamento documenti',
+ *     show_value: true,
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_tone = _variant_parts|length ? _variant_parts|first : '' %}
+  {% set _variant_color = _variant_tone in ['success', 'info', 'warning', 'danger'] ? _variant_tone : '' %}
+
+  {% set _indeterminate = indeterminate ?? false %}
+  {% set _value = max(0, min(100, value|default(0))) %}
+  {% set _value_text = _value|round(0) %}
+  {% set _label = label|default(_indeterminate ? 'Processing...'|t : 'Loading…'|t) %}
+  {% set _show_value = (show_value ?? false) and not _indeterminate %}
+  {% set _color = color ?? _variant_color %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _progress_classes = ['progress', _indeterminate ? 'progress-indeterminate']|filter(c => c) %}
+  {% set _bar_attributes = create_attribute({
+    class: ['progress-bar', _color is not empty ? 'bg-' ~ _color]|filter(c => c),
+    role: 'progressbar',
+    'aria-label': _label,
+    'aria-valuemin': '0',
+    'aria-valuemax': '100',
+  }) %}
+  {% if not _indeterminate %}
+    {% set _bar_attributes = _bar_attributes
+      .setAttribute('style', 'width: ' ~ _value ~ '%')
+      .setAttribute('aria-valuenow', _value)
+    %}
+  {% endif %}
+
+  {# Component #}
+  {% if _show_value %}
+    {% set _attributes = _attributes.setAttribute('class', ['progress-bar-wrapper']|merge(_attributes.class|default([]))) %}
+    <div{{ _attributes }}>
+      <div class="progress-bar-label"><span class="visually-hidden">{{ 'Progress'|t({}, {'context': 'Bootstrap Italia progress bar label'}) }} </span>{{ _value_text }}%</div>
+      <div class="{{ _progress_classes|join(' ') }}">
+        <div{{ _bar_attributes }}></div>
+      </div>
+    </div>
+  {% else %}
+    {% set _attributes = _attributes.setAttribute('class', _progress_classes|merge(_attributes.class|default([]))) %}
+    <div{{ _attributes }}>
+      <div{{ _bar_attributes }}></div>
+    </div>
+  {% endif %}
+{% endapply %}

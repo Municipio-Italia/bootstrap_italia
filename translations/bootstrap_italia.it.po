@@ -13,3 +13,7 @@ msgstr ""
 msgctxt "Bootstrap Italia breadcrumb landmark"
 msgid "Breadcrumb"
 msgstr "Percorso di navigazione"
+
+msgctxt "Bootstrap Italia progress bar label"
+msgid "Progress"
+msgstr "Progresso"
