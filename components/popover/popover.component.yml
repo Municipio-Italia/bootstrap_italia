@@ -1,0 +1,69 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Popover
+status: experimental
+description: 'Trigger carrying an AGID popover (data-bs-toggle="popover") with title and plain text. Opens on click (default), hover or focus. The library Popover plugin is opt-in: the theme behavior bootstrap_italia/plugins initializes it, AJAX content included.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/popover/"
+variants:
+  top:
+    title: 'Top'
+    description: 'Popover above the trigger.'
+  bottom:
+    title: 'Bottom'
+    description: 'Popover below the trigger.'
+  left:
+    title: 'Left'
+    description: 'Popover on the left.'
+  right:
+    title: 'Right'
+    description: 'Popover on the right (library default).'
+  hover:
+    title: 'Hover'
+    description: 'Opens on hover (data-bs-trigger="hover"). Not reachable by keyboard: use only for content repeated elsewhere.'
+  focus:
+    title: 'Close on next click'
+    description: 'Opens on focus/click and closes on the next click anywhere (data-bs-trigger="focus", AGID a[tabindex=0][role=button]).'
+props:
+  type: object
+  required:
+    - content
+    - trigger
+  properties:
+    title:
+      type: string
+      title: 'Title'
+      description: 'Popover header (plain text).'
+    content:
+      type: string
+      title: 'Text'
+      description: 'Popover body (plain text).'
+    placement:
+      type: string
+      title: 'Placement'
+      description: 'Default right (library default). The plugin flips it when there is no room.'
+      enum: [top, bottom, left, right]
+    mode:
+      type: string
+      title: 'Opening mode'
+      description: '`click` (default, toggles), `hover`, `focus` (closes on the next click).'
+      enum: [click, hover, focus]
+    trigger:
+      type: object
+      title: 'Trigger'
+      description: 'Trigger props of `bootstrap_italia:button` (color default primary). In `focus` mode the trigger is the AGID `a.btn[tabindex=0][role=button]`.'
+      properties:
+        label:
+          type: string
+        label_suffix:
+          type: string
+        color:
+          type: string
+        outline:
+          type: boolean
+        size:
+          type: string
+        attributes:
+          type: object
+          description: 'Plain attribute map.'
+      required:
+        - label

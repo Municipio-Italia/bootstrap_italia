@@ -1,0 +1,24 @@
+{% stories popover with { title: 'Bootstrap Italia/Components/Popover' } %}
+
+  {% story default with { name: '1. Click, titolo e testo' } %}
+    <div class="d-flex flex-wrap gap-3 p-5 justify-content-center">
+      {% include 'bootstrap_italia:popover' with { title: 'Titolo del popover', content: 'Testo del popover. Clicca di nuovo sul pulsante per chiuderlo.', trigger: { label: 'Popover a destra', color: 'secondary', attributes: { id: 'po-right' } } } only %}
+      {% include 'bootstrap_italia:popover' with { variant: 'top', title: 'In alto', content: 'Popover in alto', trigger: { label: 'Popover in alto', color: 'secondary', attributes: { id: 'po-top' } } } only %}
+      {% include 'bootstrap_italia:popover' with { placement: 'bottom', content: 'Popover senza titolo', trigger: { label: 'Senza titolo', outline: true, attributes: { id: 'po-bottom' } } } only %}
+    </div>
+  {% endstory %}
+
+  {% story link with { name: '2. Testo con caratteri speciali (escape)' } %}
+    <div class="d-flex justify-content-center p-5">
+      {% include 'bootstrap_italia:popover' with { variant: 'bottom', title: 'ISEE', content: 'Indicatore <situazione> economica & "equivalente".', trigger: { label: 'Che cos’è l’ISEE?', attributes: { id: 'po-link' } } } only %}
+    </div>
+  {% endstory %}
+
+  {% story modes with { name: '3. Hover e chiusura al click successivo (focus)' } %}
+    <div class="d-flex flex-wrap gap-3 p-5 justify-content-center">
+      {% include 'bootstrap_italia:popover' with { variant: 'hover', title: 'Hover', content: 'Si apre al passaggio del mouse.', trigger: { label: 'Popover hover', color: 'secondary', attributes: { id: 'po-hover' } } } only %}
+      {% include 'bootstrap_italia:popover' with { variant: 'focus__top', title: 'Focus', content: 'Si chiude al click successivo.', trigger: { label: 'Chiudi al click successivo', color: 'danger', attributes: { id: 'po-focus' } } } only %}
+    </div>
+  {% endstory %}
+
+{% endstories %}
