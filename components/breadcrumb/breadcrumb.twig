@@ -21,7 +21,11 @@
  *                    rendered without a link. Other items without `url` are
  *                    rendered as plain text.
  *   - aria_label     (string): `aria-label` of the `<nav>`. Defaults to
- *                    `Breadcrumb` (translated).
+ *                    `Breadcrumb`, translated with the context
+ *                    "Bootstrap Italia breadcrumb landmark" so that Italian
+ *                    sites get the AGID wording "Percorso di navigazione"
+ *                    (see translations/bootstrap_italia.it.po) instead of
+ *                    the core translation.
  *   - dark           (bool):   Adds the `dark` class to the `<ol>` for use on
  *                    dark backgrounds. Defaults to `false`.
  *   - separator      (string): Text of the separator. Defaults to `/`.
@@ -63,7 +67,7 @@
 {% apply spaceless %}
   {# Defaults #}
   {% set _items = items|default([]) %}
-  {% set _aria_label = aria_label|default('Breadcrumb'|t) %}
+  {% set _aria_label = aria_label|default('Breadcrumb'|t({}, {'context': 'Bootstrap Italia breadcrumb landmark'})) %}
   {% set _dark = dark ?? false %}
   {% set _separator = separator|default('/') %}
   {% set _separator_icon = separator_icon|default({}) %}

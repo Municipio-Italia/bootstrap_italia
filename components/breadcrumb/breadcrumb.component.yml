@@ -53,7 +53,7 @@ props:
     aria_label:
       type: string
       title: 'Accessible label'
-      description: 'aria-label on the <nav> element. Defaults to "Breadcrumb".'
+      description: 'aria-label on the <nav> element. Defaults to the translatable "Breadcrumb" (context "Bootstrap Italia breadcrumb landmark"), "Percorso di navigazione" in Italian as in the AGID docs.'
     dark:
       type: boolean
       title: 'Dark variant'

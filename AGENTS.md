@@ -379,6 +379,14 @@ For `icon` specifically:
 - if `decorative` is `true`, the icon must not expose assistive text
 - if `decorative` is `false`, an accessible name is required by contract
 
+Default labels:
+
+- every default label is an English source string passed through `|t`
+- when the Italian wording required by the AGID docs differs from the Drupal
+  core translation of the same English string, use a dedicated `context`
+  (e.g. `'Breadcrumb'|t({}, {'context': 'Bootstrap Italia breadcrumb landmark'})`)
+  and add the Italian string to `translations/bootstrap_italia.it.po`
+
 ## Primitive Component Expectations
 
 These are the first contracts that should stabilize.
