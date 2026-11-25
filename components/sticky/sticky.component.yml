@@ -1,0 +1,56 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Sticky
+status: experimental
+description: 'Wrapper that sticks its content to the top of the viewport on scroll, driven by the library Sticky plugin (data-bs-toggle="sticky").'
+variants:
+  fixed:
+    title: 'Fixed'
+    description: 'Preconfigures position as fixed (bs-is-fixed, placeholder wrapper keeps the layout).'
+  stackable:
+    title: 'Stackable'
+    description: 'Preconfigures stackable: the element stacks below the other active sticky elements.'
+  fixed__stackable:
+    title: 'Fixed, stackable'
+    description: 'Preconfigures position as fixed and stackable.'
+props:
+  type: object
+  properties:
+    tag:
+      type: string
+      title: 'Tag'
+      description: 'Root element. Use header, nav or aside only when the content is that landmark.'
+      enum: ['div', 'header', 'nav', 'aside']
+    position:
+      type: string
+      title: 'Position type'
+      description: 'sticky (position: sticky, default) or fixed (position: fixed). Overrides the value derived from variant.'
+      enum: ['sticky', 'fixed']
+    stackable:
+      type: boolean
+      title: 'Stackable'
+      description: 'Stacks the element below the other active sticky elements (data-bs-stackable). Overrides the value derived from variant.'
+    sticky_class:
+      type: string
+      title: 'Sticky class'
+      description: 'Extra class added while the element is sticky (data-bs-sticky-class-name), e.g. is-sticky for the header.'
+    padding_top:
+      type: integer
+      title: 'Top offset'
+      description: 'Distance in pixels from the top of the viewport while sticky (data-bs-padding-top). Ignored by the plugin when stackable.'
+      minimum: 0
+    target:
+      type: string
+      title: 'Trigger'
+      description: 'CSS selector of a descendant of the sticky element: the element sticks when this trigger reaches the top (data-bs-target). Defaults to the element itself.'
+    target_mobile:
+      type: string
+      title: 'Mobile trigger'
+      description: 'Like target, on mobile viewports (data-bs-target-mobile). Defaults to target.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root element.'
+slots:
+  content:
+    title: 'Content'
+    description: 'Content that sticks.'

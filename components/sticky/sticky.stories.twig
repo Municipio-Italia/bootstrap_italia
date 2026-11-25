@@ -1,0 +1,49 @@
+{% stories sticky with { title: 'Bootstrap Italia/Components/Sticky' } %}
+
+  {% story default with { name: '1. Base' } %}
+    {% set content %}
+      <div class="container"><div class="row"><div class="col-12"><div class="it-header-slim-wrapper-content">
+        <a class="d-block navbar-brand" href="#">Elemento Sticky</a>
+      </div></div></div></div>
+    {% endset %}
+    {% include 'bootstrap_italia:sticky' with {
+      content: content,
+      attributes: create_attribute({ class: ['it-header-slim-wrapper'], id: 'sticky-base' }),
+    } only %}
+    <p class="py-5">Scorrere la pagina: la barra resta in cima al viewport finché il suo contenitore è visibile.</p>
+  {% endstory %}
+
+  {% story stackable with { name: '2. Impilabile (variante)' } %}
+    {% set content %}
+      <div class="container"><div class="it-header-slim-wrapper-content">
+        <a class="d-block navbar-brand" href="#">Elemento Sticky impilabile</a>
+      </div></div>
+    {% endset %}
+    {% include 'bootstrap_italia:sticky' with {
+      variant: 'stackable',
+      content: content,
+      attributes: create_attribute({ class: ['it-header-slim-wrapper', 'bg-primary'], id: 'sticky-stack' }),
+    } only %}
+    <p class="py-5">Quando diventa sticky si colloca sotto gli altri elementi sticky attivi.</p>
+  {% endstory %}
+
+  {% story fixed with { name: '3. Position fixed, trigger e classe' } %}
+    {% set content %}
+      <div class="container py-2">
+        <p class="mb-2">Intestazione: resta nel flusso.</p>
+        <div id="sticky-trigger" class="bg-light p-2">Trigger: quando arriva in cima l'elemento diventa fixed e riceve la classe <code>is-sticky</code>.</div>
+      </div>
+    {% endset %}
+    {% include 'bootstrap_italia:sticky' with {
+      variant: 'fixed',
+      target: '#sticky-trigger',
+      sticky_class: 'is-sticky',
+      content: content,
+      attributes: create_attribute({ class: ['it-header-slim-wrapper'], id: 'sticky-fixed' }),
+    } only %}
+    {% for i in 1..12 %}
+      <p>Mauris placerat commodo tincidunt. Mauris finibus hendrerit molestie. Vestibulum gravida, lectus sed semper fringilla, libero felis vehicula quam, at efficitur nisl justo mattis orci.</p>
+    {% endfor %}
+  {% endstory %}
+
+{% endstories %}

@@ -1,0 +1,99 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Sticky component.
+ *
+ * Wrapper whose content sticks to the top of the viewport while the page
+ * scrolls. Behaviour comes from the library Sticky plugin
+ * (`data-bs-toggle="sticky"`, no component JS): the plugin creates its
+ * instances on the first document scroll, so elements added later (AJAX,
+ * BigPipe) are picked up as well. While sticky the element gets
+ * `bs-is-sticky` (or `bs-is-fixed` inside a `bs-it-sticky-wrapper`
+ * placeholder) and an inline `top`; `on.bs.sticky` / `off.bs.sticky` are
+ * triggered on the element. With `position: sticky` the element sticks only
+ * while its parent is visible (CSS sticky positioning); use `fixed` when it
+ * must stay on screen past its parent.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/sticky/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant       (string): Optional SDC variant `{fixed|stackable}` or
+ *                             `fixed__stackable` deriving `position` and
+ *                             `stackable`.
+ *   - tag           (string): `div` (default), `header`, `nav`, `aside`.
+ *   - position      (string): `sticky` (default) or `fixed`.
+ *   - stackable     (boolean): Stack below other active sticky elements.
+ *   - sticky_class  (string): Extra class while sticky.
+ *   - padding_top   (integer): Top offset in pixels while sticky.
+ *   - target        (string): Selector of a descendant that triggers the
+ *                             sticky state (the plugin searches inside the
+ *                             element only).
+ *   - target_mobile (string): Trigger on mobile viewports.
+ *   - attributes    (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots:
+ *   - content: Content that sticks.
+ *
+ * Accessibility:
+ *   - a sticky element must not cover the content or the focused element
+ *     (WCAG 2.4.11): keep it short, especially on small viewports, and when
+ *     it covers the top of the page set a matching `scroll-padding-top` on
+ *     the page so anchors and focus are not hidden below it;
+ *   - stickiness does not change the reading or focus order: the content
+ *     stays where it is in the DOM;
+ *   - choose `tag` by meaning: a landmark (`header`, `nav`, `aside`) needs
+ *     its own accessible name when the page has more than one of the same
+ *     kind (`aria-label` in `attributes`).
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:sticky' with {
+ *     tag: 'header',
+ *     target: '.it-header-navbar-wrapper',
+ *     sticky_class: 'is-sticky',
+ *     content: header,
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_position = 'fixed' in _variant_parts ? 'fixed' : 'sticky' %}
+  {% set _variant_stackable = 'stackable' in _variant_parts %}
+
+  {% set _tag = tag|default('div') %}
+  {% set _position = position|default(_variant_position) %}
+  {% set _stackable = stackable ?? _variant_stackable %}
+  {% set _sticky_class = sticky_class|default('') %}
+  {% set _padding_top = padding_top|default(0) %}
+  {% set _target = target|default('') %}
+  {% set _target_mobile = target_mobile|default('') %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes.setAttribute('data-bs-toggle', 'sticky') %}
+  {% if _position == 'fixed' %}
+    {% set _attributes = _attributes.setAttribute('data-bs-position-type', 'fixed') %}
+  {% endif %}
+  {% if _stackable %}
+    {% set _attributes = _attributes.setAttribute('data-bs-stackable', 'true') %}
+  {% endif %}
+  {% if _sticky_class is not empty %}
+    {% set _attributes = _attributes.setAttribute('data-bs-sticky-class-name', _sticky_class) %}
+  {% endif %}
+  {% if _padding_top > 0 %}
+    {% set _attributes = _attributes.setAttribute('data-bs-padding-top', _padding_top) %}
+  {% endif %}
+  {% if _target is not empty %}
+    {% set _attributes = _attributes.setAttribute('data-bs-target', _target) %}
+  {% endif %}
+  {% if _target_mobile is not empty %}
+    {% set _attributes = _attributes.setAttribute('data-bs-target-mobile', _target_mobile) %}
+  {% endif %}
+
+  {# Component #}
+  <{{ _tag }}{{ _attributes }}>{{ content }}</{{ _tag }}>
+{% endapply %}
