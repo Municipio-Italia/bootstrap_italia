@@ -1,0 +1,87 @@
+{% stories modal with { title: 'Bootstrap Italia/Components/Modal' } %}
+
+  {% story default with { name: '1. Base con trigger, chiusura e pulsanti' } %}
+    {% set body %}<p id="md-base-desc">Questo è un messaggio di notifica.</p><p><a href="#" id="md-base-link">Link nel corpo</a></p>{% endset %}
+    {% include 'bootstrap_italia:modal' with {
+      id: 'md-base',
+      title: 'Titolo modale',
+      described_by: 'md-base-desc',
+      content: body,
+      actions: [
+        { label: 'Annulla', outline: true, dismiss: true, attributes: { id: 'md-base-annulla' } },
+        { label: 'Conferma', attributes: { id: 'md-base-conferma' } },
+      ],
+      trigger: { label: 'Lancia la demo della modale', attributes: { id: 'md-base-trigger' } },
+    } only %}
+  {% endstory %}
+
+  {% story alert with { name: '2. Con icona (alert), centrata, sfondo statico' } %}
+    {% set body %}<p>La pratica è stata inviata.</p>{% endset %}
+    {% include 'bootstrap_italia:modal' with {
+      id: 'md-alert',
+      variant: 'alert__centered',
+      title: 'Operazione completata',
+      icon: { name: 'it-info-circle', decorative: true },
+      close_button: false,
+      static_backdrop: true,
+      content: body,
+      actions: [ { label: 'Chiudi modale', dismiss: true, attributes: { id: 'md-alert-chiudi' } } ],
+      trigger: { label: 'Apri modale con icona', attributes: { id: 'md-alert-trigger' } },
+    } only %}
+  {% endstory %}
+
+  {% story popconfirm with { name: '3. Popconfirm senza titolo (aria-label)' } %}
+    {% set body %}<p>Eliminare il documento?</p>{% endset %}
+    {% include 'bootstrap_italia:modal' with {
+      id: 'md-pop',
+      variant: 'popconfirm',
+      label: 'Conferma eliminazione',
+      close_button: false,
+      content: body,
+      actions: [
+        { label: 'Conferma' },
+        { label: 'Annulla', color: 'secondary', outline: true, dismiss: true },
+      ],
+      trigger: { label: 'Elimina', color: 'danger', attributes: { id: 'md-pop-trigger' } },
+    } only %}
+  {% endstory %}
+
+  {% story link_list with { name: '4. Lista di link' } %}
+    {% set links %}<div class="link-list-wrapper"><ul class="link-list" role="list"><li><a class="list-item" href="#"><span>Link lista 1</span></a></li><li><a class="list-item" href="#"><span>Link lista 2</span></a></li></ul></div>{% endset %}
+    {% include 'bootstrap_italia:modal' with {
+      id: 'md-links',
+      variant: 'link_list',
+      title: 'Scegli una opzione',
+      content: links,
+      trigger: { label: 'Apri lista di link', outline: true },
+    } only %}
+  {% endstory %}
+
+  {% story scrollable with { name: '5. Pannello a destra, corpo scorrevole, ombra footer, lg' } %}
+    {% set long %}{% for i in 1..30 %}<p>Paragrafo {{ i }} di contenuto lungo.</p>{% endfor %}{% endset %}
+    {% include 'bootstrap_italia:modal' with {
+      id: 'md-right',
+      variant: 'right',
+      size: 'lg',
+      title: 'Pannello laterale',
+      footer_shadow: true,
+      content: long,
+      actions: [ { label: 'Chiudi modale', dismiss: true } ],
+      trigger: { label: 'Apri pannello a destra', attributes: { id: 'md-right-trigger' } },
+    } only %}
+  {% endstory %}
+
+  {% story empty_wins with { name: '6. Valore vuoto esplicito: variant centered + position vuota, senza fade' } %}
+    {% set body %}<p>position vuota prevale sulla variante.</p>{% endset %}
+    {% include 'bootstrap_italia:modal' with {
+      id: 'md-empty',
+      variant: 'centered__sm',
+      position: '',
+      fade: false,
+      title: 'Non centrata',
+      content: body,
+      trigger: { label: 'Apri modale senza fade', attributes: { id: 'md-empty-trigger' } },
+    } only %}
+  {% endstory %}
+
+{% endstories %}

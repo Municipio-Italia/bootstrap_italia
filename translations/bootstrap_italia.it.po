@@ -57,3 +57,7 @@ msgstr "(link esterno)"
 msgctxt "Bootstrap Italia hero"
 msgid "Featured"
 msgstr "In evidenza"
+
+msgctxt "Bootstrap Italia modal"
+msgid "Close modal window"
+msgstr "Chiudi finestra modale"

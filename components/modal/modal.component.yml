@@ -1,0 +1,152 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Modal
+status: experimental
+description: 'AGID modal dialog (.modal > .modal-dialog > .modal-content) with header title, optional icon, close button, body slot and footer buttons. Optional trigger button. Opening, focus trap, ESC and focus return come from the library Modal plugin (delegated on document).'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/modale/"
+variants:
+  sm:
+    title: 'Small'
+    description: 'Small dialog (.modal-sm).'
+  lg:
+    title: 'Large'
+    description: 'Large dialog (.modal-lg).'
+  xl:
+    title: 'Extra large'
+    description: 'Extra large dialog (.modal-xl).'
+  centered:
+    title: 'Vertically centered'
+    description: 'Dialog centered in the viewport (.modal-dialog-centered).'
+  left:
+    title: 'Left panel'
+    description: 'Full-height panel on the left (.modal-dialog-left, implies scrollable).'
+  right:
+    title: 'Right panel'
+    description: 'Full-height panel on the right (.modal-dialog-right, implies scrollable).'
+  scrollable:
+    title: 'Scrollable body'
+    description: 'Header and footer fixed, body scrolls (.it-dialog-scrollable).'
+  alert:
+    title: 'Alert'
+    description: 'Icon modal (.alert-modal); give an `icon`.'
+  popconfirm:
+    title: 'Popconfirm'
+    description: 'Compact confirmation (.popconfirm-modal), extra-small footer buttons.'
+  link_list:
+    title: 'Link list'
+    description: 'Dialog holding a link list (.it-dialog-link-list); put the list in `content`.'
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'Modal id'
+      description: 'Id of the `.modal` element, target of the triggers (`data-bs-target="#id"`). Generated when empty; pass it when the trigger lives outside the component.'
+    title:
+      type: string
+      title: 'Title'
+      description: 'Dialog title (`.modal-title`), referenced by `aria-labelledby`.'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: '1-6, default 2 (AGID).'
+      minimum: 1
+      maximum: 6
+    label:
+      type: string
+      title: 'Accessible name'
+      description: 'aria-label of the dialog when there is no `title` (AGID). Ignored when `title` is set.'
+    icon:
+      type: object
+      title: 'Header icon'
+      description: 'Props of `bootstrap_italia:icon` shown before the title (AGID alert modal). Give a `label` or mark it `decorative` when the title already conveys the meaning.'
+    close_button:
+      type: boolean
+      title: 'Close button'
+      description: 'Header close button (.btn-close). Default true; false when the title is absent and actions close the dialog.'
+    close_label:
+      type: string
+      title: 'Close button label'
+      description: 'aria-label of the close button. Default "Close modal window" (translated as "Chiudi finestra modale").'
+    size:
+      type: string
+      title: 'Size'
+      enum: ['', sm, lg, xl]
+    position:
+      type: string
+      title: 'Position'
+      description: 'Empty = top; `centered`; `left`/`right` = full-height side panel (adds .it-dialog-scrollable, required by the library CSS).'
+      enum: ['', centered, left, right]
+    scrollable:
+      type: boolean
+      title: 'Scrollable body'
+    type:
+      type: string
+      title: 'Type'
+      description: 'AGID dialog type: `alert` (.alert-modal), `popconfirm` (.popconfirm-modal, xs buttons), `link_list` (.it-dialog-link-list).'
+      enum: ['', alert, popconfirm, link_list]
+    fade:
+      type: boolean
+      title: 'Fade'
+      description: 'Animated opening (.fade). Default true.'
+    static_backdrop:
+      type: boolean
+      title: 'Static backdrop'
+      description: 'Clicking the backdrop does not close the dialog (data-bs-backdrop="static"). ESC still closes it.'
+    footer_shadow:
+      type: boolean
+      title: 'Footer shadow'
+      description: 'Shadow above the footer for long content (.modal-footer-shadow).'
+    described_by:
+      type: string
+      title: 'Described by'
+      description: 'Id of an element of the body that describes the dialog (aria-describedby). Optional.'
+    actions:
+      type: array
+      title: 'Footer buttons'
+      description: 'Buttons of `.modal-footer`, in DOM order. `dismiss: true` closes the dialog (data-bs-dismiss="modal").'
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+          color:
+            type: string
+            description: 'Default primary.'
+          outline:
+            type: boolean
+          dismiss:
+            type: boolean
+          url:
+            type: string
+          attributes:
+            type: object
+            description: 'Plain attribute map.'
+        required:
+          - label
+    trigger:
+      type: object
+      title: 'Trigger button'
+      description: 'Props of `bootstrap_italia:button` rendered before the dialog with `data-bs-toggle="modal"` and `data-bs-target`. Omit it when the trigger is elsewhere.'
+      properties:
+        label:
+          type: string
+        color:
+          type: string
+        outline:
+          type: boolean
+        size:
+          type: string
+        attributes:
+          type: object
+          description: 'Plain attribute map.'
+      required:
+        - label
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes of the `.modal` element.'
+slots:
+  content:
+    title: 'Body'
+    description: 'Content of `.modal-body`.'

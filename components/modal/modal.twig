@@ -1,0 +1,194 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Modal component.
+ *
+ * `div.modal[role=dialog] > div.modal-dialog[role=document] > div.modal-content`
+ * with `.modal-header` (optional icon, `.modal-title`, `.btn-close`),
+ * `.modal-body` (slot `content`) and `.modal-footer` (buttons composed with
+ * `bootstrap_italia:button`). An optional trigger button is rendered before
+ * the dialog. Opening, closing, focus trap, ESC and focus return come from
+ * the library Modal plugin, delegated on `document`: dialogs loaded via AJAX
+ * work without extra JS.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/modale/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - variant         (string): Optional SDC variant, tokens joined by `__`:
+ *                               size `sm`, `lg`, `xl`; position `centered`,
+ *                               `left`, `right`; `scrollable`; type
+ *                               `alert`, `popconfirm`, `link_list`.
+ *   - id              (string): Dialog id, generated when empty.
+ *   - title           (string): Title, referenced by aria-labelledby.
+ *   - heading_level   (integer): Title level, default 2.
+ *   - label           (string): aria-label when there is no title.
+ *   - icon            (object): bootstrap_italia:icon props before the title.
+ *   - close_button    (boolean): Header close button, default true.
+ *   - close_label     (string): Close button aria-label, default
+ *                               "Close modal window" (translated).
+ *   - size            (string): `sm`, `lg`, `xl` or empty.
+ *   - position        (string): `centered`, `left`, `right` or empty.
+ *   - scrollable      (boolean): Body scrolls, header/footer fixed.
+ *   - type            (string): `alert`, `popconfirm`, `link_list` or empty.
+ *   - fade            (boolean): Animated, default true.
+ *   - static_backdrop (boolean): Backdrop click does not close.
+ *   - footer_shadow   (boolean): Shadow above the footer.
+ *   - described_by    (string): Id for aria-describedby.
+ *   - actions         (array): Footer buttons { label, color, outline,
+ *                               dismiss, url, attributes }.
+ *   - trigger         (object): Trigger bootstrap_italia:button props.
+ *   - attributes      (Drupal\Core\Template\Attribute): `.modal` attributes.
+ *
+ * Slots:
+ *   - content: Body of the dialog.
+ *
+ * Accessibility:
+ *   - `role="dialog"` with `aria-labelledby` pointing to the title, or
+ *     `aria-label` (prop `label`) when there is no title; `role="document"`
+ *     on `.modal-dialog`; `tabindex="-1"` so the plugin can focus the dialog;
+ *   - the plugin adds `aria-modal="true"` when open, traps Tab inside the
+ *     dialog, closes it with ESC (also with a static backdrop) and gives
+ *     focus back to the trigger when closed;
+ *   - the close button has an `aria-label`; its icon is decorative;
+ *   - HTML `autofocus` has no effect: move focus on `shown.bs.modal` (AGID);
+ *   - triggers are `<button>` elements, keyboard reachable.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:modal' with {
+ *     id: 'conferma',
+ *     title: 'Confermi l’invio?',
+ *     content: '<p>La domanda non sarà più modificabile.</p>',
+ *     actions: [
+ *       { label: 'Annulla', outline: true, dismiss: true },
+ *       { label: 'Conferma' },
+ *     ],
+ *     trigger: { label: 'Invia la domanda' },
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_parts = _variant ? _variant|split('__') : [] %}
+  {% set _variant_size = _variant_parts|filter(p => p in ['sm', 'lg', 'xl'])|first|default('') %}
+  {% set _variant_position = _variant_parts|filter(p => p in ['centered', 'left', 'right'])|first|default('') %}
+  {% set _variant_type = _variant_parts|filter(p => p in ['alert', 'popconfirm', 'link_list'])|first|default('') %}
+
+  {% set _id = id|default('') ?: 'modal'|clean_unique_id %}
+  {% set _title = title|default('') %}
+  {% set _title_id = _id ~ '-title' %}
+  {% set _heading_tag = 'h' ~ heading_level|default(2) %}
+  {% set _label = label|default('') %}
+  {% set _icon = icon|default({}) %}
+  {% set _close_button = close_button ?? true %}
+  {% set _close_label = close_label|default('Close modal window'|t({}, {'context': 'Bootstrap Italia modal'})) %}
+  {% set _size = size ?? _variant_size %}
+  {% set _position = position ?? _variant_position %}
+  {% set _scrollable = scrollable ?? ('scrollable' in _variant_parts) %}
+  {% set _type = type ?? _variant_type %}
+  {% set _fade = fade ?? true %}
+  {% set _static_backdrop = static_backdrop ?? false %}
+  {% set _footer_shadow = footer_shadow ?? false %}
+  {% set _described_by = described_by|default('') %}
+  {% set _actions = actions|default([]) %}
+  {% set _trigger = trigger|default({}) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _type_class = {alert: 'alert-modal', popconfirm: 'popconfirm-modal', link_list: 'it-dialog-link-list'}[_type]|default('') %}
+  {% set _attributes = _attributes
+    .setAttribute('class', [
+      'modal',
+      _fade ? 'fade',
+      _scrollable or _position in ['left', 'right'] ? 'it-dialog-scrollable',
+      _type_class,
+    ]|filter(c => c)|merge(_attributes.class|default([])))
+    .setAttribute('id', _id)
+    .setAttribute('tabindex', '-1')
+    .setAttribute('role', 'dialog')
+  %}
+  {% if _title is not empty %}
+    {% set _attributes = _attributes.setAttribute('aria-labelledby', _title_id) %}
+  {% elseif _label is not empty %}
+    {% set _attributes = _attributes.setAttribute('aria-label', _label) %}
+  {% endif %}
+  {% if _described_by is not empty %}
+    {% set _attributes = _attributes.setAttribute('aria-describedby', _described_by) %}
+  {% endif %}
+  {% if _static_backdrop %}
+    {% set _attributes = _attributes.setAttribute('data-bs-backdrop', 'static') %}
+  {% endif %}
+
+  {% set _dialog_classes = [
+    'modal-dialog',
+    _size ? 'modal-' ~ _size,
+    _position ? 'modal-dialog-' ~ _position,
+  ]|filter(c => c) %}
+  {% set _button_size = _type == 'popconfirm' ? 'xs' : 'sm' %}
+  {% set _has_header = _title is not empty or _close_button or _icon is not empty %}
+
+  {# Component #}
+  {% if _trigger is not empty %}
+    {% include 'bootstrap_italia:button' with _trigger|merge({
+      color: _trigger.color|default('primary'),
+      attributes: create_attribute(_trigger.attributes|default({})|merge({
+        'data-bs-toggle': 'modal',
+        'data-bs-target': '#' ~ _id,
+      })),
+    }) only %}
+  {% endif %}
+  <div{{ _attributes }}>
+    <div class="{{ _dialog_classes|join(' ') }}" role="document">
+      <div class="modal-content">
+        {% if _has_header %}
+          <div class="modal-header">
+            {% if _icon is not empty %}
+              {% include 'bootstrap_italia:icon' with _icon|merge({
+                attributes: create_attribute(_icon.attributes|default({})),
+              }) only %}
+            {% endif %}
+            {% if _title is not empty %}
+              <{{ _heading_tag }} class="modal-title" id="{{ _title_id }}">{{- _title -}}</{{ _heading_tag }}>
+            {% endif %}
+            {% if _close_button %}
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _close_label }}">
+                {% include 'bootstrap_italia:icon' with {
+                  name: 'it-close',
+                  size: 'lg',
+                  decorative: true,
+                  attributes: create_attribute(),
+                } only %}
+              </button>
+            {% endif %}
+          </div>
+        {% endif %}
+        {% if content is not empty %}
+          <div class="modal-body">
+            {{ content }}
+          </div>
+        {% endif %}
+        {% if _actions is not empty %}
+          <div class="{{ ['modal-footer', _footer_shadow ? 'modal-footer-shadow']|filter(c => c)|join(' ') }}">
+            {% for _action in _actions %}
+              {% set _action_attributes = _action.attributes|default({}) %}
+              {% if _action.dismiss|default(false) %}
+                {% set _action_attributes = _action_attributes|merge({'data-bs-dismiss': 'modal'}) %}
+              {% endif %}
+              {% include 'bootstrap_italia:button' with {
+                label: _action.label,
+                url: _action.url|default(''),
+                color: _action.color|default('primary'),
+                outline: _action.outline|default(false),
+                size: _button_size,
+                attributes: create_attribute(_action_attributes),
+              } only %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endapply %}
