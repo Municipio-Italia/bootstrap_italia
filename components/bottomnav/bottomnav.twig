@@ -1,0 +1,116 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Bottom navigation component.
+ *
+ * App-like navigation bar fixed to the bottom of the viewport:
+ * `nav.bottom-nav > ul > li > a(.active)` with icon, label and an optional
+ * numeric badge or alert dot. CSS only: the component has no JS.
+ *
+ * Pure presentation: it receives already-built items. Building them from
+ * Drupal menus or extra fields (icon, badge) belongs to the sub-theme or a
+ * module (docs/ripartizione-padre-figlio.md).
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/bottomnav/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - items      (array, required): Entries, in order:
+ *                  - label        (string, required): Visible text.
+ *                  - url          (string, required): Link href.
+ *                  - icon         (string, required): Sprite icon id
+ *                                 (e.g. `it-comment`).
+ *                  - active       (boolean): Current page (`.active` +
+ *                                 `aria-current="page"`).
+ *                  - badge        (string|integer): Counter shown on the icon
+ *                                 (`bottom-nav-badge`).
+ *                  - alert        (boolean): Dot shown on the icon
+ *                                 (`bottom-nav-alert`); ignored with `badge`.
+ *                  - label_suffix (string): Visually hidden text appended to
+ *                                 the label, printed as is (include the
+ *                                 leading space): it explains the badge or the
+ *                                 alert, e.g. " da leggere".
+ *                  - attributes   (object): Plain map of `<a>` attributes.
+ *   - aria_label (string): Accessible name of the `<nav>` landmark. Default
+ *                          "Bottom navigation" (context "Bootstrap Italia
+ *                          bottom navigation landmark", Italian "Navigazione
+ *                          inferiore").
+ *   - attributes (Drupal\Core\Template\Attribute): `<nav>` attributes.
+ *
+ * Layout: the library CSS makes `.bottom-nav` `position: fixed` at the bottom
+ * of the viewport on every breakpoint (96px high). Showing it only on small
+ * screens (e.g. `d-lg-none` via `attributes`) and reserving space under the
+ * page content are layout choices of the sub-theme.
+ *
+ * Accessibility:
+ *   - the icons are decorative: the label names the destination;
+ *   - the badge number is read before the label: use `label_suffix` to say
+ *     what it counts; the alert dot has no text, so `label_suffix` is the
+ *     only way to announce it.
+ *
+ * AGID deviations:
+ *   - the `<nav>` has an accessible name (AGID has none), so it is
+ *     distinguishable from the other navigation landmarks of the page;
+ *   - `aria-current="page"` on the active link: AGID marks it only with
+ *     `.active`, not exposed to assistive technologies;
+ *   - icons are decorative (`aria-hidden`): AGID prints `svg.icon` without
+ *     any accessibility attribute;
+ *   - AGID writes the hidden text right after the label with no space
+ *     ("Messaggida leggere" for screen readers): here `label_suffix` is
+ *     printed as passed, so the caller adds the space.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:bottomnav' with {
+ *     items: [
+ *       { label: 'Messaggi', url: '/messaggi', icon: 'it-comment', badge: 3, label_suffix: ' da leggere' },
+ *       { label: 'Documenti', url: '/documenti', icon: 'it-file', active: true },
+ *     ],
+ *     attributes: create_attribute({ class: ['d-lg-none'] }),
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _items = items|default([]) %}
+  {% set _aria_label = aria_label|default('Bottom navigation'|t({}, {'context': 'Bootstrap Italia bottom navigation landmark'})) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {% set _attributes = _attributes
+    .setAttribute('class', ['bottom-nav']|merge(_attributes.class|default([])))
+    .setAttribute('aria-label', _aria_label) %}
+
+  {# Component #}
+  <nav{{ _attributes }}>
+    <ul>
+      {% for _item in _items %}
+        {% set _active = _item.active ?? false %}
+        {% set _badge = _item.badge ?? '' %}
+        {% set _alert = (_item.alert ?? false) and _badge is same as('') %}
+        {% set _link_attributes = create_attribute(_item.attributes|default({}))
+          .setAttribute('href', _item.url) %}
+        {% if _active %}
+          {% set _link_attributes = _link_attributes
+            .addClass('active')
+            .setAttribute('aria-current', 'page') %}
+        {% endif %}
+        <li>
+          <a{{ _link_attributes }}>
+            {% if _badge is not same as('') or _alert %}
+              <div class="badge-wrapper">
+                {% if _alert %}
+                  <span class="bottom-nav-alert"></span>
+                {% else %}
+                  <span class="bottom-nav-badge">{{ _badge }}</span>
+                {% endif %}
+              </div>
+            {% endif %}
+            {% include 'bootstrap_italia:icon' with { name: _item.icon, decorative: true } only %}
+            <span class="bottom-nav-label">{{ _item.label }}{% if _item.label_suffix is not empty %}<span class="visually-hidden">{{ _item.label_suffix }}</span>{% endif %}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endapply %}

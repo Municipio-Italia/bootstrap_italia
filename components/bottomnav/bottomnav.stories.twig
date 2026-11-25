@@ -1,0 +1,62 @@
+{% stories bottomnav with { title: 'Bootstrap Italia/Components/Bottom navigation' } %}
+  {# `.bottom-nav` is position: fixed. The story-only wrapper with a transform
+     becomes its containing block, so every example stays in its own box. #}
+
+  {% story base with { name: '1. Base con tre voci, la prima attiva' } %}
+    <div class="position-relative border" style="height: 120px; transform: translateZ(0);">
+      {% include 'bootstrap_italia:bottomnav' with {
+        aria_label: 'Navigazione inferiore: esempio base',
+        items: [
+          { label: 'Messaggi', url: '#bn-messaggi', icon: 'it-comment', active: true },
+          { label: 'Immagini', url: '#bn-immagini', icon: 'it-camera' },
+          { label: 'Documenti', url: '#bn-documenti', icon: 'it-file' },
+        ],
+      } only %}
+    </div>
+  {% endstory %}
+
+  {% story quattro with { name: '2. Quattro voci' } %}
+    <div class="position-relative border" style="height: 120px; transform: translateZ(0);">
+      {% include 'bootstrap_italia:bottomnav' with {
+        aria_label: 'Navigazione inferiore: quattro voci',
+        items: [
+          { label: 'Messaggi', url: '#bn-messaggi', icon: 'it-comment', active: true },
+          { label: 'Immagini', url: '#bn-immagini', icon: 'it-camera' },
+          { label: 'Documenti', url: '#bn-documenti', icon: 'it-file' },
+          { label: 'Preferiti', url: '#bn-preferiti', icon: 'it-star-outline' },
+        ],
+      } only %}
+    </div>
+  {% endstory %}
+
+  {% story badge with { name: '3. Con badge numerico' } %}
+    <div class="position-relative border" style="height: 120px; transform: translateZ(0);">
+      {% include 'bootstrap_italia:bottomnav' with {
+        aria_label: 'Navigazione inferiore: badge',
+        items: [
+          { label: 'Messaggi', url: '#bn-messaggi', icon: 'it-comment', badge: 1, label_suffix: ' da leggere' },
+          { label: 'Immagini', url: '#bn-immagini', icon: 'it-camera', badge: 2, label_suffix: ' da visualizzare', active: true },
+          { label: 'Documenti', url: '#bn-documenti', icon: 'it-file', badge: '42', label_suffix: ' da esaminare' },
+          { label: 'Preferiti', url: '#bn-preferiti', icon: 'it-star-outline' },
+          { label: 'Preferenze', url: '#bn-preferenze', icon: 'it-settings' },
+        ],
+      } only %}
+    </div>
+  {% endstory %}
+
+  {% story alert with { name: '4. Con segnalazione (alert)' } %}
+    <div class="position-relative border" style="height: 120px; transform: translateZ(0);">
+      {% include 'bootstrap_italia:bottomnav' with {
+        aria_label: 'Navigazione inferiore: alert',
+        items: [
+          { label: 'Messaggi', url: '#bn-messaggi', icon: 'it-comment', alert: true, label_suffix: ' ci sono 42 nuovi messaggi da leggere', active: true },
+          { label: 'Immagini', url: '#bn-immagini', icon: 'it-camera' },
+          { label: 'Documenti', url: '#bn-documenti', icon: 'it-file', alert: true, label_suffix: ' ci sono 42 nuovi documenti da esaminare' },
+          { label: 'Preferiti', url: '#bn-preferiti', icon: 'it-star-outline' },
+          { label: 'Preferenze', url: '#bn-preferenze', icon: 'it-settings' },
+        ],
+      } only %}
+    </div>
+  {% endstory %}
+
+{% endstories %}

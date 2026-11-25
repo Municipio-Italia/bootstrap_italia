@@ -211,3 +211,7 @@ msgstr "Salva"
 msgctxt "Bootstrap Italia timeline"
 msgid "Today"
 msgstr "Oggi"
+
+msgctxt "Bootstrap Italia bottom navigation landmark"
+msgid "Bottom navigation"
+msgstr "Navigazione inferiore"

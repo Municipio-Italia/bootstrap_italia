@@ -1,0 +1,55 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Bottom navigation
+status: experimental
+description: 'AGID bottom navigation (`nav.bottom-nav`): bar fixed to the bottom of the viewport with icon, label and optional badge or alert per entry. Presentation only: the caller builds the entries (menus, extra fields). CSS only, no JS.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/bottomnav/"
+props:
+  type: object
+  required: [items]
+  properties:
+    items:
+      type: array
+      title: 'Items'
+      description: 'Entries of the bar, in order.'
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+            title: 'Label'
+          url:
+            type: string
+            title: 'URL'
+          icon:
+            type: string
+            title: 'Icon'
+            description: 'Sprite icon id (e.g. it-comment), decorative.'
+          active:
+            type: boolean
+            title: 'Active'
+            description: 'Current page (`.active` + `aria-current="page"`).'
+          badge:
+            type: [string, integer]
+            title: 'Badge'
+            description: 'Counter shown on the icon (`bottom-nav-badge`).'
+          alert:
+            type: boolean
+            title: 'Alert'
+            description: 'Dot shown on the icon (`bottom-nav-alert`); ignored when badge is set.'
+          label_suffix:
+            type: string
+            title: 'Hidden label suffix'
+            description: 'Visually hidden text appended to the label as is (include the leading space); explains the badge or the alert.'
+          attributes:
+            type: object
+            title: 'HTML attributes (plain map) of the link'
+        required: [label, url, icon]
+    aria_label:
+      type: string
+      title: 'Landmark label'
+      description: 'Accessible name of the nav. Default: "Bottom navigation" (Italian "Navigazione inferiore").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `<nav>`.'
