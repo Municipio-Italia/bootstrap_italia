@@ -17,6 +17,12 @@ props:
       type: string
       title: 'Heading'
       description: 'Text shown in the accordion button / header.'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: 'Level of the heading wrapping the toggle button (h2 to h6). Pick the level that fits the document outline; use 3 for nested accordions.'
+      enum: [2, 3, 4, 5, 6]
+      default: 2
     expanded:
       type: boolean
       title: 'Expanded'

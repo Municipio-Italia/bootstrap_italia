@@ -9,8 +9,9 @@
  * Last revision: v3.0.0-alpha.8
  *
  * Accessibility contract:
- *   - The heading is hardcoded as `<h2>`. Adjust via theme preprocess if a
- *     different heading level is needed.
+ *   - The header is a heading of level `heading_level` (default 2). Choose
+ *     the level that fits the document outline: e.g. 3 for an accordion
+ *     nested inside another accordion item or under an `h2` section.
  *   - `aria-expanded` and `aria-controls` are wired automatically from `id`.
  *   - The collapse panel carries `role="region"` + `aria-labelledby` pointing
  *     to the button.
@@ -27,6 +28,9 @@
  *                                                            panels open independently.
  *   - heading    (string, required):                         Text shown in the accordion
  *                                                            button / header.
+ *   - heading_level (integer, optional):                     Heading level of the
+ *                                                            `.accordion-header`,
+ *                                                            2 to 6. Defaults to 2.
  *   - expanded   (boolean, optional):                        When `true`, the panel
  *                                                            starts open. Adds `.show`
  *                                                            and sets
@@ -53,6 +57,7 @@
   {# Defaults #}
   {% set _expanded = expanded ?? false %}
   {% set _parent_id = parent_id|default('') %}
+  {% set _heading_tag = 'h' ~ (heading_level in [2, 3, 4, 5, 6] ? heading_level : 2) %}
   {% set _attributes = attributes|default(create_attribute()) %}
 
   {# Configuration #}
@@ -63,7 +68,7 @@
 
   {# Component #}
   <div{{ _attributes }}>
-    <h2 class="accordion-header" id="{{ id }}-heading">
+    <{{ _heading_tag }} class="accordion-header" id="{{ id }}-heading">
       <button
         class="accordion-button{{ not _expanded ? ' collapsed' }}"
         type="button"
@@ -74,7 +79,7 @@
       >
         {{ heading }}
       </button>
-    </h2>
+    </{{ _heading_tag }}>
     <div
       id="{{ id }}"
       class="accordion-collapse collapse{{ _expanded ? ' show' }}"
