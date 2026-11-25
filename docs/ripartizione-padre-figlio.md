@@ -1,0 +1,119 @@
+# Ripartizione padre/figlio
+
+Decisione architetturale del maintainer. È la fonte unica per stabilire se un
+elemento va nel tema padre `bootstrap_italia` o in un sottotema o modulo.
+Le decisioni future si prendono applicando questa regola, senza ridiscuterla.
+
+## Premessa
+
+Il tema padre non serve solo ai comuni: serve a **tutti i siti della PA
+italiana**, anche molto diversi tra loro (ministeri, regioni, ASL, scuole,
+università, enti strumentali, comuni). Municipio3 è soltanto uno dei sottotemi.
+
+## Regola
+
+- **Padre**: l'implementazione Drupal del design system Bootstrap Italia/AGID.
+- **Figlio** (o modulo): l'istanza di un ente.
+
+**Domanda-test**, da applicare a ogni elemento senza eccezioni:
+
+> Lo riuso tale e quale in un sito di un ente completamente diverso?
+
+- Sì → padre.
+- Dipende dalla struttura o dalla policy di un ente → figlio o modulo.
+
+**Corollario**
+
+- Quello che mappa 1:1 su un componente del design system è universale per
+  definizione, perché il design system è unico per tutta la PA → padre.
+- Quello che è *composizione* (quali menu, quali regioni, quali blocchi, quale
+  policy) è dell'ente → figlio o modulo.
+
+## Tabella di ripartizione
+
+| Elemento | Padre | Figlio o modulo |
+|---|---|---|
+| SDC del design system (fedeli ad AGID, con slot e dati in ingresso documentati) | sì | — |
+| Header slim, header center, header navbar, megamenu, bottomnav | componenti di presentazione | quali menu e blocchi ci finiscono |
+| Footer | componente | contenuto, link e `data-element` del modello di sito (es. modello Comuni) |
+| Dati di megamenu e bottomnav (colonne, titoli, immagine, CTA, icona per voce) | dati in ingresso del componente documentati | campi aggiuntivi sulle voci di menu e il modulo che li fornisce |
+| Template generici del core: form (`input`, `select`, `fieldset`, `form-element`…) | sì | override solo per esigenze dell'ente |
+| `menu.html.twig` generico (stile del design system, nessun nome di menu) | sì | `menu--<nome>.html.twig` legati ai menu del sito |
+| Regioni | **no** (vedi Decisioni) | sì |
+| Posizionamento dei blocchi, config dei blocchi | — | sì |
+| Librerie della libreria BI3 e behavior di inizializzazione (`js/plugins.js`, `js/fonts.js`) | sì | disattivazione o tuning con `libraries-override` / `hook_js_settings_alter()` |
+| Cookiebar, overlay di consenso, video player | componenti | policy di consenso: testi, servizi, memorizzazione, integrazione con la CMP |
+| Webform, Views, Paragraphs | — | moduli di integrazione opzionali (vedi AGENTS.md, "Areas to merge or consolidate" e "Areas to defer") |
+| Palette, logo, asset e CSS/JS di progetto | — | sì (AGENTS.md, "Thin base theme": il padre non li possiede) |
+
+## Esempi dal repo
+
+Stato al 26/11/2026.
+
+**Già nel padre, conformi alla regola**
+
+- `components/`: `accordion`, `alert`, `card`, `carousel`, `cookiebar`,
+  `dropdown`, `hero`, `modal`, `steppers`, `timeline`, `tooltip`… Ognuno mappa
+  1:1 su una pagina della documentazione AGID.
+- `js/plugins.js` + `bootstrap_italia.libraries.yml`: mappa generica plugin →
+  selettore (`VideoPlayer: '[data-bs-video]'`, `HeaderSticky`, `Tab`, …), che il
+  sottotema può modificare con `hook_js_settings_alter()`.
+- `bootstrap_italia.info.yml`: nessuna regione dichiarata.
+
+**Oggi nel figlio (`tema-municipio3`), da ripartire con questa regola**
+
+- SDC `header-slim`, `header-center`, `header-navbar`, `footer`, `search-modal`,
+  `back-to-top`: la parte di presentazione va nel padre. Esempio:
+  `header-navbar` ha già uno slot `menu` e nessun nome di menu, quindi è
+  presentazione pura.
+- `templates/navigation/menu--main.html.twig` e `menu--slim-top.html.twig`:
+  legati ai nomi dei menu del sito → restano nel figlio. Il padre fornisce
+  il `menu.html.twig` generico da cui derivano.
+- Regioni `header_slim_*`, `brand`, `header_center_*`, `header_nav`, `rating`…
+  in `municipio3.info.yml` → restano nel figlio.
+- `data-element` del footer (modello Comuni, valutazione AGID) → figlio.
+
+**Mancano nel padre** (da fare, non ancora implementati): `templates/` con
+`menu.html.twig` generico e template dei form del core; componenti `megamenu`
+e `bottomnav`; componente `video-player`.
+
+## Caso guida: video player
+
+Non è un blocco tecnico ma una **composizione**.
+
+- **Padre**: i pezzi.
+  - Componente `video-player` (`video[data-bs-video]`, `track` per sottotitoli e
+    capitoli, trascrizione) e componente di overlay di consenso
+    (`.acceptoverlay`) fedeli ad AGID.
+  - `VideoPlayer` nella mappa generica di `js/plugins.js` per il video nativo.
+- **Figlio o modulo**: come si legano i pezzi alla policy dell'ente.
+  - Quali servizi esterni sono ammessi (YouTube, Vimeo…) e i testi del consenso.
+  - Dove viene memorizzata la scelta (la libreria usa `localStorage` `bs-ck3`)
+    e se va integrata con la CMP del sito.
+  - Il codice di collegamento per elemento: overlay creato con `{service}`,
+    poi `setYouTubeVideo(url)`. Per questo `AcceptOverlay` non è registrato
+    nella mappa generica (vedi docblock di `js/plugins.js` e AGENTS.md,
+    "Library plugins and Drupal behaviors").
+
+**Cookiebar**, stessa logica: il componente `cookiebar` sta nel padre; il
+testo, la pagina delle preferenze, le categorie e l'eventuale CMP (la libreria
+prevede solo "Accetto") sono policy dell'ente.
+
+## Decisioni
+
+1. **Il padre non dichiara regioni** (scelta consapevole). Il padre non impone
+   struttura. Conseguenza: oggi `bootstrap_italia` è di fatto un **base theme**
+   e non si usa da solo come tema di un sito. Ogni sito usa un sottotema che
+   dichiara le proprie regioni.
+2. I componenti di header, footer, megamenu e bottomnav vanno nel padre come
+   **presentazione**. I dati che li riempiono (menu, campi extra, blocchi)
+   sono dell'ente.
+3. La policy di consenso (cookiebar, video esterni, CMP) è sempre dell'ente.
+   Il padre fornisce solo i componenti.
+
+## Prospettiva (non implementare ora)
+
+Finito il lavoro sui comuni (`tema-municipio3`), si valuterà uno **starter
+theme separato**, con regioni e struttura minima, per chi vuole un tema pronto
+all'uso. Il padre resta pulito; lo starter è un progetto distinto, non una
+modifica al padre.

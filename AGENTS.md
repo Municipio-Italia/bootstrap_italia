@@ -34,6 +34,10 @@ This guide applies to:
 
 This guide does not preserve legacy v2 internals as a normative source.
 
+What belongs in this base theme and what belongs in a sub-theme or module is
+decided by one rule, documented in `docs/ripartizione-padre-figlio.md` (single
+source of truth; apply it before adding any component, template or region).
+
 ## Product Direction
 
 Bootstrap Italia v3 is a full rewrite, not a compatibility layer over v2.
