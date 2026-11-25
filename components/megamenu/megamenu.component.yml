@@ -1,0 +1,106 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Megamenu
+status: experimental
+description: 'AGID megamenu entry (`li.nav-item.dropdown.megamenu`): button toggle and full-width panel with link-list columns, optional "explore the section" heading link, description column with image, call-to-action links (bottom or right) and "explore all" link. Presentation only: the caller builds the data (menus, extra fields) and wraps the entries in `ul.navbar-nav`.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/megamenu/"
+props:
+  type: object
+  required: [label]
+  properties:
+    label:
+      type: string
+      title: 'Label'
+      description: 'Toggle text.'
+    id:
+      type: string
+      title: 'Toggle id'
+      description: 'id of the toggle, referenced by the panel `aria-labelledby`. Default: generated with clean_unique_id, unique within one render but not stable across requests; pass it explicitly for several instances in a page or for external references.'
+    active:
+      type: boolean
+      title: 'Active'
+      description: 'The entry is the current section (`.active` + `aria-current="true"`).'
+    columns:
+      type: array
+      title: 'Columns'
+      description: 'Link lists, one per column; each column is 12 / number of columns wide from lg.'
+      items:
+        type: object
+        properties:
+          heading:
+            type: string
+            title: 'Column heading (`link-list-heading`)'
+          items:
+            type: array
+            items:
+              type: object
+              properties: &link_properties
+                label:
+                  type: string
+                url:
+                  type: string
+                label_suffix:
+                  type: string
+                  description: 'Visually hidden text appended to the label, to make repeated labels distinct.'
+                active:
+                  type: boolean
+                  description: 'Current page (`.active` + `aria-current="page"` + hidden "attivo").'
+                attributes:
+                  type: object
+                  title: 'HTML attributes (plain map) of the link'
+              required: [label, url]
+        required: [items]
+    heading_level:
+      type: integer
+      title: 'Column heading level'
+      description: 'Default 3.'
+      enum: [2, 3, 4, 5, 6]
+    heading_link:
+      title: 'Heading link'
+      type: object
+      properties:
+        <<: *link_properties
+      required: [label, url]
+      description: '"Explore the section" link above the columns (`it-heading-link`).'
+    image:
+      type: object
+      title: 'Description image'
+      properties:
+        src:
+          type: string
+        alt:
+          type: string
+          description: 'Empty for a decorative image.'
+      required: [src]
+    cta:
+      type: array
+      title: 'Call to action'
+      description: 'Links in `it-footer-link-wrapper` (bottom) or `it-footer-link-wrapper-vertical` (end).'
+      items:
+        type: object
+        properties:
+          <<: *link_properties
+          icon:
+            type: string
+            title: 'Sprite icon id shown before the text (AGID: it-bookmark)'
+        required: [label, url]
+    cta_position:
+      type: string
+      title: 'Call to action position'
+      description: 'bottom (default) or end (vertical column on the right from lg).'
+      enum: ['', bottom, end]
+    explore_all:
+      title: 'Explore all'
+      type: object
+      properties:
+        <<: *link_properties
+      required: [label, url]
+      description: '"Explore all contents" link under the lists, aligned to the end, arrow after the text.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `<li>`.'
+slots:
+  description:
+    title: 'Description'
+    description: 'Inline text of the description column, rendered inside a `<p>` (AGID: text with `<strong>`).'

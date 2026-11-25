@@ -1,0 +1,210 @@
+{% stories megamenu with { title: 'Bootstrap Italia/Components/Megamenu' } %}
+  {# The navbar shell around the entries is story-only markup (AGID example):
+     it belongs to the header navbar, not to this component. #}
+
+  {% story completo with { name: '1. Completo: descrizione con immagine, link di sezione, due voci (la prima attiva)' } %}
+    {% set _descr %}Testo utile a fornire una descrizione dei contenuti della sezione <strong>megamenu 1</strong>.{% endset %}
+    <nav class="navbar navbar-expand-lg has-megamenu" aria-label="Menu principale">
+      <button class="custom-navbar-toggler" type="button" aria-label="Mostra o nascondi il menu" aria-controls="navbar-A" data-bs-toggle="navbarcollapsible" data-bs-target="#navbar-A">
+        {% include 'bootstrap_italia:icon' with { name: 'it-burger', decorative: true, attributes: create_attribute() } only %}
+      </button>
+      <div class="navbar-collapsable" id="navbar-A">
+        <div class="overlay fade"></div>
+        <div class="close-div">
+          <button class="btn close-menu" type="button" aria-label="Chiudi il menu">
+            {% include 'bootstrap_italia:icon' with { name: 'it-close-big', decorative: true, attributes: create_attribute() } only %}
+          </button>
+        </div>
+        <div class="menu-wrapper justify-content-lg-between">
+          <ul class="navbar-nav">
+            {% include 'bootstrap_italia:megamenu' with {
+              label: 'Megamenu 1',
+              id: 'megamenu-completo-A1',
+              active: true,
+              image: { src: 'https://placehold.co/560x240/ebebeb/808080/?text=Immagine', alt: '' },
+              description: _descr,
+              heading_link: { label: 'Esplora la sezione megamenu 1', url: '#mm-sezione-1' },
+              columns: [
+          { items: [{ label: 'Link lista 1', url: '#mm-1' }, { label: 'Link lista 2', url: '#mm-2' }, { label: 'Link lista 3', url: '#mm-3' }] },
+          { items: [{ label: 'Link lista 4', url: '#mm-4' }, { label: 'Link lista 5', url: '#mm-5' }, { label: 'Link lista 6', url: '#mm-6' }] },
+        ],
+              attributes: create_attribute(),
+            } only %}
+            {% include 'bootstrap_italia:megamenu' with {
+              label: 'Megamenu 2',
+              id: 'megamenu-completo-A2',
+              description: 'Testo utile a fornire una descrizione dei contenuti della sezione megamenu 2.',
+              heading_link: { label: 'Esplora la sezione megamenu 2', url: '#mm-sezione-2' },
+              columns: [
+                { items: [{ label: 'Link lista 7', url: '#mm-7', active: true }, { label: 'Link lista 8', url: '#mm-8' }, { label: 'Link lista 9', url: '#mm-9' }] },
+                { items: [{ label: 'Link lista 10', url: '#mm-10' }, { label: 'Link lista 11', url: '#mm-11' }, { label: 'Link lista 12', url: '#mm-12' }] },
+              ],
+              attributes: create_attribute(),
+            } only %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  {% endstory %}
+
+  {% story base with { name: '2. Base: tre colonne di link' } %}
+    <nav class="navbar navbar-expand-lg has-megamenu" aria-label="Menu principale">
+      <button class="custom-navbar-toggler" type="button" aria-label="Mostra o nascondi il menu" aria-controls="navbar-D" data-bs-toggle="navbarcollapsible" data-bs-target="#navbar-D">
+        {% include 'bootstrap_italia:icon' with { name: 'it-burger', decorative: true, attributes: create_attribute() } only %}
+      </button>
+      <div class="navbar-collapsable" id="navbar-D">
+        <div class="overlay fade"></div>
+        <div class="close-div">
+          <button class="btn close-menu" type="button" aria-label="Chiudi il menu">
+            {% include 'bootstrap_italia:icon' with { name: 'it-close-big', decorative: true, attributes: create_attribute() } only %}
+          </button>
+        </div>
+        <div class="menu-wrapper justify-content-lg-between">
+          <ul class="navbar-nav">
+            {% include 'bootstrap_italia:megamenu' with {
+              label: 'Megamenu',
+              id: 'megamenu-base-D',
+              columns: [
+          { items: [{ label: 'Link lista 1', url: '#mm-1' }, { label: 'Link lista 2', url: '#mm-2' }, { label: 'Link lista 3', url: '#mm-3' }] },
+          { items: [{ label: 'Link lista 4', url: '#mm-4' }, { label: 'Link lista 5', url: '#mm-5' }, { label: 'Link lista 6', url: '#mm-6' }] },
+          { items: [{ label: 'Link lista 7', url: '#mm-7' }, { label: 'Link lista 8', url: '#mm-8' }, { label: 'Link lista 9', url: '#mm-9' }] },
+        ],
+              attributes: create_attribute(),
+            } only %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  {% endstory %}
+
+  {% story sezione with { name: '3. Con link Esplora la sezione e titoli di colonna' } %}
+    <nav class="navbar navbar-expand-lg has-megamenu" aria-label="Menu principale">
+      <button class="custom-navbar-toggler" type="button" aria-label="Mostra o nascondi il menu" aria-controls="navbar-E" data-bs-toggle="navbarcollapsible" data-bs-target="#navbar-E">
+        {% include 'bootstrap_italia:icon' with { name: 'it-burger', decorative: true, attributes: create_attribute() } only %}
+      </button>
+      <div class="navbar-collapsable" id="navbar-E">
+        <div class="overlay fade"></div>
+        <div class="close-div">
+          <button class="btn close-menu" type="button" aria-label="Chiudi il menu">
+            {% include 'bootstrap_italia:icon' with { name: 'it-close-big', decorative: true, attributes: create_attribute() } only %}
+          </button>
+        </div>
+        <div class="menu-wrapper justify-content-lg-between">
+          <ul class="navbar-nav">
+            {% include 'bootstrap_italia:megamenu' with {
+              label: 'Megamenu',
+              id: 'megamenu-base-E',
+              heading_link: { label: 'Esplora la sezione', url: '#mm-sezione', label_suffix: ' megamenu' },
+              columns: [
+                { heading: 'Gruppo 1', items: [{ label: 'Link lista 1', url: '#mm-1' }, { label: 'Link lista 2', url: '#mm-2' }, { label: 'Link lista 3', url: '#mm-3' }] },
+                { heading: 'Gruppo 2', items: [{ label: 'Link lista 4', url: '#mm-4' }, { label: 'Link lista 5', url: '#mm-5' }, { label: 'Link lista 6', url: '#mm-6' }] },
+                { heading: 'Gruppo 3', items: [{ label: 'Link lista 7', url: '#mm-7' }, { label: 'Link lista 8', url: '#mm-8' }, { label: 'Link lista 9', url: '#mm-9' }] },
+              ],
+              attributes: create_attribute(),
+            } only %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  {% endstory %}
+
+  {% story tutti with { name: '4. Con link Esplora tutti' } %}
+    <nav class="navbar navbar-expand-lg has-megamenu" aria-label="Menu principale">
+      <button class="custom-navbar-toggler" type="button" aria-label="Mostra o nascondi il menu" aria-controls="navbar-F" data-bs-toggle="navbarcollapsible" data-bs-target="#navbar-F">
+        {% include 'bootstrap_italia:icon' with { name: 'it-burger', decorative: true, attributes: create_attribute() } only %}
+      </button>
+      <div class="navbar-collapsable" id="navbar-F">
+        <div class="overlay fade"></div>
+        <div class="close-div">
+          <button class="btn close-menu" type="button" aria-label="Chiudi il menu">
+            {% include 'bootstrap_italia:icon' with { name: 'it-close-big', decorative: true, attributes: create_attribute() } only %}
+          </button>
+        </div>
+        <div class="menu-wrapper justify-content-lg-between">
+          <ul class="navbar-nav">
+            {% include 'bootstrap_italia:megamenu' with {
+              label: 'Megamenu',
+              id: 'megamenu-base-F',
+              columns: [
+          { items: [{ label: 'Link lista 1', url: '#mm-1' }, { label: 'Link lista 2', url: '#mm-2' }, { label: 'Link lista 3', url: '#mm-3' }, { label: 'Link lista 4', url: '#mm-4' }] },
+          { items: [{ label: 'Link lista 5', url: '#mm-5' }, { label: 'Link lista 6', url: '#mm-6' }, { label: 'Link lista 7', url: '#mm-7' }, { label: 'Link lista 8', url: '#mm-8' }] },
+          { items: [{ label: 'Link lista 9', url: '#mm-9' }, { label: 'Link lista 10', url: '#mm-10' }, { label: 'Link lista 11', url: '#mm-11' }, { label: 'Link lista 12', url: '#mm-12' }] },
+        ],
+              explore_all: { label: 'Esplora tutti i contenuti del megamenu', url: '#mm-tutti' },
+              attributes: create_attribute(),
+            } only %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  {% endstory %}
+
+  {% story cta_bottom with { name: '5. Call to action in basso' } %}
+    <nav class="navbar navbar-expand-lg has-megamenu" aria-label="Menu principale">
+      <button class="custom-navbar-toggler" type="button" aria-label="Mostra o nascondi il menu" aria-controls="navbar-G" data-bs-toggle="navbarcollapsible" data-bs-target="#navbar-G">
+        {% include 'bootstrap_italia:icon' with { name: 'it-burger', decorative: true, attributes: create_attribute() } only %}
+      </button>
+      <div class="navbar-collapsable" id="navbar-G">
+        <div class="overlay fade"></div>
+        <div class="close-div">
+          <button class="btn close-menu" type="button" aria-label="Chiudi il menu">
+            {% include 'bootstrap_italia:icon' with { name: 'it-close-big', decorative: true, attributes: create_attribute() } only %}
+          </button>
+        </div>
+        <div class="menu-wrapper justify-content-lg-between">
+          <ul class="navbar-nav">
+            {% include 'bootstrap_italia:megamenu' with {
+              label: 'Megamenu',
+              id: 'megamenu-base-G',
+              columns: [
+          { items: [{ label: 'Link lista 1', url: '#mm-1' }, { label: 'Link lista 2', url: '#mm-2' }, { label: 'Link lista 3', url: '#mm-3' }] },
+          { items: [{ label: 'Link lista 4', url: '#mm-4' }, { label: 'Link lista 5', url: '#mm-5' }, { label: 'Link lista 6', url: '#mm-6' }] },
+          { items: [{ label: 'Link lista 7', url: '#mm-7' }, { label: 'Link lista 8', url: '#mm-8' }, { label: 'Link lista 9', url: '#mm-9' }] },
+        ],
+              cta: [
+                { label: 'Call to action 1', url: '#mm-cta-1', icon: 'it-bookmark' },
+                { label: 'Call to action 2', url: '#mm-cta-2', icon: 'it-bookmark' },
+              ],
+              attributes: create_attribute(),
+            } only %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  {% endstory %}
+
+  {% story cta_end with { name: '6. Call to action a destra' } %}
+    <nav class="navbar navbar-expand-lg has-megamenu" aria-label="Menu principale">
+      <button class="custom-navbar-toggler" type="button" aria-label="Mostra o nascondi il menu" aria-controls="navbar-H" data-bs-toggle="navbarcollapsible" data-bs-target="#navbar-H">
+        {% include 'bootstrap_italia:icon' with { name: 'it-burger', decorative: true, attributes: create_attribute() } only %}
+      </button>
+      <div class="navbar-collapsable" id="navbar-H">
+        <div class="overlay fade"></div>
+        <div class="close-div">
+          <button class="btn close-menu" type="button" aria-label="Chiudi il menu">
+            {% include 'bootstrap_italia:icon' with { name: 'it-close-big', decorative: true, attributes: create_attribute() } only %}
+          </button>
+        </div>
+        <div class="menu-wrapper justify-content-lg-between">
+          <ul class="navbar-nav">
+            {% include 'bootstrap_italia:megamenu' with {
+              label: 'Megamenu',
+              id: 'megamenu-base-H',
+              columns: [
+          { items: [{ label: 'Link lista 1', url: '#mm-1' }, { label: 'Link lista 2', url: '#mm-2' }, { label: 'Link lista 3', url: '#mm-3' }] },
+          { items: [{ label: 'Link lista 4', url: '#mm-4' }, { label: 'Link lista 5', url: '#mm-5' }, { label: 'Link lista 6', url: '#mm-6' }] },
+        ],
+              cta_position: 'end',
+              cta: [
+                { label: 'Call to action 1', url: '#mm-cta-3', icon: 'it-bookmark' },
+                { label: 'Call to action 2', url: '#mm-cta-4', icon: 'it-bookmark' },
+              ],
+              attributes: create_attribute(),
+            } only %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  {% endstory %}
+
+{% endstories %}

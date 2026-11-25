@@ -1,0 +1,241 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Megamenu component.
+ *
+ * One navbar entry with a full-width panel:
+ * `li.nav-item.dropdown.megamenu > button.nav-link.dropdown-toggle` +
+ * `div.dropdown-menu[role=region] > div.megamenu-content > div.row`.
+ * Opening, closing and ESC come from the library Dropdown plugin (delegated
+ * on `document`): no theme JS. The surrounding
+ * `nav.navbar.has-megamenu > … > ul.navbar-nav` belongs to the header navbar,
+ * not to this component.
+ *
+ * Pure presentation: it receives already-built data. Building it from Drupal
+ * menus or extra fields belongs to the sub-theme or a module
+ * (docs/ripartizione-padre-figlio.md).
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/megamenu/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - label         (string, required): Toggle text.
+ *   - id            (string): Toggle id, referenced by the panel
+ *                             `aria-labelledby`; generated when empty (see
+ *                             "Generated ids").
+ *   - active        (boolean): The entry is the current section.
+ *   - columns       (array): Link lists, one per column:
+ *                             `{ heading?, items: [link] }`; the column width
+ *                             is 12 / number of columns (from lg).
+ *   - heading_level (integer): Level of the column headings, default 3.
+ *   - heading_link  (object): "Explore the section" link above the columns
+ *                             (`it-heading-link`): `link`.
+ *   - image         (object): Description column image `{ src, alt }`.
+ *   - cta           (array): Call-to-action links (`it-footer-link`):
+ *                             `link` with optional `icon` (sprite id).
+ *   - cta_position  (string): `bottom` (default, under the lists) or `end`
+ *                             (vertical column on the right from lg).
+ *   - explore_all   (object): "Explore all contents" link aligned to the end
+ *                             under the lists, arrow after the text: `link`.
+ *   - attributes    (Drupal\Core\Template\Attribute): `<li>` attributes.
+ *
+ *   `link` = `{ label, url, label_suffix?, active?, attributes? }`;
+ *   `label_suffix` is visually hidden text appended to the label (AGID: make
+ *   repeated labels distinct, e.g. " i contenuti della sezione X");
+ *   `attributes` is a plain map for the `<a>`.
+ *
+ * Slots:
+ *   - description: Text of the description column (left from lg). With
+ *                  `image` or `description` the panel has the description
+ *                  column (width 4) and the lists take the remaining width.
+ *
+ * Accessibility:
+ *   - the toggle is a `<button>` with `aria-expanded`, kept in sync by the
+ *     plugin; the panel is `role="region"` labelled by the toggle (AGID);
+ *   - the arrow icons are decorative: the link text names the destination;
+ *   - the current section and the current link get `aria-current` besides
+ *     `.active`; a current link also carries a hidden "attivo".
+ *
+ * AGID deviations:
+ *   - icons are decorative (`aria-hidden`) instead of `role="img"` without a
+ *     name, which AGID uses on list, heading and toggle icons;
+ *   - `aria-current` on the active toggle (`true`) and links (`page`): AGID
+ *     marks them only with `.active`, not exposed to assistive technologies;
+ *   - `col-12` instead of AGID `col-xs-12`, a Bootstrap 4 class that does not
+ *     exist in the beta.9 CSS;
+ *   - `data-focus-mouse="false"` is not printed: the library track-focus
+ *     plugin sets it at runtime.
+ *
+ * Generated ids: when `id` is empty the fallback is
+ * `'megamenu'|clean_unique_id` (no random value: deterministic markup, safe in
+ * the render cache). It is unique only within one render and is not stable
+ * across requests, so pass `id` explicitly when several instances share a
+ * page (possibly from different cache entries) or when other markup, scripts
+ * or links reference it.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   <ul class="navbar-nav">
+ *     {% include 'bootstrap_italia:megamenu' with {
+ *       label: 'Servizi',
+ *       id: 'megamenu-servizi',
+ *       heading_link: { label: 'Esplora la sezione Servizi', url: '/servizi' },
+ *       columns: [
+ *         { items: [{ label: 'Anagrafe', url: '/servizi/anagrafe' }] },
+ *         { items: [{ label: 'Tributi', url: '/servizi/tributi' }] },
+ *       ],
+ *     } only %}
+ *   </ul>
+ */
+#}
+{# Renders one link: class list, leading icon or trailing icon (inside the
+   text span, as in AGID), hidden texts. #}
+{% macro link(link, classes, icon, icon_after, active_text, icon_classes) %}
+{% apply spaceless %}
+  {% set _link_active = link.active ?? false %}
+  {% set _link_attributes = create_attribute(link.attributes|default({}))
+    .addClass(classes|merge([_link_active ? 'active']|filter(c => c)))
+    .setAttribute('href', link.url) %}
+  {% if _link_active %}
+    {% set _link_attributes = _link_attributes.setAttribute('aria-current', 'page') %}
+  {% endif %}
+  {% set _icon = icon ? {
+    name: icon,
+    size: 'sm',
+    decorative: true,
+    attributes: create_attribute({ class: icon_classes|default(icon_after ? ['ms-2'] : ['me-2']) }),
+  } : {} %}
+  <a{{ _link_attributes }}>
+    {% if _icon and not icon_after %}{% include 'bootstrap_italia:icon' with _icon only %}{% endif %}
+    <span>{{ link.label }}{% if link.label_suffix is not empty %}<span class="visually-hidden">{{ link.label_suffix }}</span>{% endif %}{% if _link_active %}{{ active_text }}{% endif %}{% if _icon and icon_after %}{% include 'bootstrap_italia:icon' with _icon only %}{% endif %}</span>
+  </a>
+{% endapply %}
+{% endmacro %}
+{% import _self as _m %}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _label = label|default('') %}
+  {% set _id = id|default('') ?: 'megamenu'|clean_unique_id %}
+  {% set _active = active ?? false %}
+  {% set _columns = columns|default([]) %}
+  {% set _heading_tag = 'h' ~ heading_level|default(3) %}
+  {% set _heading_link = heading_link|default({}) %}
+  {% set _image = image|default({}) %}
+  {% set _description = description|default('') %}
+  {% set _cta = cta|default([]) %}
+  {% set _cta_position = cta_position|default('bottom') %}
+  {% set _explore_all = explore_all|default({}) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _has_description = _image.src is not empty or _description is not empty %}
+  {% set _cta_end = _cta is not empty and _cta_position == 'end' %}
+  {% set _content_width = 12 - (_has_description ? 4 : 0) - (_cta_end ? 4 : 0) %}
+  {% set _column_width = _columns|length > 0 ? (12 / _columns|length)|round(0, 'floor') : 12 %}
+  {% set _active_text %}<span class="visually-hidden"> {{ 'active'|t({}, {'context': 'Bootstrap Italia current item'}) }}</span>{% endset %}
+
+  {% set _attributes = _attributes.setAttribute('class', [
+    'nav-item', 'dropdown', 'megamenu',
+  ]|merge(_attributes.class|default([]))) %}
+
+  {% set _toggle_attributes = create_attribute({
+    type: 'button',
+    id: _id,
+    class: ['nav-link', 'dropdown-toggle', 'px-lg-2', 'px-xl-3', _active ? 'active']|filter(c => c),
+    'data-bs-toggle': 'dropdown',
+    'aria-expanded': 'false',
+  }) %}
+  {% if _active %}
+    {% set _toggle_attributes = _toggle_attributes.setAttribute('aria-current', 'true') %}
+  {% endif %}
+
+
+  {% set _lists %}
+    {% if _heading_link.url is not empty %}
+      <div class="it-heading-link-wrapper">
+        {{ _m.link(_heading_link, ['it-heading-link'], 'it-arrow-right-triangle', false, _active_text, ['me-2', 'mb-1']) }}
+      </div>
+    {% endif %}
+    {% if _columns is not empty %}
+      <div class="row">
+        {% for _column in _columns %}
+          <div class="col-12 col-lg-{{ _column_width }}">
+            <div class="link-list-wrapper">
+              {% if _column.heading is not empty %}
+                <{{ _heading_tag }} class="link-list-heading">{{ _column.heading }}</{{ _heading_tag }}>
+              {% endif %}
+              <ul class="link-list">
+                {% for _item in _column.items|default([]) %}
+                  <li>{{ _m.link(_item, ['list-item', 'dropdown-item'], 'it-arrow-right-triangle', false, _active_text) }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if _cta is not empty and not _cta_end %}
+      <div class="it-footer-link-wrapper">
+        <div class="d-flex flex-column flex-lg-row">
+          {% for _link in _cta %}
+            {{ _m.link(_link, ['it-footer-link', 'flex-grow-1'], _link.icon|default(''), false, _active_text) }}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+    {% if _explore_all.url is not empty %}
+      <div class="it-footer-link-wrapper text-end">
+        {{ _m.link(_explore_all, ['it-footer-link'], 'it-arrow-right', true, _active_text) }}
+      </div>
+    {% endif %}
+  {% endset %}
+
+  {# Component #}
+  <li{{ _attributes }}>
+    <button{{ _toggle_attributes }}>
+      <span>{{ _label }}</span>
+      {% include 'bootstrap_italia:icon' with { name: 'it-expand', size: 'xs', decorative: true } only %}
+    </button>
+    <div class="dropdown-menu" role="region" aria-labelledby="{{ _id }}">
+      <div class="megamenu-content">
+        <div class="row">
+          {% if _has_description %}
+            <div class="col-12 col-lg-4 px-0">
+              <div class="row">
+                <div class="col-12 it-vertical it-description pb-lg-3">
+                  <div class="description-content px-2 ms-1">
+                    {% if _image.src is not empty %}
+                      <div class="ratio ratio-21x9 lightgrey-bg-a1 mb-4 rounded">
+                        <figure class="figure">
+                          <img src="{{ _image.src }}" class="figure-img img-fluid rounded" alt="{{ _image.alt|default('') }}">
+                        </figure>
+                      </div>
+                    {% endif %}
+                    {% if _description is not empty %}
+                      <p>{{ _description }}</p>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+          <div class="col-12{{ _content_width < 12 ? ' col-lg-' ~ _content_width }}">
+            {{ _lists }}
+          </div>
+          {% if _cta_end %}
+            <div class="col-12 col-lg-4 px-0">
+              <div class="it-footer-link-wrapper-vertical">
+                <div class="d-flex flex-column justify-content-around">
+                  {% for _link in _cta %}
+                    {{ _m.link(_link, ['it-footer-link'], _link.icon|default(''), false, _active_text) }}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </li>
+{% endapply %}
