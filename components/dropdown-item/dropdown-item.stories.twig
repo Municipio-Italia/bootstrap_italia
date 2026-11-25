@@ -1,0 +1,24 @@
+{% stories dropdown_item with { title: 'Bootstrap Italia/Components/Dropdown item' } %}
+
+  {% story default with { name: '1. Voci (anteprima statica del menu)' } %}
+    <div class="d-flex gap-4 flex-wrap">
+      {% for dark in [false, true] %}
+        <div class="dropdown-menu show position-static{{ dark ? ' dark' }}" role="group" aria-label="Anteprima {{ dark ? 'scura' : 'chiara' }}">
+          <div class="link-list-wrapper">
+            <ul class="link-list">
+              <li>{% include 'bootstrap_italia:dropdown-item' with { label: 'Azione', url: '#', dark: dark } only %}</li>
+              <li>{% include 'bootstrap_italia:dropdown-item' with { label: 'Attiva', url: '#', active: true, dark: dark } only %}</li>
+              <li>{% include 'bootstrap_italia:dropdown-item' with { label: 'Icona sinistra', url: '#', icon: { name: 'it-star-full' }, icon_position: 'before', dark: dark, attributes: create_attribute({ id: 'ddi-left-' ~ (dark ? 'dark' : 'light') }) } only %}</li>
+              <li>{% include 'bootstrap_italia:dropdown-item' with { label: 'Icona destra', url: '#', icon: { name: 'it-chevron-right' }, dark: dark } only %}</li>
+              <li>{% include 'bootstrap_italia:dropdown-item' with { label: 'Disabilitata', url: '#', disabled: true, icon: { name: 'it-star-full' }, icon_position: 'before', dark: dark, attributes: create_attribute({ id: 'ddi-disabled-' ~ (dark ? 'dark' : 'light') }) } only %}</li>
+              <li><span class="divider" role="separator"></span></li>
+              <li>{% include 'bootstrap_italia:dropdown-item' with { label: 'Large (variante)', url: '#', variant: 'large', dark: dark } only %}</li>
+              <li>{% include 'bootstrap_italia:dropdown-item' with { label: 'Azione (button)', dark: dark } only %}</li>
+            </ul>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endstory %}
+
+{% endstories %}

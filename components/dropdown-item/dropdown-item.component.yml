@@ -1,0 +1,72 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Dropdown item
+status: experimental
+description: 'Entry of a dropdown menu (`a.dropdown-item.list-item` or `button.dropdown-item.list-item`). Thin wrapper over `bootstrap_italia:link-item` with the dropdown layout and dark-menu icon colors.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/dropdown/"
+variants:
+  large:
+    title: 'Large'
+    description: 'Preconfigures size as large (.large).'
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: 'Label'
+      description: 'Visible text of the item.'
+    url:
+      type: string
+      title: 'URL'
+      description: 'Navigation target. When empty the item renders as `<button type="button">` (action).'
+    active:
+      type: boolean
+      title: 'Active'
+      description: 'Current item: `.active` plus visually hidden "attivo".'
+    disabled:
+      type: boolean
+      title: 'Disabled'
+      description: 'Disabled item (`aria-disabled` on links, `disabled` on buttons).'
+    size:
+      type: string
+      title: 'Size'
+      description: 'Text size modifier. Overrides the value derived from variant.'
+      enum: ['', 'large']
+    icon:
+      type: object
+      title: 'Icon'
+      description: 'Context passed to `bootstrap_italia:icon` (size sm, color primary; inverse in dark menus, disabled when the item is disabled in a dark menu).'
+      properties:
+        name:
+          type: string
+        label:
+          type: string
+        size:
+          type: string
+          enum: ['', xs, sm, lg, xl]
+        color:
+          type: string
+          enum: ['', primary, secondary, success, warning, danger, disabled, inverse]
+        decorative:
+          type: boolean
+        attributes:
+          type: object
+          title: 'HTML attributes (plain map)'
+          description: 'Plain attribute map converted with create_attribute(). Do not pass a Drupal Attribute object.'
+      required:
+        - name
+    icon_position:
+      type: string
+      title: 'Icon position'
+      description: 'Icon before (.left-icon) or after (.right-icon, default) the label.'
+      enum: [before, after]
+    dark:
+      type: boolean
+      title: 'Dark menu'
+      description: 'The item sits in a `.dropdown-menu.dark`: default icon color becomes inverse (disabled for disabled items).'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `<a>`/`<button>` root.'
+  required:
+    - label
