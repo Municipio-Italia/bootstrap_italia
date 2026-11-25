@@ -515,14 +515,21 @@ Purpose:
 
 - render composed content containers built on top of primitives
 
-Large components should be internally layered. For `card`, likely subareas are:
+Large components should be internally layered. The `card` subareas follow the
+AGID `.it-card` markup (Bootstrap Italia 3.0.0-beta.9), in DOM order:
 
-- media
-- title
-- eyebrow
-- text
-- metadata
-- actions
+- title (`.it-card-title`, the single main link of the card)
+- media (`.it-card-image-wrapper`, after the title in the DOM and shown on top
+  by CSS; banner icon or profile header in the dedicated layouts)
+- body / text (`.it-card-body`)
+- metadata in the footer (`footer.it-card-footer`: category, topic or status
+  chips in `.it-card-taxonomy`, then date or deadline with `<time>`)
+- actions (`.it-card-actions`)
+
+There is no eyebrow above the title: AGID puts the category in the footer
+taxonomy (`a.it-card-category`), so the card has no eyebrow prop. Do not add
+one unless AGID introduces it; an eyebrow belongs to components that have it in
+the AGID markup (e.g. `.it-category` in `hero`).
 
 If variants diverge too far, split them into explicit subcomponents.
 
