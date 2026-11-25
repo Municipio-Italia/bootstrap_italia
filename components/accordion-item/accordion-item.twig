@@ -18,11 +18,13 @@
  * Props:
  *   - id         (string, required):                         Unique HTML id for the
  *                                                            collapse panel.
- *   - parent_id  (string, required):                         ID of the parent
+ *   - parent_id  (string, optional):                         ID of the parent
  *                                                            `.accordion` element.
- *                                                            Used for `data-bs-parent`
- *                                                            to close other panels on
- *                                                            open.
+ *                                                            When set, it is emitted
+ *                                                            as `data-bs-parent` and
+ *                                                            opening this panel closes
+ *                                                            the others; when empty,
+ *                                                            panels open independently.
  *   - heading    (string, required):                         Text shown in the accordion
  *                                                            button / header.
  *   - expanded   (boolean, optional):                        When `true`, the panel
@@ -50,6 +52,7 @@
 {% apply spaceless %}
   {# Defaults #}
   {% set _expanded = expanded ?? false %}
+  {% set _parent_id = parent_id|default('') %}
   {% set _attributes = attributes|default(create_attribute()) %}
 
   {# Configuration #}
@@ -75,7 +78,7 @@
     <div
       id="{{ id }}"
       class="accordion-collapse collapse{{ _expanded ? ' show' }}"
-      data-bs-parent="#{{ parent_id }}"
+      {% if _parent_id is not empty %}data-bs-parent="#{{ _parent_id }}"{% endif %}
       role="region"
       aria-labelledby="{{ id }}-heading"
     >

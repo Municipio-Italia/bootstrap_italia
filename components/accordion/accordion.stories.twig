@@ -42,4 +42,14 @@
     {% include 'bootstrap_italia:accordion' with { id: 'acc-left-icon', variant: 'left-icon', items: items } only %}
   {% endstory %}
 
+  {% story independent with { name: '5. Independent panels (no parent_id)' } %}
+    {% set body_1 %}<p>Senza <code>parent_id</code> i pannelli si aprono e chiudono in modo indipendente.</p>{% endset %}
+    {% set body_2 %}<p>Contenuto del secondo pannello.</p>{% endset %}
+    {% set items %}
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-independent-1', heading: 'Primo pannello', expanded: true, body: body_1 } only %}
+      {% include 'bootstrap_italia:accordion-item' with { id: 'acc-independent-2', heading: 'Secondo pannello', expanded: true, body: body_2 } only %}
+    {% endset %}
+    {% include 'bootstrap_italia:accordion' with { id: 'acc-independent', items: items } only %}
+  {% endstory %}
+
 {% endstories %}

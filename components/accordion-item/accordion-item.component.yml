@@ -12,7 +12,7 @@ props:
     parent_id:
       type: string
       title: 'Parent accordion ID'
-      description: 'ID of the parent .accordion element. Used for data-bs-parent to close other items on open.'
+      description: 'Optional ID of the parent .accordion element. When set, it is emitted as data-bs-parent so opening this item closes the others; when empty, items open independently.'
     heading:
       type: string
       title: 'Heading'
@@ -27,7 +27,6 @@ props:
       description: 'Drupal Attribute object for the .accordion-item element.'
   required:
     - id
-    - parent_id
     - heading
 slots:
   body:
