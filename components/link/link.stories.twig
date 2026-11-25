@@ -64,8 +64,7 @@
           name: 'it-arrow-right',
           size: 'sm',
           color: 'primary',
-          decorative: false,
-          label: 'Arrow right'|t,
+          decorative: true,
           attributes: create_attribute(),
         } only %}
       {% endblock %}
@@ -98,8 +97,7 @@
             name: 'it-arrow-right',
             size: 'sm',
             color: 'primary',
-            decorative: false,
-            label: 'Arrow right'|t,
+            decorative: true,
             attributes: create_attribute(),
           } only %}
         {% endblock %}
@@ -112,19 +110,15 @@
     args: {
       url: '#',
       label: 'link with icon',
-      icon_name: 'it-link',
-      icon_assistive_text: 'Link icon'
+      icon_name: 'it-link'
     },
     argTypes: {
       icon_name: {
         control: { type: 'select' },
         options: ['it-link', 'it-arrow-right', 'it-info-circle', 'it-help-circle', 'it-external-link', 'it-download', 'it-upload', 'it-search', 'it-mail', 'it-user']
-      },
-      icon_assistive_text: {
-        control: { type: 'text' }
       }
     },
-    parameters: { controls: { include: ['icon_name', 'icon_assistive_text'] } }
+    parameters: { controls: { include: ['icon_name'] } }
   } %}
     <p>
       {{ 'Example of'|t }}
@@ -132,6 +126,7 @@
       {% embed 'bootstrap_italia:link' with {
         url: url,
         label: label,
+        icon_name: icon_name,
         attributes: link_attributes,
       } only %}
         {% block before %}
@@ -139,8 +134,7 @@
             name: icon_name|default('it-link'),
             size: 'sm',
             color: 'primary',
-            decorative: false,
-            label: icon_assistive_text|default('Link icon'|t),
+            decorative: true,
             attributes: create_attribute(),
           } only %}
         {% endblock %}
