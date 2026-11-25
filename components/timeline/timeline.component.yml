@@ -1,0 +1,62 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Timeline
+status: experimental
+description: 'AGID timeline: `div.it-timeline-wrapper` with one `div.timeline-element` per item, a pin heading (icon and period, past / now / future) and a card built with `bootstrap_italia:card`. CSS only.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/componenti/timeline/"
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      title: 'Items'
+      description: 'Timeline elements in chronological order.'
+      items:
+        type: object
+        properties:
+          period:
+            type: string
+            title: 'Period'
+            description: 'Visible text of the pin, e.g. "maggio 2026".'
+          state:
+            type: string
+            title: 'State'
+            description: '`past` (it-evidence), `now` (it-now, with the "Oggi" label) or empty (future).'
+            enum:
+              - ''
+              - past
+              - now
+          icon:
+            type: object
+            title: 'Pin icon'
+            description: 'Context passed to `bootstrap_italia:icon`: `name` (default it-calendar) and `label`. With a label the icon is `role="img"` with `<title>` (AGID); without, it is decorative.'
+            properties:
+              name:
+                type: string
+              label:
+                type: string
+              attributes:
+                type: object
+                description: 'Plain attribute map applied to the `<svg>`, converted with create_attribute().'
+          card:
+            type: object
+            title: 'Card'
+            description: 'Context passed to `bootstrap_italia:card` (title, url, text, image, date, layout, …). Unless set, `heading_level` is one below the pin (the card already defaults to rounded, shadow-sm and border, as in AGID).'
+        required:
+          - period
+          - card
+    heading_level:
+      type: integer
+      title: 'Pin heading level'
+      description: 'Heading level of `.it-pin-wrapper` from the page outline. Default: 3 (AGID). Cards default to the next level.'
+      enum: [2, 3, 4, 5]
+    now_label:
+      type: string
+      title: 'Now label'
+      description: 'Text of `span.it-now-label` on the `now` item (shown from 992px). Default translated "Today" ("Oggi").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to `div.it-timeline-wrapper`.'
+  required:
+    - items

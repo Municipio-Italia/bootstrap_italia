@@ -207,3 +207,7 @@ msgstr "Potrai riprendere il flusso da questo punto in poi."
 msgctxt "Bootstrap Italia steppers"
 msgid "Save"
 msgstr "Salva"
+
+msgctxt "Bootstrap Italia timeline"
+msgid "Today"
+msgstr "Oggi"

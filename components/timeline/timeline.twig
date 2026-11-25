@@ -1,0 +1,108 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Timeline component.
+ *
+ * `div.it-timeline-wrapper > div.row > (div.col-12 > div.timeline-element >
+ * [span.it-now-label] + hN.it-pin-wrapper(.it-evidence | .it-now) >
+ * (div.pin-icon > svg) + (div.pin-text > span)) + article.it-card`.
+ * One column, one element per row, as in AGID. CSS only, no JS.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/timeline/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - items         (array, required): `{ period, state, icon, card }`:
+ *                   - period (string, required): visible pin text
+ *                     ("maggio 2026");
+ *                   - state (string): `past` (`it-evidence`), `now`
+ *                     (`it-now` + "Oggi" label) or empty (future);
+ *                   - icon (object): `bootstrap_italia:icon` context,
+ *                     `name` default `it-calendar`, `label` for a meaningful
+ *                     icon;
+ *                   - card (object, required): `bootstrap_italia:card`
+ *                     context (`title` required by the card); its
+ *                     `attributes` is a plain map.
+ *   - heading_level (int): pin heading level, default 3; cards default to
+ *                          the next level.
+ *   - now_label     (string): default translated "Today".
+ *   - attributes    (Attribute): attributes of `div.it-timeline-wrapper`.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - each pin is a heading (period), so the timeline is navigable by
+ *     headings; choose `heading_level` from the page outline, the card title
+ *     follows one level below;
+ *   - a pin icon with a `label` gets `role="img"` and `<title>` (AGID, e.g.
+ *     "Evento"); without a label it is decorative (`aria-hidden`), as AGID
+ *     asks for icons without meaning;
+ *   - past / now / future is conveyed by color only in the AGID markup: the
+ *     "Oggi" label is visible from 992px only. Put the state in `period` or
+ *     in the icon `label` when it matters.
+ *
+ * Known library issue (v3.0.0-beta.9): on odd elements (card on the left
+ * from 992px) the CSS places `.it-now-label` over the card; it sits
+ * correctly on even elements, which is where the AGID example puts the
+ * present.
+ *
+ * As in AGID, `div.pin-icon` and `div.pin-text` sit inside the heading.
+ *
+ * Classes without rules in v3.0.0-beta.9 CSS: none.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:timeline' with {
+ *     items: [
+ *       { period: 'maggio 2026', state: 'past',
+ *         icon: { name: 'it-flag', label: 'Traguardo' },
+ *         card: { title: 'Avvio del progetto', url: '/avvio' } },
+ *       { period: 'giugno 2026', state: 'now',
+ *         card: { title: 'Consultazione pubblica', url: '/consultazione' } },
+ *     ],
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _items = items|default([]) %}
+  {% set _heading_level = heading_level|default(3) %}
+  {% set _now_label = now_label|default('Today'|t({}, {'context': 'Bootstrap Italia timeline'})) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes.setAttribute('class', ['it-timeline-wrapper']|merge(_attributes.class|default([]))) %}
+  {% set _heading = 'h' ~ _heading_level %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    <div class="row">
+      {% for item in _items %}
+        {% set _state = item.state ?? '' %}
+        {% set _icon = item.icon|default({}) %}
+        <div class="col-12">
+          <div class="timeline-element">
+            {% if _state == 'now' %}
+              <span class="it-now-label d-none d-lg-flex">{{ _now_label }}</span>
+            {% endif %}
+            <{{ _heading }} class="{{ ['it-pin-wrapper', _state == 'past' ? 'it-evidence', _state == 'now' ? 'it-now']|filter(c => c)|join(' ') }}">
+              <div class="pin-icon">
+                {% include 'bootstrap_italia:icon' with {
+                  name: _icon.name|default('it-calendar'),
+                  label: _icon.label|default(''),
+                  attributes: create_attribute(_icon.attributes|default({})),
+                } only %}
+              </div>
+              <div class="pin-text"><span>{{ item.period }}</span></div>
+            </{{ _heading }}>
+            {% include 'bootstrap_italia:card' with item.card|merge({
+              heading_level: item.card.heading_level|default(min(_heading_level + 1, 6)),
+              attributes: create_attribute(item.card.attributes|default({})),
+            }) only %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endapply %}

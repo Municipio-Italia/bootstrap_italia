@@ -1,0 +1,72 @@
+{% stories timeline with { title: 'Bootstrap Italia/Components/Timeline' } %}
+
+  {% story default with { name: '1. Passato, presente, futuro' } %}
+    {% include 'bootstrap_italia:timeline' with {
+      items: [
+        {
+          period: 'maggio 2026',
+          state: 'past',
+          icon: { name: 'it-bookmark', label: 'Segnaposto' },
+          card: {
+            title: 'Avvio del progetto',
+            url: '#',
+            text: 'Approvazione della delibera e nomina del gruppo di lavoro.',
+            date: { datetime: '2026-05-12', label: '12 maggio 2026' },
+          },
+        },
+        {
+          period: 'giugno 2026',
+          state: 'past',
+          icon: { name: 'it-flag', label: 'Risultato' },
+          card: {
+            title: 'Progettazione esecutiva',
+            url: '#',
+            image: { src: 'https://picsum.photos/640/360?image=1048', alt: '', ratio: '21x9' },
+            text: 'Consegna del progetto esecutivo.',
+          },
+        },
+        {
+          period: 'luglio 2026',
+          state: 'past',
+          icon: { name: 'it-check', label: 'Successo' },
+          card: { title: 'Gara di appalto', url: '#', text: 'Aggiudicazione dei lavori.' },
+        },
+        {
+          period: 'agosto 2026',
+          state: 'now',
+          icon: { name: 'it-calendar', label: 'Evento' },
+          card: {
+            title: 'Consultazione pubblica',
+            url: '#',
+            text: 'Incontri con i cittadini nei quartieri.',
+          },
+        },
+        {
+          period: 'ottobre 2026',
+          card: {
+            layout: 'inline_mini',
+            title: 'Apertura del cantiere',
+            url: '#',
+            image: { src: 'https://picsum.photos/300/300?image=1036', alt: '' },
+            category: { label: 'Lavori pubblici', url: '#' },
+            date: { datetime: '2026-10-01', label: '1 ottobre 2026' },
+          },
+        },
+      ],
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story decorative with { name: '2. Icone decorative, titoli h2' } %}
+    {% include 'bootstrap_italia:timeline' with {
+      heading_level: 2,
+      items: [
+        { period: 'gennaio 2027', state: 'past', card: { title: 'Bando', url: '#' } },
+        { period: 'febbraio 2027', state: 'now', card: { title: 'Graduatoria', url: '#' } },
+        { period: 'marzo 2027', card: { title: 'Erogazione', url: '#' } },
+      ],
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+{% endstories %}
