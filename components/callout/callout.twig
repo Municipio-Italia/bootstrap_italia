@@ -166,11 +166,17 @@
             </a>
           {% endif %}
         </div>
-        <div class="collapse" id="{{ _body_id }}" role="region" aria-labelledby="{{ _header_id }}">
+        {% set _more_panel %}
           <div class="collapse-body">
             {{ more_body }}
           </div>
-        </div>
+        {% endset %}
+        {% include 'bootstrap_italia:collapse' with {
+          id: _body_id,
+          labelledby: _header_id,
+          attributes: create_attribute(),
+          content: _more_panel,
+        } only %}
       </div>
     {% elseif _layout == 'highlight' %}
       {{ _callout_title }}
