@@ -1,0 +1,48 @@
+{% stories collapse with { title: 'Bootstrap Italia/Components/Collapse' } %}
+
+  {% story default with { name: '1. With toggle' } %}
+    {% set content %}<div class="card card-body">Contenuto del pannello comprimibile.</div>{% endset %}
+    {% include 'bootstrap_italia:collapse' with {
+      id: 'collapse-default',
+      toggle: { label: 'Mostra dettagli' },
+      content: content,
+    } only %}
+  {% endstory %}
+
+  {% story expanded with { name: '2. Expanded' } %}
+    {% set content %}<div class="card card-body">Pannello aperto al caricamento.</div>{% endset %}
+    {% include 'bootstrap_italia:collapse' with {
+      id: 'collapse-expanded',
+      expanded: true,
+      toggle: { label: 'Nascondi dettagli', outline: true },
+      content: content,
+    } only %}
+  {% endstory %}
+
+  {% story external_trigger with { name: '3. External trigger, named region' } %}
+    <h3 id="collapse-region-title">
+      <button type="button" class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#collapse-region" aria-expanded="false" aria-controls="collapse-region">Orari di apertura</button>
+    </h3>
+    {% set content %}<p>Dal lunedì al venerdì, 9-13.</p>{% endset %}
+    {% include 'bootstrap_italia:collapse' with {
+      id: 'collapse-region',
+      labelledby: 'collapse-region-title',
+      content: content,
+    } only %}
+  {% endstory %}
+
+  {% story multi with { name: '4. Multiple targets' } %}
+    <button type="button" class="btn btn-primary" data-bs-toggle="collapse" data-bs-target=".multi-collapse" aria-expanded="false" aria-controls="collapse-multi-1 collapse-multi-2">Mostra entrambi</button>
+    <div class="row mt-3">
+      <div class="col">
+        {% set content_1 %}<div class="card card-body">Primo pannello.</div>{% endset %}
+        {% include 'bootstrap_italia:collapse' with { id: 'collapse-multi-1', attributes: create_attribute({ class: ['multi-collapse'] }), content: content_1 } only %}
+      </div>
+      <div class="col">
+        {% set content_2 %}<div class="card card-body">Secondo pannello.</div>{% endset %}
+        {% include 'bootstrap_italia:collapse' with { id: 'collapse-multi-2', attributes: create_attribute({ class: ['multi-collapse'] }), content: content_2 } only %}
+      </div>
+    </div>
+  {% endstory %}
+
+{% endstories %}

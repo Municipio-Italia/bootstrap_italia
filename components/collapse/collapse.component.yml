@@ -1,0 +1,54 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Collapse
+status: experimental
+description: 'Collapsible panel driven by the Bootstrap Collapse plugin, with an optional toggle button. Base for accordion-item and the callout more layout.'
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'Panel ID'
+      description: 'HTML id of the collapsible panel; the toggle references it in data-bs-target and aria-controls.'
+    expanded:
+      type: boolean
+      title: 'Expanded'
+      description: 'Whether the panel starts open (.show). The toggle gets aria-expanded accordingly.'
+    parent_id:
+      type: string
+      title: 'Parent ID'
+      description: 'Optional id of a parent element. When set, it is emitted as data-bs-parent so opening this panel closes the other panels of the same parent.'
+    labelledby:
+      type: string
+      title: 'Labelled by'
+      description: 'Optional id of the element naming the panel. When set, the panel becomes a region (role="region" + aria-labelledby).'
+    toggle:
+      type: object
+      title: 'Toggle'
+      description: 'Optional context forwarded to bootstrap_italia:button, rendered before the panel and wired to it (data-bs-toggle, data-bs-target, aria-expanded, aria-controls). Omit it when the trigger lives elsewhere.'
+      properties:
+        label:
+          type: string
+        color:
+          type: string
+        size:
+          type: string
+        outline:
+          type: boolean
+        icon:
+          type: object
+        icon_position:
+          type: string
+        attributes:
+          type: object
+      required:
+        - label
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the panel element (.collapse).'
+  required:
+    - id
+slots:
+  content:
+    title: Content
+    description: 'Content of the collapsible panel.'

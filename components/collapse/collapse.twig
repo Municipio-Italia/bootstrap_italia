@@ -1,0 +1,99 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Collapse component.
+ *
+ * Collapsible panel driven by the Bootstrap Collapse plugin of the library
+ * (no component JS). Optionally renders its own toggle button through
+ * `bootstrap_italia:button`; when the trigger lives elsewhere (accordion
+ * header, callout toggle) omit `toggle` and wire the trigger to `id`.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/collapse/
+ *
+ * Last revision: v3.0.0-alpha.8
+ *
+ * Props:
+ *   - id         (string, required): HTML id of the panel.
+ *   - expanded   (boolean): Whether the panel starts open. Defaults to `false`.
+ *   - parent_id  (string): Optional id of a parent element, emitted as
+ *                          `data-bs-parent` (only one panel of the parent
+ *                          open at a time).
+ *   - labelledby (string): Optional id of the element naming the panel. When
+ *                          set, the panel gets `role="region"` and
+ *                          `aria-labelledby`.
+ *   - toggle     (object): Optional context forwarded to
+ *                          `bootstrap_italia:button` (`label` required). The
+ *                          collapse wiring is added to its attributes.
+ *   - attributes (Drupal\Core\Template\Attribute): Attributes applied to the
+ *                          panel element; use them to add classes such as
+ *                          `accordion-collapse` or `multi-collapse`.
+ *
+ * Slots:
+ *   - content: Content of the panel.
+ *
+ * Accessibility:
+ *   - the trigger must be a `<button>` (or carry `role="button"`) and expose
+ *     `aria-expanded` and `aria-controls`: the built-in toggle does it, an
+ *     external trigger must do it too; the plugin keeps `aria-expanded` in
+ *     sync;
+ *   - pass `labelledby` when the panel is a meaningful section, so it is
+ *     announced as a named region.
+ *
+ * ── Usage: with built-in toggle ──────────────────────────────────────────
+ *   {% set content %}<div class="card card-body">Contenuto.</div>{% endset %}
+ *   {% include 'bootstrap_italia:collapse' with {
+ *     id: 'collapse-1',
+ *     toggle: { label: 'Mostra dettagli' },
+ *     content: content,
+ *   } only %}
+ *
+ * ── Usage: panel only, external trigger ──────────────────────────────────
+ *   {% include 'bootstrap_italia:collapse' with {
+ *     id: 'panel-1',
+ *     labelledby: 'panel-1-heading',
+ *     attributes: create_attribute({ class: ['accordion-collapse'] }),
+ *     content: content,
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _expanded = expanded ?? false %}
+  {% set _parent_id = parent_id|default('') %}
+  {% set _labelledby = labelledby|default('') %}
+  {% set _toggle = toggle|default({}) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _classes = ['collapse', _expanded ? 'show']|filter(c => c is not empty) %}
+  {% set _attributes = _attributes
+    .setAttribute('id', id)
+    .setAttribute('class', _classes|merge(_attributes.class|default([])))
+  %}
+  {% if _parent_id is not empty %}
+    {% set _attributes = _attributes.setAttribute('data-bs-parent', '#' ~ _parent_id) %}
+  {% endif %}
+  {% if _labelledby is not empty %}
+    {% set _attributes = _attributes
+      .setAttribute('role', 'region')
+      .setAttribute('aria-labelledby', _labelledby)
+    %}
+  {% endif %}
+
+  {# Component #}
+  {% if _toggle is not empty %}
+    {% include 'bootstrap_italia:button' with _toggle|merge({
+      type: 'button',
+      url: '',
+      attributes: (_toggle.attributes|default(create_attribute()))
+        .setAttribute('data-bs-toggle', 'collapse')
+        .setAttribute('data-bs-target', '#' ~ id)
+        .setAttribute('aria-expanded', _expanded ? 'true' : 'false')
+        .setAttribute('aria-controls', id),
+    }) only %}
+  {% endif %}
+  <div{{ _attributes }}>
+    {{ content }}
+  </div>
+{% endapply %}
