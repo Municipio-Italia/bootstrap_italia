@@ -1,0 +1,158 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Avatar component.
+ *
+ * Circular avatar with one content type, chosen by precedence: `image`, then
+ * `icon`, then `initials`. Optional presence or status indicator.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/componenti/avatar/
+ *
+ * Last revision: v3.0.0-alpha.8
+ *
+ * Props:
+ *   - variant      (string): Optional SDC variant (`primary`, `secondary`)
+ *                            deriving the default of `color`.
+ *   - label        (string): Accessible name (image `alt` or visually hidden
+ *                            text). Empty means decorative.
+ *   - image        (object): { src }. Image avatar.
+ *   - icon         (object): Context forwarded to `bootstrap_italia:icon`,
+ *                            always decorative. Default color: `secondary`,
+ *                            `inverse` on a colored avatar.
+ *   - initials     (string): Letters shown when there is no image or icon.
+ *   - size         (string): `xs`, `sm`, `md`, `lg`, `xl`, `xxl`, or empty.
+ *   - color        (string): `primary`, `secondary`, or empty.
+ *   - url          (string): Renders the avatar as `<a>`.
+ *   - presence     (string): `active`, `busy`, `hidden`, or empty.
+ *   - status       (string): `approved`, `declined`, `notify`, or empty.
+ *   - status_label (string): Text announced for the status indicator.
+ *   - attributes   (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - give `label` unless the same name is visible next to the avatar: an
+ *     empty label renders the image with `alt=""` + `aria-hidden` and no
+ *     hidden text;
+ *   - initials and icons are hidden from assistive technologies; the name
+ *     is exposed through a `.visually-hidden` span;
+ *   - presence and status are announced through translated visually hidden
+ *     text, never by color alone;
+ *   - a linked avatar needs a non-empty `label`, otherwise the link has no
+ *     accessible name.
+ *
+ * Out of scope (compose at a higher level): avatar groups and stacked lists,
+ * extra text wrapper, tooltip.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:avatar' with {
+ *     label: 'Mario Rossi',
+ *     image: { src: '/path/mario.jpg' },
+ *     size: 'lg',
+ *     presence: 'active',
+ *   } only %}
+ *
+ *   {% include 'bootstrap_italia:avatar' with {
+ *     variant: 'primary',
+ *     label: 'Mario Rossi',
+ *     initials: 'MR',
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _variant = variant|default('') %}
+  {% set _variant_color = _variant in ['primary', 'secondary'] ? _variant : '' %}
+
+  {% set _label = label|default('') %}
+  {% set _image = image|default({}) %}
+  {% set _icon = icon|default({}) %}
+  {% set _initials = initials|default('') %}
+  {% set _size = size|default('') %}
+  {% set _color = color|default(_variant_color) %}
+  {% set _url = url|default('') %}
+  {% set _presence = presence|default('') %}
+  {% set _status = status|default('') %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {% set _presence_labels = {
+    'active': 'Presence: active'|t,
+    'busy': 'Presence: busy'|t,
+    'hidden': 'Presence: invisible'|t,
+  } %}
+  {% set _status_labels = {
+    'approved': 'Status: approved'|t,
+    'declined': 'Status: declined'|t,
+    'notify': 'Notification'|t,
+  } %}
+  {% set _status_icons = { 'approved': 'it-check', 'declined': 'it-close' } %}
+  {% set _status_label = status_label|default(_status_labels[_status]|default('')) %}
+
+  {# Configuration #}
+  {% set _tag = _url is not empty ? 'a' : 'div' %}
+  {% set _classes = [
+    'avatar',
+    _color is not empty ? 'avatar-' ~ _color,
+    _size is not empty ? 'size-' ~ _size,
+  ]|filter(c => c is not empty) %}
+  {% set _attributes = _attributes.setAttribute('class', _classes|merge(_attributes.class|default([]))) %}
+  {% if _tag == 'a' %}
+    {% set _attributes = _attributes.setAttribute('href', _url) %}
+  {% endif %}
+
+  {# Component #}
+  <{{ _tag }}{{ _attributes }}>
+    {% if _image.src is not empty %}
+      {% if _label is not empty %}
+        <img src="{{ _image.src }}" alt="{{ _label }}">
+      {% else %}
+        <img src="{{ _image.src }}" alt="" aria-hidden="true">
+      {% endif %}
+    {% else %}
+      {% if _icon.name is not empty %}
+        {% include 'bootstrap_italia:icon' with _icon|merge({
+          color: _icon.color|default(_color is not empty ? 'inverse' : 'secondary'),
+          label: '',
+          decorative: true,
+          attributes: _icon.attributes|default(create_attribute()),
+        }) only %}
+      {% elseif _initials is not empty %}
+        <p aria-hidden="true">{{ _initials }}</p>
+      {% endif %}
+      {% if _label is not empty %}
+        <span class="visually-hidden">{{ _label }}</span>
+      {% endif %}
+    {% endif %}
+
+    {% if _presence is not empty %}
+      <div class="avatar-presence {{ _presence }}">
+        {% if _presence == 'busy' %}
+          {% include 'bootstrap_italia:icon' with {
+            name: 'it-minus',
+            color: 'inverse',
+            decorative: true,
+            attributes: create_attribute(),
+          } only %}
+        {% endif %}
+        <span class="visually-hidden">{{ _presence_labels[_presence] }}</span>
+      </div>
+    {% endif %}
+
+    {% if _status is not empty %}
+      <div class="avatar-status {{ _status }}">
+        {% if _status_icons[_status] is defined %}
+          {% include 'bootstrap_italia:icon' with {
+            name: _status_icons[_status],
+            color: 'inverse',
+            decorative: true,
+            attributes: create_attribute(),
+          } only %}
+        {% endif %}
+        {% if _status_label is not empty %}
+          <span class="visually-hidden">{{ _status_label }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </{{ _tag }}>
+{% endapply %}

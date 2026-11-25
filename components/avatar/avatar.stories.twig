@@ -1,0 +1,44 @@
+{% stories avatar with { title: 'Bootstrap Italia/Components/Avatar' } %}
+
+  {% story image with { name: '1. Image, sizes' } %}
+    {% for size in ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'] %}
+      {% include 'bootstrap_italia:avatar' with {
+        label: 'Mario Rossi',
+        image: { src: 'https://picsum.photos/96/96?image=1012' },
+        size: size,
+      } only %}
+    {% endfor %}
+  {% endstory %}
+
+  {% story initials with { name: '2. Initials (variants)' } %}
+    {% include 'bootstrap_italia:avatar' with { variant: 'primary', label: 'Mario Rossi', initials: 'MR', size: 'lg' } only %}
+    {% include 'bootstrap_italia:avatar' with { variant: 'secondary', label: 'Anna Bianchi', initials: 'AB', size: 'lg' } only %}
+    {% include 'bootstrap_italia:avatar' with { label: 'Luca Verdi', initials: 'LV', size: 'lg' } only %}
+  {% endstory %}
+
+  {% story icon with { name: '3. Icon' } %}
+    {% include 'bootstrap_italia:avatar' with { label: 'Utente anonimo', icon: { name: 'it-user' }, size: 'lg' } only %}
+    {% include 'bootstrap_italia:avatar' with { color: 'primary', label: 'Utente anonimo', icon: { name: 'it-user' }, size: 'lg' } only %}
+  {% endstory %}
+
+  {% story link with { name: '4. Link' } %}
+    {% include 'bootstrap_italia:avatar' with { url: '#', label: 'Profilo di Mario Rossi', initials: 'MR', color: 'primary', size: 'xl' } only %}
+  {% endstory %}
+
+  {% story indicators with { name: '5. Presence and status' } %}
+    {% for presence in ['active', 'busy', 'hidden'] %}
+      {% include 'bootstrap_italia:avatar' with { label: 'Mario Rossi', initials: 'MR', color: 'secondary', size: 'xl', presence: presence } only %}
+    {% endfor %}
+    {% include 'bootstrap_italia:avatar' with { label: 'Mario Rossi', initials: 'MR', color: 'secondary', size: 'xl', status: 'approved' } only %}
+    {% include 'bootstrap_italia:avatar' with { label: 'Mario Rossi', initials: 'MR', color: 'secondary', size: 'xl', status: 'declined' } only %}
+    {% include 'bootstrap_italia:avatar' with { label: 'Mario Rossi', initials: 'MR', color: 'secondary', size: 'xl', status: 'notify', status_label: '3 nuovi messaggi' } only %}
+  {% endstory %}
+
+  {% story decorative with { name: '6. Decorative, next to visible name' } %}
+    <span class="d-inline-flex align-items-center">
+      {% include 'bootstrap_italia:avatar' with { image: { src: 'https://picsum.photos/96/96?image=1012' }, size: 'sm' } only %}
+      <span>Mario Rossi</span>
+    </span>
+  {% endstory %}
+
+{% endstories %}

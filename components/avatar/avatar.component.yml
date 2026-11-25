@@ -1,0 +1,77 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Avatar
+status: experimental
+description: 'Circular avatar showing an image, initials or an icon, with optional presence or status indicator. Renders an <a> when url is set.'
+variants:
+  primary:
+    title: 'Primary'
+    description: 'Preconfigures color as primary (initials and icon avatars).'
+  secondary:
+    title: 'Secondary'
+    description: 'Preconfigures color as secondary (initials and icon avatars).'
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: 'Label'
+      description: 'Accessible name of the person or entity (e.g. full name). Used as image alt or as visually hidden text. When empty, the avatar is decorative: use it only next to visible text carrying the same name.'
+    image:
+      type: object
+      title: 'Image'
+      description: 'Image avatar. Takes precedence over icon and initials.'
+      properties:
+        src:
+          type: string
+          title: 'Source URL'
+      required:
+        - src
+    icon:
+      type: object
+      title: 'Icon'
+      description: 'Icon avatar, forwarded to bootstrap_italia:icon as a decorative icon. Takes precedence over initials.'
+      properties:
+        name:
+          type: string
+        color:
+          type: string
+        attributes:
+          type: object
+      required:
+        - name
+    initials:
+      type: string
+      title: 'Initials'
+      description: 'One or two letters shown when there is no image or icon. Hidden from assistive technologies; label provides the accessible name.'
+    size:
+      type: string
+      title: 'Size'
+      description: 'Avatar size. Empty for the library default.'
+      enum: ['', 'xs', 'sm', 'md', 'lg', 'xl', 'xxl']
+    color:
+      type: string
+      title: 'Color'
+      description: 'Background color for initials and icon avatars. Overrides the value derived from variant.'
+      enum: ['', 'primary', 'secondary']
+    url:
+      type: string
+      title: 'URL'
+      description: 'When set, the avatar is rendered as a link.'
+    presence:
+      type: string
+      title: 'Presence'
+      description: 'Optional presence indicator, announced through visually hidden text.'
+      enum: ['', 'active', 'busy', 'hidden']
+    status:
+      type: string
+      title: 'Status'
+      description: 'Optional status indicator, announced through visually hidden text.'
+      enum: ['', 'approved', 'declined', 'notify']
+    status_label:
+      type: string
+      title: 'Status label'
+      description: 'Visually hidden text of the status indicator. Defaults to a translated label per status; set it for notify (e.g. "3 new messages").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root .avatar element.'
