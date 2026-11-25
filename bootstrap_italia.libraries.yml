@@ -10,3 +10,23 @@ global:
       /libraries/italia.bootstrap-italia/css/bootstrap-italia.min.css: { minified: true }
   js:
     /libraries/italia.bootstrap-italia/js/bootstrap-italia.min.js: { minified: true }
+
+# Web fonts of the library (Titillium, Lora, Roboto Mono). The library CSS has
+# no @font-face rules: js/fonts.js injects them with bootstrap.loadFonts().
+# Sub-themes can disable it with `libraries-override: bootstrap_italia/fonts:
+# false` or change drupalSettings.bootstrapItalia.fonts.
+fonts:
+  js:
+    js/fonts.js: {}
+  dependencies:
+    - core/drupalSettings
+    - bootstrap_italia/global
+  drupalSettings:
+    bootstrapItalia:
+      fonts:
+        path: ''
+        titillium: web
+        fonts:
+          - titillium
+          - lora
+          - roboto-mono

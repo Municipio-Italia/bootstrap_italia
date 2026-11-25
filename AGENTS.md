@@ -135,6 +135,20 @@ It must not own:
 - project-specific JS
 - rebuild logic for upstream assets
 
+Components never ship their own CSS or JS libraries. Theme-wide integration
+JS is allowed only as small, plain files under `js/` (no npm build, no `dist/`)
+declared as theme libraries that a sub-theme can disable with
+`libraries-override` or tune through `drupalSettings`.
+
+Current theme-wide integration:
+
+- `bootstrap_italia/fonts` (`js/fonts.js`): the library CSS has no
+  `@font-face` rules, so the file calls `bootstrap.loadFonts()` on the library
+  `fonts/` folder. Settings live in `drupalSettings.bootstrapItalia.fonts`
+  (`path`, `titillium: web|sans-pro`, `fonts: [titillium, lora, roboto-mono]`);
+  a sub-theme disables it with `bootstrap_italia/fonts: false` or changes the
+  settings with `hook_js_settings_alter()`.
+
 ## Component System
 
 v3 has one component system only:
