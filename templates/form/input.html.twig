@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – generic `<input>` (core `input` and the suggestions
+ * without a dedicated template).
+ *
+ * Text-like types get `.form-control` (AGID); checkbox, radio, hidden, range,
+ * color and file keep the bare input (AGID checkbox/radio have no class, the
+ * library styles them through `.form-check`). A control with validation
+ * errors (core adds `.error` and `aria-invalid`) gets `.is-invalid`.
+ * The core class `form-text` (textfield, password) is removed: in Bootstrap
+ * Italia it is the help text style (margin, secondary color) and would shift
+ * the field; no core JS uses it on inputs.
+ *
+ * Library plugin: text-like inputs are initialized by `Input` (floating label)
+ * through the theme behavior (js/plugins.js), so they also work on AJAX
+ * content.
+ *
+ * Available variables:
+ *   - attributes: HTML attributes for the input element.
+ *   - children: Optional additional rendered elements.
+ */
+#}
+{% set _type = attributes.type ~ '' %}
+{% set _form_control = _type in ['text', 'email', 'tel', 'url', 'search', 'date', 'time', 'datetime-local', 'month', 'week'] %}
+{% set _attributes = attributes.removeClass('form-text').addClass([
+  _form_control ? 'form-control',
+  attributes.hasClass('error') ? 'is-invalid',
+]|filter(c => c)) %}
+<input{{ _attributes }} />{{ children }}

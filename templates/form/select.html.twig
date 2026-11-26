@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – select (core `select`).
+ *
+ * AGID: a bare `<select>` (no class) inside `div.select-wrapper`, which the
+ * form-element template prints around label and select. A control with
+ * validation errors gets `.is-invalid`. No JS: the library `Input` plugin
+ * ignores selects.
+ *
+ * Available variables:
+ *   - attributes: HTML attributes for the select tag.
+ *   - options: The option element children.
+ */
+#}
+<select{{ attributes.addClass(attributes.hasClass('error') ? ['is-invalid'] : []) }}>
+  {% for option in options %}
+    {% if option.type == 'optgroup' %}
+      <optgroup label="{{ option.label }}">
+        {% for sub_option in option.options %}
+          <option value="{{ sub_option.value }}"{{ sub_option.selected ? ' selected="selected"' }}>{{ sub_option.label }}</option>
+        {% endfor %}
+      </optgroup>
+    {% elseif option.type == 'option' %}
+      <option value="{{ option.value }}"{{ option.selected ? ' selected="selected"' }}>{{ option.label }}</option>
+    {% endif %}
+  {% endfor %}
+</select>

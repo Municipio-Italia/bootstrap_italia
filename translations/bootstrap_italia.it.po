@@ -215,3 +215,15 @@ msgstr "Oggi"
 msgctxt "Bootstrap Italia bottom navigation landmark"
 msgid "Bottom navigation"
 msgstr "Navigazione inferiore"
+
+msgctxt "Bootstrap Italia input number"
+msgid "Increase value"
+msgstr "Aumenta valore"
+
+msgctxt "Bootstrap Italia input number"
+msgid "Decrease value"
+msgstr "Diminuisci valore"
+
+msgctxt "Bootstrap Italia input password"
+msgid "Show/Hide password"
+msgstr "Mostra/Nascondi password"

@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – details (core `details`).
+ *
+ * AGID has no `<details>` component, and the accordion (button + collapse,
+ * JS) does not fit the core contract (#open, errors that open the element).
+ * The native `<details>/<summary>` stay, with Bootstrap Italia utilities:
+ * bordered block, bold summary, padded body. Errors use
+ * `div.form-feedback.text-danger`.
+ *
+ * Available variables: see core details.html.twig.
+ */
+#}
+{%
+  set summary_classes = [
+    'fw-semibold',
+    'py-2',
+    required ? 'js-form-required',
+    required ? 'form-required',
+  ]
+%}
+<details{{ attributes.addClass(['border-bottom', 'mb-4']) }}>
+  {%- if title -%}
+    <summary{{ summary_attributes.addClass(summary_classes) }}>{{ title }}</summary>
+  {%- endif -%}
+  <div class="pt-3">
+    {% if errors %}
+      <div class="form-feedback text-danger">{{ errors }}</div>
+    {% endif %}
+    {%- if description -%}
+      {% set description_attributes = create_attribute({id: attributes['aria-describedby']}) %}
+      <small{{ description_attributes.addClass(['form-text', 'd-block']) }}>{{ description }}</small>
+    {%- endif -%}
+    {{ children }}
+    {{ value }}
+  </div>
+</details>

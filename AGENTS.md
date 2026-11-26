@@ -178,8 +178,21 @@ Current theme-wide integration:
   `drupalSettings.bootstrapItalia.plugins`, a map of plugin name (a key of
   `window.bootstrap`) to selector. Defaults: `ProgressDonut`, `Sticky`,
   `HeaderSticky`, `BackToTop`, `Masonry`, `NavScroll`, `Carousel`,
-  `ScrollSpy`, `VideoPlayer`, `Tab`, plus `Tooltip` and `Popover`, which
-  the library never initializes by itself (opt-in, as in Bootstrap).
+  `ScrollSpy`, `VideoPlayer`, `Tab`, `Input`, `InputNumber`,
+  `InputPassword`, plus `Tooltip` and `Popover`, which the library never
+  initializes by itself (opt-in, as in Bootstrap).
+- Form plugins: the library initializes `Input`, `InputNumber` and
+  `InputPassword` on DOMContentLoaded only, and `InputPassword` only on the
+  first password field of the page (`findOne`). The map registers all three
+  with selectors that follow the markup of `templates/form/` (`input.form-control`,
+  `.input-number > input[data-bs-input]`, `input[data-bs-input][type=password]`)
+  and the library exclusions, so every field works, AJAX forms included.
+  The `Input` selector excludes `[data-bs-input]`, not `[type=password]`: a
+  password shown as text keeps its `InputPassword` instance and must not get
+  a second one (the library allows one instance per element).
+  Dispose on unload removes the instance handlers bound to the input; the
+  ones bound by the library to the label or the show/hide button go away
+  with the replaced markup.
 - The behavior is idempotent: `once()` per plugin plus
   `getOrCreateInstance()`, so it never re-initializes an element the library
   or a previous attach already initialized. On detach with the `unload`

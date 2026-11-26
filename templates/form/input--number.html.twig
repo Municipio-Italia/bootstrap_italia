@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – number field (core `input__number`) as the AGID
+ * "Input numerico" component.
+ *
+ * `div.input-group.input-number > input.form-control[data-bs-input]` +
+ * `span.input-group-text.align-buttons > button.input-number-add|sub`.
+ * The `InputNumber` plugin binds the buttons and the min/max/step checks; it
+ * is initialized by the theme behavior (js/plugins.js), so it also works on
+ * AJAX content. The label is always `.active` (form-element template).
+ *
+ * AGID deviations:
+ *   - the buttons have `type="button"`: AGID omits it, which inside a form
+ *     makes them submit buttons when JS is missing;
+ *   - the buttons are disabled when the field is disabled or read-only, as in
+ *     AGID; the wrapper gets `.disabled` only for a disabled field.
+ *
+ * Available variables:
+ *   - attributes: HTML attributes for the input element.
+ *   - children: Optional additional rendered elements.
+ */
+#}
+{% set _disabled = attributes.disabled is not empty %}
+{% set _locked = _disabled or attributes.readonly is not empty %}
+{% set _attributes = attributes
+  .addClass(['form-control', attributes.hasClass('error') ? 'is-invalid']|filter(c => c))
+  .setAttribute('data-bs-input', '') %}
+<div class="input-group input-number{{ _disabled ? ' disabled' }}">
+  <input{{ _attributes }} />
+  <span class="input-group-text align-buttons flex-column">
+    <button type="button" class="input-number-add"{{ _locked ? ' disabled' }}><span class="visually-hidden">{{ 'Increase value'|t({}, {'context': 'Bootstrap Italia input number'}) }}</span></button>
+    <button type="button" class="input-number-sub"{{ _locked ? ' disabled' }}><span class="visually-hidden">{{ 'Decrease value'|t({}, {'context': 'Bootstrap Italia input number'}) }}</span></button>
+  </span>
+</div>{{ children }}

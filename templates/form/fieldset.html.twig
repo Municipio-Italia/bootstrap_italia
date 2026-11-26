@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – fieldset (core `fieldset`, also the wrapper of the
+ * `radios` and `checkboxes` groups).
+ *
+ * AGID: `fieldset > legend` followed by the fields (e.g. the `div.form-check`
+ * items of a checkbox or radio group). The core legend span and
+ * `fieldset-wrapper` div are dropped: no core JS depends on them. Errors use
+ * `div.form-feedback.text-danger`, the description `small.form-text`.
+ * `mb-4` separates consecutive groups, as `.form-group` does for fields.
+ *
+ * Available variables: see core fieldset.html.twig.
+ */
+#}
+{%
+  set classes = [
+    'js-form-item',
+    'form-item',
+    'js-form-wrapper',
+    'form-wrapper',
+    'mb-4',
+  ]
+%}
+{%
+  set legend_classes = [
+    required ? 'js-form-required',
+    required ? 'form-required',
+  ]
+%}
+<fieldset{{ attributes.addClass(classes) }}>
+  <legend{{ legend.attributes.addClass(legend_classes) }}>{{ legend.title }}</legend>
+  {% if description_display == 'before' and description.content %}
+    <small{{ description.attributes.addClass(['form-text', 'd-block']) }}>{{ description.content }}</small>
+  {% endif %}
+  {% if errors %}
+    <div class="form-feedback text-danger">{{ errors }}</div>
+  {% endif %}
+  {% if prefix %}
+    <span class="field-prefix">{{ prefix }}</span>
+  {% endif %}
+  {{ children }}
+  {% if suffix %}
+    <span class="field-suffix">{{ suffix }}</span>
+  {% endif %}
+  {% if description_display in ['after', 'invisible'] and description.content %}
+    <small{{ description.attributes.addClass(['form-text', 'd-block']) }}>{{ description.content }}</small>
+  {% endif %}
+</fieldset>

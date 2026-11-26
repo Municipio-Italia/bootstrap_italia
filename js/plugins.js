@@ -14,6 +14,16 @@
  * library (opt-in, as in Bootstrap): they are registered here so that every
  * `[data-bs-toggle="tooltip|popover"]` works, AJAX content included; dispose
  * on unload also removes a tooltip or popover still open on replaced markup.
+ * Input, InputNumber and InputPassword (floating label, number buttons,
+ * show/hide password) are initialized by the library on DOMContentLoaded
+ * only, so fields in forms rebuilt or loaded via AJAX would stay inert; they
+ * are registered here with selectors that mirror the library exclusions.
+ * Input skips every `[data-bs-input]` field (password and number, handled by
+ * their own plugins), time and autocomplete fields: the library keeps one
+ * instance per element, and a password shown as text must not be matched
+ * again by Input on a later attach. InputPassword in particular is initialized by the
+ * library on the first password field of the page only
+ * (`SelectorEngine.findOne`): the selector here matches every field.
  * AcceptOverlay is not registered by default: it needs
  * a per-element config (`service`) that a generic call cannot pass.
  *

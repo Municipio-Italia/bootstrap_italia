@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – container (core `container`, also used by the form
+ * `actions` element).
+ *
+ * AGID has no wrapper markup for groups of fields: the container is a plain
+ * `<div>` with the core classes (needed by #states and AJAX). The form
+ * actions (`.form-actions`) get a small flex row with a gap, so that several
+ * buttons are spaced as in the AGID form example.
+ *
+ * Available variables:
+ *   - attributes: HTML attributes for the containing element.
+ *   - children: The rendered child elements of the container.
+ *   - has_parent: A flag to indicate that the container has one or more
+ *     parent containers.
+ */
+#}
+{%
+  set classes = [
+    has_parent ? 'js-form-wrapper',
+    has_parent ? 'form-wrapper',
+    attributes.hasClass('form-actions') ? 'd-flex',
+    attributes.hasClass('form-actions') ? 'flex-wrap',
+    attributes.hasClass('form-actions') ? 'gap-2',
+  ]|filter(c => c)
+%}
+<div{{ attributes.addClass(classes) }}>{{ children }}</div>

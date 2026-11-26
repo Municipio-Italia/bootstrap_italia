@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – form (core `form`).
+ *
+ * AGID: a plain `<form>`; the field markup comes from the form-element,
+ * input, select, textarea and fieldset templates. Client-side validation
+ * (`needs-validation`, JustValidate) is not enabled here: Drupal validates on
+ * the server and the errors use the AGID classes (`is-invalid`,
+ * `form-feedback text-danger`).
+ *
+ * Available variables:
+ *   - attributes: A list of HTML attributes for the wrapper element.
+ *   - children: The child elements of the form.
+ */
+#}
+<form{{ attributes }}>
+  {{ children }}
+</form>

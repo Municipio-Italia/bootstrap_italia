@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – textarea (core `textarea`).
+ *
+ * AGID: `textarea.form-control` after the label in `.form-group`; the core
+ * wrapper (`form-textarea-wrapper`) stays because text formats and resizing
+ * rely on it. A control with validation errors gets `.is-invalid`. The
+ * floating label is handled by the `Input` plugin (js/plugins.js).
+ *
+ * Available variables:
+ *   - wrapper_attributes: A list of HTML attributes for the wrapper element.
+ *   - attributes: A list of HTML attributes for the <textarea> element.
+ *   - resizable: An indicator for whether the textarea is resizable.
+ *   - required: An indicator for whether the textarea is required.
+ *   - value: The textarea content.
+ */
+#}
+<div{{ wrapper_attributes }}>
+  <textarea{{ attributes.addClass(['form-control', attributes.hasClass('error') ? 'is-invalid']|filter(c => c)) }}>{{ value }}</textarea>
+</div>

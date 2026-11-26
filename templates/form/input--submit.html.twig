@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – form buttons (core `input__submit`, used by the
+ * `submit` and `button` elements).
+ *
+ * Maps the core button types to Bootstrap Italia buttons: `button--primary`
+ * → `btn-primary`, `button--danger` → `btn-danger`, any other button →
+ * `btn-outline-primary` (AGID form example: primary action filled, secondary
+ * outline). The core classes stay for core JS.
+ *
+ * Available variables:
+ *   - attributes: HTML attributes for the input element.
+ *   - children: Optional additional rendered elements.
+ */
+#}
+{% set _variant = attributes.hasClass('button--primary') ? 'btn-primary'
+  : (attributes.hasClass('button--danger') ? 'btn-danger' : 'btn-outline-primary') %}
+<input{{ attributes.addClass(['btn', _variant]) }} />{{ children }}
