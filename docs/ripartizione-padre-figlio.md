@@ -63,6 +63,11 @@ Stato al 26/11/2026.
   componenti di presentazione con markup beta.9. Ricevono dati già costruiti
   (colonne, titoli, immagine, CTA; voci con icona, badge, segnalazione) e non
   conoscono i menu Drupal.
+- `templates/form/` (86ae39d): template dei form del core con il markup
+  AGID; `Input`, `InputNumber` e `InputPassword` nella mappa di
+  `js/plugins.js`, quindi inizializzati anche sui form AJAX.
+- `templates/navigation/menu.html.twig` (29d718e): menu generico come lista
+  di link AGID, senza alcun nome di menu.
 
 **Oggi nel figlio (`tema-municipio3`), da ripartire con questa regola**
 
@@ -90,16 +95,22 @@ Checklist per applicare il criterio. Stato al 26/11/2026.
 - [x] Mappa generica dei plugin in `js/plugins.js`, modificabile dal sottotema.
 - [x] Componente `megamenu` (9daeb8f).
 - [x] Componente `bottomnav` (4cb5c25).
+- [x] Template dei form del core in `templates/form/` (86ae39d).
+- [x] Inizializzazione di `Input`, `InputNumber` e `InputPassword` tramite la
+  mappa di `js/plugins.js`: funziona sui form AJAX e su tutti i campi
+  password, non solo sul primo (86ae39d).
+- [x] `templates/navigation/menu.html.twig` generico (29d718e).
 
 **Da fare nel padre**
 
-- [ ] `templates/` con un `menu.html.twig` generico (stile del design system,
-  nessun nome di menu).
-- [ ] Template dei form del core (`input`, `select`, `fieldset`,
-  `form-element`…).
-- [ ] Inizializzazione dei plugin `Input`, `InputNumber` e `InputPassword` sui
-  form aggiunti via AJAX (oggi non sono nella mappa di `js/plugins.js`).
 - [ ] Componente `video-player` e overlay di consenso (vedi "Caso guida").
+  **Rimandato per decisione del maintainer — richiede prima la scelta sulla
+  policy di consenso/CMP.** Non riprenderlo finché quella scelta non è
+  presa.
+- [ ] Form fuori dal perimetro dei template attuali: toggle
+  (`.toggles`), upload file (`.upload`), autocomplete, misuratore di
+  robustezza della password (la libreria genera l'id fisso `suggestions`,
+  che si duplica con più campi).
 
 **Di competenza del figlio o di un modulo (non nel padre)**
 
