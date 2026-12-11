@@ -1,0 +1,226 @@
+/**
+ * @file
+ * Web fonts of the Bootstrap Italia library: Titillium (Web and Sans Pro),
+ * Lora and Roboto Mono.
+ *
+ * The library CSS ships no @font-face rules. They are declared here and point
+ * at the fonts folder of the library installed in /libraries. Only woff2.
+ * Fonts are fetched by the browser only when a rule uses the family.
+ *
+ * A sub-theme can disable this file with
+ * `libraries-override: bootstrap_italia/fonts: false` (for example to serve
+ * its own fonts) or replace it through libraries-override.
+ *
+ * Font variant: Titillium Sans Pro (design system Italia 3) is the default;
+ * the setting `font_choice` of the theme (theme-settings.php) switches the
+ * order to Titillium Web through the body class `font-titillium-web`.
+ *
+ * Limit: URLs are absolute from the web root, so a site installed in a
+ * sub-directory needs its own file.
+ */
+
+@font-face. Il tema padre li
+// inietta via JS (bootstrap_italia/fonts, disattivata nel .info.yml); qui sono
+// dichiarati in CSS, con gli stessi pesi validati sul tema, puntando ai file
+// della libreria installata dal padre (/libraries/italia.bootstrap-italia,
+// licenza OFL nelle cartelle dei font). Solo woff2.
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Web/titillium-web-v10-latin-ext_latin-300.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Web/titillium-web-v10-latin-ext_latin-300italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Web/titillium-web-v10-latin-ext_latin-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Web/titillium-web-v10-latin-ext_latin-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Web/titillium-web-v10-latin-ext_latin-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Web/titillium-web-v10-latin-ext_latin-600italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Web/titillium-web-v10-latin-ext_latin-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Web/titillium-web-v10-latin-ext_latin-700italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Sans Pro';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Sans_Pro/TitilliumSansPro-Light.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Sans Pro';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Sans_Pro/TitilliumSansPro-LightItalic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Sans Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Sans_Pro/TitilliumSansPro-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Sans Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Sans_Pro/TitilliumSansPro-Italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Sans Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Sans_Pro/TitilliumSansPro-Semibold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Sans Pro';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Sans_Pro/TitilliumSansPro-SemiboldItalic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Sans Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Sans_Pro/TitilliumSansPro-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Sans Pro';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Titillium_Sans_Pro/TitilliumSansPro-BoldItalic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Lora/lora-v20-latin-ext_latin-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Lora/lora-v20-latin-ext_latin-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Lora/lora-v20-latin-ext_latin-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Lora/lora-v20-latin-ext_latin-700italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Roboto_Mono/roboto-mono-v13-latin-ext_latin-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Roboto_Mono/roboto-mono-v13-latin-ext_latin-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Roboto_Mono/roboto-mono-v13-latin-ext_latin-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/libraries/italia.bootstrap-italia/fonts/Roboto_Mono/roboto-mono-v13-latin-ext_latin-700italic.woff2') format('woff2');
+}
+
+:root {
+  --bsi-font-sans: 'Titillium Sans Pro', 'Titillium Web', Geneva, Tahoma, sans-serif;
+}
+
+body.font-titillium-web {
+  --bsi-font-sans: 'Titillium Web', 'Titillium Sans Pro', Geneva, Tahoma, sans-serif;
+}

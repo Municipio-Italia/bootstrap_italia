@@ -155,12 +155,15 @@ declared as theme libraries that a sub-theme can disable with
 
 Current theme-wide integration:
 
-- `bootstrap_italia/fonts` (`js/fonts.js`): the library CSS has no
-  `@font-face` rules, so the file calls `bootstrap.loadFonts()` on the library
-  `fonts/` folder. Settings live in `drupalSettings.bootstrapItalia.fonts`
-  (`path`, `titillium: web|sans-pro`, `fonts: [titillium, lora, roboto-mono]`);
-  a sub-theme disables it with `bootstrap_italia/fonts: false` or changes the
-  settings with `hook_js_settings_alter()`.
+- `bootstrap_italia/fonts` (`css/fonts.css`): the library CSS has no
+  `@font-face` rules, so the file declares Titillium (Web and Sans Pro), Lora
+  and Roboto Mono (woff2, `font-display: swap`) pointing at the library
+  `fonts/` folder. Being CSS, the browser finds the fonts without waiting for
+  JavaScript. A sub-theme disables it with `bootstrap_italia/fonts: false` or
+  replaces the file with `libraries-override`. The font variant is a theme
+  setting, `font_choice` (`titillium_sans_pro` default, `titillium_web`):
+  `src/Hook/FontHook.php` adds the body class `font-titillium-web` and
+  `css/fonts.css` reorders the `--bsi-font-sans` stack.
 - `bootstrap_italia/plugins` (`js/plugins.js`): one theme behavior,
   `Drupal.behaviors.bootstrapItaliaPlugins`, that initializes the library
   plugins on every `Drupal.attachBehaviors()` call, so they also work on

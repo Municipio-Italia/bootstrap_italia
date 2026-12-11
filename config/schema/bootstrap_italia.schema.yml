@@ -1,0 +1,12 @@
+bootstrap_italia.settings:
+  type: theme_settings
+  label: 'Impostazioni del tema Bootstrap Italia'
+  mapping:
+    font_choice:
+      type: string
+      label: 'Font principale del sito'
+      constraints:
+        Choice:
+          choices:
+            - titillium_sans_pro
+            - titillium_web

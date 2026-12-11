@@ -41,7 +41,7 @@ università, enti strumentali, comuni). Municipio3 è soltanto uno dei sottotemi
 | `menu.html.twig` generico (stile del design system, nessun nome di menu) | sì | `menu--<nome>.html.twig` legati ai menu del sito |
 | Regioni | **no** (vedi Decisioni) | sì |
 | Posizionamento dei blocchi, config dei blocchi | — | sì |
-| Librerie della libreria BI3 e behavior di inizializzazione (`js/plugins.js`, `js/fonts.js`) | sì | disattivazione o tuning con `libraries-override` / `hook_js_settings_alter()` |
+| Librerie della libreria BI3 e behavior di inizializzazione (`js/plugins.js`, `css/fonts.css`) | sì | disattivazione o tuning con `libraries-override` / `hook_js_settings_alter()` |
 | Cookiebar, overlay di consenso, video player | componenti | policy di consenso: testi, servizi, memorizzazione, integrazione con la CMP |
 | Webform, Views, Paragraphs | — | moduli di integrazione opzionali (vedi AGENTS.md, "Areas to merge or consolidate" e "Areas to defer") |
 | Palette, logo, asset e CSS/JS di progetto | — | sì (AGENTS.md, "Thin base theme": il padre non li possiede) |
@@ -59,6 +59,8 @@ Stato al 26/11/2026.
   selettore (`VideoPlayer: '[data-bs-video]'`, `HeaderSticky`, `Tab`, …), che il
   sottotema può modificare con `hook_js_settings_alter()`.
 - `bootstrap_italia.info.yml`: nessuna regione dichiarata.
+- `css/fonts.css`: i `@font-face` della libreria (Titillium, Lora, Roboto Mono)
+  al posto del caricamento via JS; il sottotema può disattivarli.
 - `components/megamenu` (9daeb8f) e `components/bottomnav` (4cb5c25):
   componenti di presentazione con markup beta.9. Ricevono dati già costruiti
   (colonne, titoli, immagine, CTA; voci con icona, badge, segnalazione) e non
