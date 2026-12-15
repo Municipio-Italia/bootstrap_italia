@@ -1,0 +1,29 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Back to top
+status: experimental
+description: 'AGID back to top button (`a.back-to-top[data-bs-toggle=backtotop]`): fixed button that appears after scrolling and brings the page back to the top. Driven by the library BackToTop plugin (registered in js/plugins.js).'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/torna-su/"
+props:
+  type: object
+  properties:
+    dark:
+      type: boolean
+      title: 'Dark variant'
+      description: 'White background (`.dark`, inverse of the default). Default false: primary background.'
+    small:
+      type: boolean
+      title: 'Small'
+      description: 'Reduced size (`.back-to-top-small`).'
+    shadow:
+      type: boolean
+      title: 'Shadow'
+      description: 'Default true.'
+    label:
+      type: string
+      title: 'Label'
+      description: 'Visually hidden text. Default "Back to top" (translated "Torna su").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the link.'

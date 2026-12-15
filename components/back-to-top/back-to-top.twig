@@ -1,0 +1,59 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Back to top component.
+ *
+ * `a.back-to-top[data-bs-toggle=backtotop]` with a visually hidden label and
+ * the `it-arrow-up` icon. The button is hidden from assistive technologies
+ * and removed from the tab order (AGID): keyboard users already have the
+ * browser shortcuts to reach the top. The library BackToTop plugin binds the
+ * element once, so it is registered in `js/plugins.js` and also works on
+ * content added by AJAX.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/torna-su/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - dark       (bool):   White background (`.dark`). Default false.
+ *   - small      (bool):   `.back-to-top-small`. Default false.
+ *   - shadow     (bool):   `.shadow`. Default true.
+ *   - label      (string): Hidden text. Default "Back to top" (context
+ *                          "Bootstrap Italia back to top", Italian
+ *                          "Torna su").
+ *   - attributes (Drupal\Core\Template\Attribute): Attributes of the link.
+ *
+ * Slots: none.
+ *
+ * Blocks: none.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:back-to-top' with { shadow: true } only %}
+ */
+#}
+{# Defaults #}
+{% set _dark = dark ?? false %}
+{% set _small = small ?? false %}
+{% set _shadow = shadow ?? true %}
+{% set _label = label|default('Back to top'|t({}, {'context': 'Bootstrap Italia back to top'})) %}
+{% set _attributes = attributes|default(create_attribute()) %}
+
+{# Configuration #}
+{% set _classes = ['back-to-top', _dark ? 'dark', _small ? 'back-to-top-small', _shadow ? 'shadow']|filter(c => c) %}
+{% set _attributes = _attributes
+  .setAttribute('href', '#')
+  .setAttribute('class', _classes|merge(_attributes.class|default([])))
+  .setAttribute('data-bs-toggle', 'backtotop')
+  .setAttribute('aria-hidden', 'true')
+  .setAttribute('tabindex', '-1') %}
+
+{# Component #}
+<a{{ _attributes }}>
+  <span class="visually-hidden">{{ _label }}</span>
+  {% include 'bootstrap_italia:icon' with {
+    name: 'it-arrow-up',
+    color: _dark ? 'primary' : 'inverse',
+    decorative: true,
+  } only %}
+</a>

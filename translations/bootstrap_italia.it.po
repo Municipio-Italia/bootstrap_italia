@@ -227,3 +227,7 @@ msgstr "Diminuisci valore"
 msgctxt "Bootstrap Italia input password"
 msgid "Show/Hide password"
 msgstr "Mostra/Nascondi password"
+
+msgctxt "Bootstrap Italia back to top"
+msgid "Back to top"
+msgstr "Torna su"
