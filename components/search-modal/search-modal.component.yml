@@ -1,0 +1,34 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Search modal
+status: experimental
+description: 'AGID search dialog (`.modal` with a scrollable fullscreen dialog) that holds the site search form, opened by the search button of the header center. Presentation only: the caller passes the form in the `search_form` slot. Render it OUTSIDE the header: `.it-header-wrapper` creates a stacking context and the Bootstrap backdrop, appended to the body, would cover the dialog.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/header/"
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'Id'
+      description: 'id of the modal, the target of the trigger in the header center (`search_modal_id`). Default `modal-header-center-search`: not generated, because the trigger must reference the same value.'
+    modal_size:
+      type: string
+      title: 'Dialog size'
+      description: 'Default fullscreen.'
+      enum: ['', fullscreen, lg, xl]
+    label:
+      type: string
+      title: 'Accessible name'
+      description: 'aria-label of the dialog. Default "Search the site" (translated "Cerca nel sito").'
+    close_label:
+      type: string
+      title: 'Close button label'
+      description: 'aria-label of the close button. Default "Close search window" (translated "Chiudi finestra di ricerca").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root `.modal`.'
+slots:
+  search_form:
+    title: 'Search form'
+    description: 'The form (or block) that performs the search.'

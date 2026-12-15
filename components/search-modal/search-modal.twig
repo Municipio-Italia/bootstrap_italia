@@ -1,0 +1,85 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Search modal component.
+ *
+ * `div.modal.fade[role=dialog] > .modal-dialog.modal-fullscreen >
+ * .modal-content` with a close button in the header and the search form in
+ * the body (inside a `.container`). It is opened by the search button of the
+ * header center (`data-bs-toggle="modal"`, `data-bs-target="#<id>"`), which
+ * is why the id has a fixed default shared with that component.
+ *
+ * Render it outside the header: `.it-header-wrapper` creates a stacking
+ * context, so the Bootstrap backdrop (appended to the body) would cover a
+ * modal placed inside it.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/header/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - id          (string): Modal id. Default `modal-header-center-search`.
+ *   - modal_size  (string): `fullscreen` (default), `lg` or `xl`.
+ *   - label       (string): aria-label of the dialog. Default "Search the
+ *                           site" (context "Bootstrap Italia search modal",
+ *                           Italian "Cerca nel sito").
+ *   - close_label (string): aria-label of the close button. Default "Close
+ *                           search window" (same context, Italian "Chiudi
+ *                           finestra di ricerca").
+ *   - attributes  (Drupal\Core\Template\Attribute): Attributes of the root.
+ *
+ * Slots:
+ *   - search_form: The search form.
+ *
+ * Blocks:
+ *   - search_form: Same content as the slot, for `embed`.
+ *
+ * Accessibility:
+ *   - `role="dialog"` with an accessible name; the Bootstrap modal plugin
+ *     moves focus into the dialog and closes it with Esc;
+ *   - the close button has an accessible name, its icon is decorative.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:search-modal' with {
+ *     search_form: form_markup,
+ *   } only %}
+ */
+#}
+{# Defaults #}
+{% set _id = id|default('modal-header-center-search') %}
+{% set _modal_size = modal_size|default('fullscreen') %}
+{% set _label = label|default('Search the site'|t({}, {'context': 'Bootstrap Italia search modal'})) %}
+{% set _close_label = close_label|default('Close search window'|t({}, {'context': 'Bootstrap Italia search modal'})) %}
+{% set _attributes = attributes|default(create_attribute()) %}
+
+{# Configuration #}
+{% set _attributes = _attributes
+  .setAttribute('class', ['modal', 'fade']|merge(_attributes.class|default([])))
+  .setAttribute('tabindex', '-1')
+  .setAttribute('role', 'dialog')
+  .setAttribute('id', _id)
+  .setAttribute('aria-label', _label)
+  .setAttribute('aria-hidden', 'true') %}
+
+{# Component #}
+<div{{ _attributes }}>
+  <div class="modal-dialog modal-{{ _modal_size }} modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="{{ _close_label }}">
+          {% include 'bootstrap_italia:icon' with {
+            name: 'it-close-big',
+            size: 'sm',
+            decorative: true,
+          } only %}
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          {% block search_form %}{{ search_form }}{% endblock %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

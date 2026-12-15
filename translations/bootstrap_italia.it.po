@@ -231,3 +231,11 @@ msgstr "Mostra/Nascondi password"
 msgctxt "Bootstrap Italia back to top"
 msgid "Back to top"
 msgstr "Torna su"
+
+msgctxt "Bootstrap Italia search modal"
+msgid "Search the site"
+msgstr "Cerca nel sito"
+
+msgctxt "Bootstrap Italia search modal"
+msgid "Close search window"
+msgstr "Chiudi finestra di ricerca"

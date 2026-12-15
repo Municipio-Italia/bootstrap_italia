@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\bootstrap_italia\Kernel;
 
 use Drupal\Core\Extension\ThemeInstallerInterface;
+use Drupal\Core\Render\Markup;
 use Drupal\Core\Render\RendererInterface;
 use Drupal\Core\Theme\ThemeInitializationInterface;
 use Drupal\Core\Theme\ThemeManagerInterface;
@@ -43,7 +44,7 @@ class ShellComponentsTest extends KernelTestBase {
       '#type' => 'component',
       '#component' => 'bootstrap_italia:' . $component,
       '#props' => $props,
-      '#slots' => $slots,
+      '#slots' => array_map(static fn (string $html): array => ['#markup' => Markup::create($html)], $slots),
     ];
     return (string) $this->container->get(RendererInterface::class)->renderRoot($build);
   }
@@ -65,6 +66,26 @@ class ShellComponentsTest extends KernelTestBase {
     $this->assertStringContainsString('class="back-to-top dark back-to-top-small"', $html);
     $this->assertStringContainsString('icon-primary', $html);
     $this->assertStringContainsString('>Su<', $html);
+  }
+
+  /**
+   * Search modal: dialog with a name, close button and the form in the slot.
+   */
+  public function testSearchModal(): void {
+    $html = $this->renderComponent('search-modal', [], ['search_form' => '<form class="cerca">q</form>']);
+    $this->assertStringContainsString('id="modal-header-center-search"', $html);
+    $this->assertStringContainsString('role="dialog"', $html);
+    $this->assertStringContainsString('aria-label="Search the site"', $html);
+    $this->assertStringContainsString('aria-label="Close search window"', $html);
+    $this->assertStringContainsString('modal-fullscreen', $html);
+    $this->assertStringContainsString('data-bs-dismiss="modal"', $html);
+    $this->assertStringContainsString('<form class="cerca">q</form>', $html);
+
+    $html = $this->renderComponent('search-modal', ['id' => 'cerca', 'modal_size' => 'lg', 'label' => 'Ricerca', 'close_label' => 'Chiudi']);
+    $this->assertStringContainsString('id="cerca"', $html);
+    $this->assertStringContainsString('modal-lg', $html);
+    $this->assertStringContainsString('aria-label="Ricerca"', $html);
+    $this->assertStringContainsString('aria-label="Chiudi"', $html);
   }
 
 }
