@@ -1,0 +1,84 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Header center
+status: experimental
+description: 'AGID center header (`.it-header-center-wrapper`): brand on the left, social links and search button on the right. The search button opens the search modal or links to a search page. Presentation only: the caller passes the brand and the data. Without brand, social links and search it renders nothing.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/header/"
+props:
+  type: object
+  properties:
+    theme_light:
+      type: boolean
+      title: 'Light variant'
+      description: 'Adds `.theme-light`; the icons turn primary. Default false.'
+    small:
+      type: boolean
+      title: 'Compact header'
+      description: 'Adds `.it-small-header`.'
+    container_type:
+      type: string
+      title: 'Container type'
+      description: 'Default container.'
+      enum: ['', container, container-sm, container-md, container-lg, container-xl, container-xxl, container-fluid]
+    socials:
+      type: array
+      title: 'Social links'
+      description: 'Each entry is `{ name, url, icon }`; `icon` is a sprite id (e.g. it-facebook), `name` becomes the accessible name.'
+      items:
+        type: object
+        properties:
+          name:
+            type: string
+          url:
+            type: string
+          icon:
+            type: string
+    social_new_window:
+      type: boolean
+      title: 'Social links in a new window'
+      description: 'Adds target="_blank" and the external link / new window text to the accessible name.'
+    show_search:
+      type: boolean
+      title: 'Show the search button'
+      description: 'With `search_url` the button is a link, otherwise it opens the search modal.'
+    search_url:
+      type: string
+      title: 'Search page URL'
+      description: 'Empty = the button opens the search modal.'
+    search_modal_id:
+      type: string
+      title: 'Search modal id'
+      description: 'id of the `search-modal` component opened by the button. Default `modal-header-center-search`, the default of that component.'
+    labels:
+      type: object
+      title: 'Labels'
+      description: 'Texts, each one overrides the translated default.'
+      properties:
+        follow_us:
+          type: string
+          title: 'Social links heading'
+          description: 'Default "Follow us on" (translated "Seguici su").'
+        search:
+          type: string
+          title: 'Visible search text'
+          description: 'Default "Search" (translated "Cerca").'
+        search_site:
+          type: string
+          title: 'Accessible name of the search button'
+          description: 'Default "Search the site" (translated "Cerca nel sito").'
+        external_link:
+          type: string
+          title: 'External link'
+          description: 'Default "External link" (translated "Collegamento esterno").'
+        new_window:
+          type: string
+          title: 'New window'
+          description: 'Default "New window" (translated "Nuova finestra").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root `.it-header-center-wrapper`.'
+slots:
+  brand:
+    title: 'Brand'
+    description: 'Logo and site name, inside `.it-brand-wrapper`.'

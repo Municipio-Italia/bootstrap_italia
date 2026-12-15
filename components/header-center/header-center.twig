@@ -1,0 +1,156 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Header center component.
+ *
+ * `div.it-header-center-wrapper > .container > .row > .col-12 >
+ * .it-header-center-content-wrapper`: `.it-brand-wrapper` with the brand
+ * slot, and `.it-right-zone` with the social links (`.it-socials`, from lg)
+ * and the search button (`.it-search-wrapper`). It renders nothing when it
+ * has no brand, no social links and no search.
+ *
+ * The search modal is the separate `search-modal` component: render it
+ * outside the header (`.it-header-wrapper` creates a stacking context and
+ * the Bootstrap backdrop would cover the modal).
+ *
+ * Pure presentation (docs/ripartizione-padre-figlio.md): brand, social links
+ * and the search choice belong to the site.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/header/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - theme_light       (bool):   `.theme-light`. Default false.
+ *   - small             (bool):   `.it-small-header`. Default false.
+ *   - container_type    (string): Container class. Default `container`.
+ *   - socials           (array):  `{ name, url, icon }` entries.
+ *   - social_new_window (bool):   Open the social links in a new window.
+ *   - show_search       (bool):   Show the search button.
+ *   - search_url        (string): Search page; empty = open the modal.
+ *   - search_modal_id   (string): Modal id. Default
+ *                                 `modal-header-center-search`.
+ *   - labels            (object): `{ follow_us, search, search_site,
+ *                                 external_link, new_window }` overrides.
+ *   - attributes        (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots:
+ *   - brand: Logo and site name.
+ *
+ * Blocks: `brand` (same content as the slot, for `embed`).
+ *
+ * Accessibility:
+ *   - the social links and the search button have an accessible name (the
+ *     icons are decorative); links opening a new window say so;
+ *   - the modal trigger is `role="button"` with `aria-haspopup="dialog"` and
+ *     `aria-expanded="false"` (not a toggle, so no `aria-pressed`).
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:header-center' with {
+ *     brand: brand_markup,
+ *     socials: [{ name: 'Facebook', url: 'https://example.org', icon: 'it-facebook' }],
+ *     show_search: true,
+ *   } only %}
+ */
+#}
+{# Defaults #}
+{% set _brand = brand|default('')|render|trim %}
+{% set _socials = socials|default([]) %}
+{% set _has_search = show_search ?? false %}
+{% set _attributes = attributes|default(create_attribute()) %}
+
+{% if _brand is not empty or _socials is not empty or _has_search %}
+  {# Configuration #}
+  {% set _container = container_type is not empty ? container_type : 'container' %}
+  {% set _light = theme_light ?? false %}
+  {% set _new_window = social_new_window ?? false %}
+  {% set _modal_id = search_modal_id|default('modal-header-center-search') %}
+  {% set _follow_us = labels.follow_us|default('Follow us on'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _search_text = labels.search|default('Search'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _search_site = labels.search_site|default('Search the site'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _external = labels.external_link|default('External link'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _new_window_label = labels.new_window|default('New window'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _attributes = _attributes.setAttribute('class', ['it-header-center-wrapper', _light ? 'theme-light', small ? 'it-small-header']|filter(c => c)|merge(_attributes.class|default([]))) %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    <div class="{{ _container }}">
+      <div class="row">
+        <div class="col-12">
+          <div class="it-header-center-content-wrapper">
+
+            {% if _brand is not empty %}
+              <div class="it-brand-wrapper">
+                {% block brand %}{{ brand }}{% endblock %}
+              </div>
+            {% endif %}
+
+            {% if _socials is not empty or _has_search %}
+              <div class="it-right-zone">
+
+                {% if _socials is not empty %}
+                  <div class="it-socials d-none d-lg-flex">
+                    <span>{{ _follow_us }}</span>
+                    <ul>
+                      {% for _social in _socials %}
+                        <li>
+                          <a href="{{ _social.url }}"
+                             aria-label="{{ _social.name }}{{ _new_window ? ' - ' ~ _external ~ ' - ' ~ _new_window_label }}"
+                             {% if _new_window %}target="_blank" rel="noopener noreferrer"{% endif %}
+                          >
+                            {% include 'bootstrap_italia:icon' with {
+                              name: _social.icon,
+                              color: _light ? 'primary' : 'inverse',
+                              align: 'top',
+                              decorative: true,
+                            } only %}
+                          </a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                {% endif %}
+
+                {% if _has_search %}
+                  <div class="it-search-wrapper">
+                    <span class="d-none d-md-block">{{ _search_text }}</span>
+                    {% if search_url is not empty %}
+                      <a class="search-link rounded-icon" aria-label="{{ _search_site }}" href="{{ search_url }}">
+                        {% include 'bootstrap_italia:icon' with {
+                          name: 'it-search',
+                          color: 'inverse',
+                          decorative: true,
+                        } only %}
+                      </a>
+                    {% else %}
+                      <a class="search-link rounded-icon"
+                         role="button"
+                         tabindex="0"
+                         aria-label="{{ _search_site }}"
+                         aria-haspopup="dialog"
+                         aria-expanded="false"
+                         aria-controls="{{ _modal_id }}"
+                         data-bs-toggle="modal"
+                         data-bs-target="#{{ _modal_id }}"
+                         href="#{{ _modal_id }}"
+                      >
+                        {% include 'bootstrap_italia:icon' with {
+                          name: 'it-search',
+                          color: 'inverse',
+                          decorative: true,
+                        } only %}
+                      </a>
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+              </div>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

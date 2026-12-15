@@ -255,3 +255,15 @@ msgstr "Nuova finestra"
 msgctxt "Bootstrap Italia header"
 msgid "Log in to the personal area"
 msgstr "Accedi all'area personale"
+
+msgctxt "Bootstrap Italia header"
+msgid "Follow us on"
+msgstr "Seguici su"
+
+msgctxt "Bootstrap Italia header"
+msgid "Search"
+msgstr "Cerca"
+
+msgctxt "Bootstrap Italia header"
+msgid "Search the site"
+msgstr "Cerca nel sito"

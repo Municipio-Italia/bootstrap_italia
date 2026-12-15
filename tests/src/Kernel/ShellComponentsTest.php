@@ -119,4 +119,37 @@ class ShellComponentsTest extends KernelTestBase {
     $this->assertStringContainsString('<a href="/user">me</a>', $html);
   }
 
+  /**
+   * Header center: brand, social links, search modal trigger or search page.
+   */
+  public function testHeaderCenter(): void {
+    $this->assertSame('', trim($this->renderComponent('header-center')));
+
+    $socials = [['name' => 'Facebook', 'url' => 'https://social.example', 'icon' => 'it-facebook']];
+    $html = $this->renderComponent('header-center', ['socials' => $socials, 'show_search' => TRUE], ['brand' => '<a href="/">Logo</a>']);
+    $this->assertStringContainsString('it-brand-wrapper', $html);
+    $this->assertStringContainsString('<a href="/">Logo</a>', $html);
+    $this->assertStringContainsString('it-socials', $html);
+    $this->assertStringContainsString('aria-label="Facebook"', $html);
+    $this->assertStringNotContainsString('target="_blank"', $html);
+    $this->assertStringContainsString('icon-inverse', $html);
+    $this->assertStringContainsString('Follow us on', $html);
+    // The trigger points to the modal of the search-modal component.
+    $this->assertStringContainsString('data-bs-target="#modal-header-center-search"', $html);
+    $this->assertStringContainsString('aria-haspopup="dialog"', $html);
+    $this->assertStringNotContainsString('aria-pressed', $html);
+
+    $html = $this->renderComponent('header-center', ['socials' => $socials, 'social_new_window' => TRUE, 'theme_light' => TRUE, 'show_search' => TRUE, 'search_url' => '/search', 'search_modal_id' => 'm']);
+    $this->assertStringContainsString('aria-label="Facebook - External link - New window"', $html);
+    $this->assertStringContainsString('target="_blank" rel="noopener noreferrer"', $html);
+    $this->assertStringContainsString('theme-light', $html);
+    $this->assertStringContainsString('icon-primary', $html);
+    // A search page replaces the modal.
+    $this->assertStringContainsString('href="/search"', $html);
+    $this->assertStringNotContainsString('data-bs-toggle="modal"', $html);
+
+    $html = $this->renderComponent('header-center', ['show_search' => TRUE, 'search_modal_id' => 'm']);
+    $this->assertStringContainsString('aria-controls="m"', $html);
+  }
+
 }
