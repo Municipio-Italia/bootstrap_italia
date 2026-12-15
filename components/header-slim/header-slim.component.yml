@@ -1,0 +1,80 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Header slim
+status: experimental
+description: 'AGID slim header (`.it-header-slim-wrapper`): the parent organization link on the left, then a menu slot and a right zone with language selector, user actions or the login button. Presentation only: the caller decides which menus and blocks fill the slots. Without anything to show it renders nothing.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/header/"
+props:
+  type: object
+  properties:
+    entity:
+      type: object
+      title: 'Parent organization'
+      description: 'Link to the organization the site belongs to. Empty name = no link.'
+      properties:
+        name:
+          type: string
+          title: 'Name'
+        url:
+          type: string
+          title: 'URL'
+          description: 'Opens in a new window with the external link label. Empty = plain text instead of a link.'
+    theme_light:
+      type: boolean
+      title: 'Light variant'
+      description: 'Adds `.theme-light`.'
+    container_type:
+      type: string
+      title: 'Container type'
+      description: 'Default container.'
+      enum: ['', container, container-sm, container-md, container-lg, container-xl, container-xxl, container-fluid]
+    login:
+      type: object
+      title: 'Login button'
+      description: 'Button in the right zone, rendered when the `action` slot is empty. Empty url = no button.'
+      properties:
+        url:
+          type: string
+          title: 'URL'
+        label:
+          type: string
+          title: 'Label'
+          description: 'Default "Log in to the personal area" (translated "Accedi all''area personale").'
+        icon:
+          type: boolean
+          title: 'Show the user icon'
+        data_element:
+          type: string
+          title: 'data-element'
+          description: 'AGID data-element of the button, decided by the site (e.g. `personal-area-login`). Empty = no attribute.'
+    labels:
+      type: object
+      title: 'Labels'
+      description: 'Texts of the organization link, each one overrides the translated default.'
+      properties:
+        go_to:
+          type: string
+          title: 'Prefix of the accessible name'
+          description: 'Default "Go to" (translated "Vai a").'
+        external_link:
+          type: string
+          title: 'External link'
+          description: 'Default "External link" (translated "Collegamento esterno").'
+        new_window:
+          type: string
+          title: 'New window'
+          description: 'Default "New window" (translated "Nuova finestra").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root `.it-header-slim-wrapper`.'
+slots:
+  menu:
+    title: 'Slim menu'
+    description: 'Menu between the organization link and the right zone. When present, the organization link is hidden below lg.'
+  language:
+    title: 'Language selector'
+    description: 'Right zone, before the actions.'
+  action:
+    title: 'User actions'
+    description: 'Right zone, replaces the login button when it is not empty.'

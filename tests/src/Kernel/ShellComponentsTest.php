@@ -88,4 +88,35 @@ class ShellComponentsTest extends KernelTestBase {
     $this->assertStringContainsString('aria-label="Chiudi"', $html);
   }
 
+  /**
+   * Header slim: renders nothing when empty, keeps the site data-element.
+   */
+  public function testHeaderSlim(): void {
+    $this->assertSame('', trim($this->renderComponent('header-slim')));
+
+    $html = $this->renderComponent('header-slim', [
+      'entity' => ['name' => 'Region', 'url' => 'https://region.example'],
+      'login' => ['url' => '/user/login', 'icon' => TRUE, 'data_element' => 'personal-area-login'],
+    ], ['menu' => '<ul class="slim">m</ul>']);
+    $this->assertStringContainsString('it-header-slim-wrapper', $html);
+    $this->assertStringContainsString('href="https://region.example"', $html);
+    $this->assertStringContainsString('aria-label="Go to Region - External link - New window"', $html);
+    // With a menu the organization link is hidden below lg.
+    $this->assertStringContainsString('class="d-none d-lg-block navbar-brand"', $html);
+    $this->assertStringContainsString('<ul class="slim">m</ul>', $html);
+    $this->assertMatchesRegularExpression('#<a class="btn btn-primary btn-sm btn-icon btn-full" href="/user/login" data-element="personal-area-login">#', $html);
+    $this->assertStringContainsString('#it-user', $html);
+    $this->assertStringContainsString('Log in to the personal area', $html);
+
+    // No data-element unless the site gives one; no icon unless asked.
+    $html = $this->renderComponent('header-slim', ['login' => ['url' => '/user/login']]);
+    $this->assertStringNotContainsString('data-element', $html);
+    $this->assertStringNotContainsString('it-user', $html);
+
+    // The action slot replaces the login button.
+    $html = $this->renderComponent('header-slim', ['login' => ['url' => '/user/login']], ['action' => '<a href="/user">me</a>']);
+    $this->assertStringNotContainsString('btn-primary', $html);
+    $this->assertStringContainsString('<a href="/user">me</a>', $html);
+  }
+
 }

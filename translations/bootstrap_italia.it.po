@@ -239,3 +239,19 @@ msgstr "Cerca nel sito"
 msgctxt "Bootstrap Italia search modal"
 msgid "Close search window"
 msgstr "Chiudi finestra di ricerca"
+
+msgctxt "Bootstrap Italia header"
+msgid "Go to"
+msgstr "Vai a"
+
+msgctxt "Bootstrap Italia header"
+msgid "External link"
+msgstr "Collegamento esterno"
+
+msgctxt "Bootstrap Italia header"
+msgid "New window"
+msgstr "Nuova finestra"
+
+msgctxt "Bootstrap Italia header"
+msgid "Log in to the personal area"
+msgstr "Accedi all'area personale"

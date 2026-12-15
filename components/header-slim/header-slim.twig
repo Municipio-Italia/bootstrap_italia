@@ -1,0 +1,125 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Header slim component.
+ *
+ * `div.it-header-slim-wrapper > .container > .row > .col-12 >
+ * .it-header-slim-wrapper-content`: parent organization link
+ * (`a.navbar-brand`, external link), menu slot and the right zone
+ * (`.it-header-slim-right-zone`) with language selector, user actions or
+ * login button. It renders nothing when there is no organization, menu,
+ * language, action or login URL.
+ *
+ * Pure presentation (docs/ripartizione-padre-figlio.md): which menus and
+ * blocks fill the slots, the organization and the AGID `data-element` of the
+ * login button belong to the site.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/header/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - entity         (object): `{ name, url }` of the parent organization.
+ *                              With a url the link opens in a new window.
+ *   - theme_light    (bool):   Adds `.theme-light`.
+ *   - container_type (string): Container class. Default `container`.
+ *   - login          (object): `{ url, label, icon, data_element }` of the
+ *                              login button. `data_element` is printed as
+ *                              the `data-element` attribute when given.
+ *   - labels         (object): `{ go_to, external_link, new_window }`
+ *                              overrides of the organization link texts.
+ *   - attributes     (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots:
+ *   - menu:     Slim menu.
+ *   - language: Language selector.
+ *   - action:   User actions (replace the login button).
+ *
+ * Blocks: `menu`, `language`, `action` (same content as the slots, for
+ * `embed`).
+ *
+ * Accessibility:
+ *   - the external organization link has an accessible name that says it is
+ *     an external link opening in a new window;
+ *   - on mobile the login button shows only the visually hidden label (the
+ *     visible one appears from lg), the user icon is decorative.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:header-slim' with {
+ *     entity: { name: 'Regione Toscana', url: 'https://www.regione.toscana.it' },
+ *     login: { url: '/user/login', icon: true, data_element: 'personal-area-login' },
+ *     menu: menu_markup,
+ *   } only %}
+ */
+#}
+{# Defaults #}
+{% set _entity_name = entity.name|default('') %}
+{% set _entity_url = entity.url|default('') %}
+{% set _menu = menu|default('')|render|trim %}
+{% set _language = language|default('')|render|trim %}
+{% set _action = action|default('')|render|trim %}
+{% set _login_url = login.url|default('') %}
+{% set _has_right = _language is not empty or _action is not empty or _login_url is not empty %}
+{% set _attributes = attributes|default(create_attribute()) %}
+
+{% if _entity_name is not empty or _menu is not empty or _has_right %}
+  {# Configuration #}
+  {% set _container = container_type is not empty ? container_type : 'container' %}
+  {% set _attributes = _attributes.setAttribute('class', ['it-header-slim-wrapper', theme_light ? 'theme-light']|filter(c => c)|merge(_attributes.class|default([]))) %}
+  {% set _hide_mobile = _menu is not empty ? 'd-none ' : '' %}
+  {% set _go_to = labels.go_to|default('Go to'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _external = labels.external_link|default('External link'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _new_window = labels.new_window|default('New window'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _login_label = login.label|default('Log in to the personal area'|t({}, {'context': 'Bootstrap Italia header'})) %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    <div class="{{ _container }}">
+      <div class="row">
+        <div class="col-12">
+          <div class="it-header-slim-wrapper-content">
+
+            {% if _entity_name is not empty %}
+              {% if _entity_url is not empty %}
+                <a class="{{ _hide_mobile }}d-lg-block navbar-brand"
+                   href="{{ _entity_url }}"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="{{ _go_to }} {{ _entity_name }} - {{ _external }} - {{ _new_window }}"
+                >{{ _entity_name }}</a>
+              {% else %}
+                <span class="{{ _hide_mobile }}d-lg-block navbar-brand">{{ _entity_name }}</span>
+              {% endif %}
+            {% endif %}
+
+            {% if _menu is not empty %}{% block menu %}{{ menu }}{% endblock %}{% endif %}
+
+            {% if _has_right %}
+              <div class="it-header-slim-right-zone">
+                {% if _language is not empty %}{% block language %}{{ language }}{% endblock %}{% endif %}
+                {% if _action is not empty %}
+                  {% block action %}{{ action }}{% endblock %}
+                {% elseif _login_url is not empty %}
+                  <a class="btn btn-primary btn-sm btn-icon btn-full" href="{{ _login_url }}"{% if login.data_element is not empty %} data-element="{{ login.data_element }}"{% endif %}>
+                    {% if login.icon|default(false) %}
+                      <span class="rounded-icon" aria-hidden="true">
+                        {% include 'bootstrap_italia:icon' with {
+                          name: 'it-user',
+                          color: 'primary',
+                          decorative: true,
+                        } only %}
+                      </span>
+                    {% endif %}
+                    <span class="visually-hidden d-lg-none">{{ _login_label }}</span>
+                    <span class="d-none d-lg-block">{{ _login_label }}</span>
+                  </a>
+                {% endif %}
+              </div>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
