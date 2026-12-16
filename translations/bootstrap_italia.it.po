@@ -267,3 +267,15 @@ msgstr "Cerca"
 msgctxt "Bootstrap Italia header"
 msgid "Search the site"
 msgstr "Cerca nel sito"
+
+msgctxt "Bootstrap Italia header"
+msgid "Main navigation"
+msgstr "Navigazione principale"
+
+msgctxt "Bootstrap Italia header"
+msgid "Show/Hide the navigation"
+msgstr "Mostra/Nascondi la navigazione"
+
+msgctxt "Bootstrap Italia header"
+msgid "Hide the navigation"
+msgstr "Nascondi la navigazione"

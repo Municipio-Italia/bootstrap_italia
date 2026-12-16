@@ -1,0 +1,60 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Header navbar
+status: experimental
+description: 'AGID navigation bar of the header (`.it-header-navbar-wrapper`): `nav.navbar` with the mobile toggler and the collapsible container that holds the main menu. Presentation only: the menu markup (`ul.navbar-nav`, megamenu) comes from the `menu` slot. Without a menu it renders nothing.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/header/"
+props:
+  type: object
+  properties:
+    container_type:
+      type: string
+      title: 'Container type'
+      description: 'Default container.'
+      enum: ['', container, container-sm, container-md, container-lg, container-xl, container-xxl, container-fluid]
+    expand_breakpoint:
+      type: string
+      title: 'Expand breakpoint'
+      description: 'Default lg (`navbar-expand-lg`).'
+      enum: ['', sm, md, lg, xl, xxl]
+    theme_light_desktop:
+      type: boolean
+      title: 'Light variant on desktop'
+      description: 'Adds `.theme-light-desk`.'
+    theme_dark_mobile:
+      type: boolean
+      title: 'Dark variant on mobile'
+      description: 'Adds `.theme-dark-mobile` to the navbar. Default true (AGID).'
+    id:
+      type: string
+      title: 'Wrapper id'
+      description: 'id of `.it-header-navbar-wrapper`, the target of the sticky header (`data-bs-target` on the header). Default `header-nav-wrapper`: not generated, because the header references it and a page has one header.'
+    collapse_id:
+      type: string
+      title: 'Collapsible container id'
+      description: 'id of `.navbar-collapsable`, referenced by the toggler. Default `nav-main-menu`.'
+    labels:
+      type: object
+      title: 'Labels'
+      description: 'Texts, each one overrides the translated default.'
+      properties:
+        navigation:
+          type: string
+          title: 'Accessible name of the nav'
+          description: 'Default "Main navigation" (translated "Navigazione principale").'
+        toggle:
+          type: string
+          title: 'Toggler'
+          description: 'Default "Show/Hide the navigation" (translated "Mostra/Nascondi la navigazione").'
+        close:
+          type: string
+          title: 'Close button'
+          description: 'Default "Hide the navigation" (translated "Nascondi la navigazione").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root `.it-header-navbar-wrapper`.'
+slots:
+  menu:
+    title: 'Main menu'
+    description: 'Markup of the menu (`ul.navbar-nav`, megamenu entries), inside `.menu-wrapper`.'

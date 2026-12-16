@@ -152,4 +152,35 @@ class ShellComponentsTest extends KernelTestBase {
     $this->assertStringContainsString('aria-controls="m"', $html);
   }
 
+  /**
+   * Header navbar: renders nothing without menu, ids match the toggler.
+   */
+  public function testHeaderNavbar(): void {
+    $this->assertSame('', trim($this->renderComponent('header-navbar')));
+
+    $html = $this->renderComponent('header-navbar', [], ['menu' => '<ul class="navbar-nav"><li>Voce</li></ul>']);
+    $this->assertStringContainsString('id="header-nav-wrapper"', $html);
+    $this->assertStringContainsString('it-header-navbar-wrapper', $html);
+    $this->assertStringContainsString('navbar navbar-expand-lg has-megamenu theme-dark-mobile', $html);
+    $this->assertStringContainsString('aria-label="Main navigation"', $html);
+    $this->assertStringContainsString('aria-controls="nav-main-menu"', $html);
+    $this->assertStringContainsString('data-bs-target="#nav-main-menu"', $html);
+    $this->assertStringContainsString('id="nav-main-menu"', $html);
+    $this->assertStringContainsString('data-bs-toggle="navbarcollapsible"', $html);
+    $this->assertStringContainsString('<ul class="navbar-nav"><li>Voce</li></ul>', $html);
+    $this->assertStringContainsString('#it-burger', $html);
+
+    $html = $this->renderComponent('header-navbar', [
+      'id' => 'nav-b',
+      'collapse_id' => 'menu-b',
+      'expand_breakpoint' => 'xl',
+      'theme_light_desktop' => TRUE,
+      'theme_dark_mobile' => FALSE,
+    ], ['menu' => '<ul class="navbar-nav"></ul>']);
+    $this->assertStringContainsString('id="nav-b"', $html);
+    $this->assertStringContainsString('theme-light-desk', $html);
+    $this->assertStringContainsString('navbar-expand-xl has-megamenu"', $html);
+    $this->assertStringContainsString('aria-controls="menu-b"', $html);
+  }
+
 }

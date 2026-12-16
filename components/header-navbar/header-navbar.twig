@@ -1,0 +1,110 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Header navbar component.
+ *
+ * `div.it-header-navbar-wrapper > .container > .row > .col-12 >
+ * nav.navbar.navbar-expand-lg.has-megamenu` with the mobile toggler
+ * (`button.custom-navbar-toggler`) and the collapsible container
+ * (`.navbar-collapsable` with overlay, close button and `.menu-wrapper`).
+ * It renders nothing when the menu slot is empty. The library NavBarCollapsible
+ * plugin is driven by `data-bs-toggle="navbarcollapsible"`.
+ *
+ * Pure presentation (docs/ripartizione-padre-figlio.md): which menu fills
+ * the slot (and whether it is a megamenu) belongs to the site.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/header/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - container_type      (string): Container class. Default `container`.
+ *   - expand_breakpoint   (string): `sm`..`xxl`. Default `lg`.
+ *   - theme_light_desktop (bool):   `.theme-light-desk`. Default false.
+ *   - theme_dark_mobile   (bool):   `.theme-dark-mobile`. Default true.
+ *   - id                  (string): Wrapper id. Default `header-nav-wrapper`
+ *                                   (the target of the sticky header).
+ *   - collapse_id         (string): Collapsible id. Default `nav-main-menu`.
+ *   - labels              (object): `{ navigation, toggle, close }` overrides.
+ *   - attributes          (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots:
+ *   - menu: Menu markup.
+ *
+ * Blocks: `menu` (same content as the slot, for `embed`).
+ *
+ * Generated ids: `id` and `collapse_id` have a fixed default, not a
+ * `clean_unique_id` one: the sticky header and the toggler reference them
+ * and a page has a single header. Pass different values to place several
+ * headers in a page.
+ *
+ * Accessibility:
+ *   - `nav` landmark with an accessible name;
+ *   - the toggler has `aria-controls`, `aria-expanded` and a name, the
+ *     close button has visually hidden text; the icons are decorative.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:header-navbar' with {
+ *     menu: menu_markup,
+ *   } only %}
+ */
+#}
+{# Defaults #}
+{% set _menu = menu|default('')|render|trim %}
+{% set _attributes = attributes|default(create_attribute()) %}
+
+{% if _menu is not empty %}
+  {# Configuration #}
+  {% set _container = container_type is not empty ? container_type : 'container' %}
+  {% set _expand = expand_breakpoint is not empty ? expand_breakpoint : 'lg' %}
+  {% set _id = id|default('header-nav-wrapper') %}
+  {% set _collapse_id = collapse_id|default('nav-main-menu') %}
+  {% set _dark_mobile = theme_dark_mobile ?? true %}
+  {% set _navigation = labels.navigation|default('Main navigation'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _toggle = labels.toggle|default('Show/Hide the navigation'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _close = labels.close|default('Hide the navigation'|t({}, {'context': 'Bootstrap Italia header'})) %}
+  {% set _attributes = _attributes
+    .setAttribute('id', _id)
+    .setAttribute('class', ['it-header-navbar-wrapper', theme_light_desktop ? 'theme-light-desk']|filter(c => c)|merge(_attributes.class|default([]))) %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    <div class="{{ _container }}">
+      <div class="row">
+        <div class="col-12">
+          <nav class="navbar navbar-expand-{{ _expand }} has-megamenu{{ _dark_mobile ? ' theme-dark-mobile' }}"
+               aria-label="{{ _navigation }}">
+            <button class="custom-navbar-toggler" type="button"
+                    aria-controls="{{ _collapse_id }}" aria-expanded="false"
+                    aria-label="{{ _toggle }}"
+                    data-bs-toggle="navbarcollapsible" data-bs-target="#{{ _collapse_id }}">
+              {% include 'bootstrap_italia:icon' with {
+                name: 'it-burger',
+                color: 'inverse',
+                decorative: true,
+              } only %}
+            </button>
+            <div class="navbar-collapsable" id="{{ _collapse_id }}">
+              <div class="overlay"></div>
+              <div class="close-div">
+                <button class="btn close-menu" type="button">
+                  <span class="visually-hidden">{{ _close }}</span>
+                  {% include 'bootstrap_italia:icon' with {
+                    name: 'it-close-big',
+                    size: 'sm',
+                    color: 'inverse',
+                    decorative: true,
+                  } only %}
+                </button>
+              </div>
+              <div class="menu-wrapper">
+                {% block menu %}{{ menu }}{% endblock %}
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
