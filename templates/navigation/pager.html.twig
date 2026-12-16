@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Pager, rendered with the `pagination` component.
+ *
+ * Maps the items of the core pager to the props of the component: previous
+ * and next URLs, the numbered pages and the ellipses at either side. The
+ * first/last links of the core are not rendered (AGID pagination has none).
+ * Previous and next are disabled on the first and on the last page.
+ *
+ * @see template_preprocess_pager()
+ */
+#}
+{% if items %}
+  {% set _pages = [] %}
+  {% if ellipses.previous %}
+    {% set _pages = _pages|merge([{ellipsis: true}]) %}
+  {% endif %}
+  {% for _key, _item in items.pages %}
+    {% set _pages = _pages|merge([{label: _key, url: _item.href, current: current == _key}]) %}
+  {% endfor %}
+  {% if ellipses.next %}
+    {% set _pages = _pages|merge([{ellipsis: true}]) %}
+  {% endif %}
+  {{ include('bootstrap_italia:pagination', {
+    pages: _pages,
+    previous: items.previous.href|default(''),
+    next: items.next.href|default(''),
+  }, with_context = false) }}
+{% endif %}

@@ -222,4 +222,34 @@ class ShellComponentsTest extends KernelTestBase {
     $this->assertStringContainsString('border-white border-top mt-4 pt-4', $html);
   }
 
+  /**
+   * Il template del pager mappa gli elementi del core sul componente.
+   */
+  public function testTemplatePager(): void {
+    $build = [
+      '#type' => 'inline_template',
+      '#template' => "{% include '@bootstrap_italia/navigation/pager.html.twig' %}",
+      '#context' => [
+        'current' => 2,
+        'ellipses' => ['previous' => FALSE, 'next' => TRUE],
+        'items' => [
+          'next' => ['href' => '?page=2'],
+          'pages' => [
+            1 => ['href' => '?page=0'],
+            2 => ['href' => '?page=1'],
+            3 => ['href' => '?page=2'],
+          ],
+        ],
+      ],
+    ];
+    $html = (string) $this->container->get('renderer')->renderRoot($build);
+    $this->assertStringContainsString('pagination-wrapper', $html);
+    $this->assertStringContainsString('aria-current="page"', $html);
+    $this->assertStringContainsString('href="?page=0"', $html);
+    $this->assertStringContainsString('href="?page=2"', $html);
+    $this->assertSame(1, substr_count($html, '<span class="page-link">...</span>'));
+    // Sulla prima voce manca il precedente: il componente lo disabilita.
+    $this->assertSame(1, substr_count($html, 'page-item disabled'));
+  }
+
 }
