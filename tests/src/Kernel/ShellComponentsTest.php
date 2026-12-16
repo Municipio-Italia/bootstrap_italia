@@ -183,4 +183,43 @@ class ShellComponentsTest extends KernelTestBase {
     $this->assertStringContainsString('aria-controls="menu-b"', $html);
   }
 
+  /**
+   * Il footer emette solo le parti con contenuto.
+   */
+  public function testFooter(): void {
+    $this->assertSame('', trim(strip_tags($this->renderComponent('footer'), '<footer>')));
+
+    $html = $this->renderComponent('footer', [], ['brand' => '<a href="/">Sito</a>']);
+    $this->assertStringContainsString('id="footer"', $html);
+    $this->assertStringContainsString('it-footer d-print-none', $html);
+    $this->assertStringContainsString('aria-label="Logo and distinctive elements"', $html);
+    $this->assertStringNotContainsString('Footer menu', $html);
+    $this->assertStringNotContainsString('row py-4', $html);
+    $this->assertStringNotContainsString('social', $html);
+
+    $html = $this->renderComponent('footer', [
+      'id' => 'piede',
+      'container_type' => 'container-fluid',
+      'social_new_window' => TRUE,
+      'socials' => [
+        ['name' => 'Facebook', 'url' => 'https://example.org/fb', 'icon' => 'it-facebook'],
+      ],
+      'labels' => ['follow_us' => 'Seguici su', 'menu_section' => 'Menu del footer'],
+    ], [
+      'menu' => '<ul><li>voce</li></ul>',
+      'second' => '<p>seconda</p>',
+      'small_prints' => '<p>note</p>',
+    ]);
+    $this->assertStringContainsString('id="piede"', $html);
+    $this->assertStringContainsString('class="container-fluid"', $html);
+    $this->assertStringContainsString('aria-label="Menu del footer"', $html);
+    $this->assertStringContainsString('col-md-6', $html);
+    $this->assertStringNotContainsString('col-md-3', $html);
+    $this->assertStringContainsString('Seguici su', $html);
+    $this->assertStringContainsString('aria-label="Facebook - External link - New window"', $html);
+    $this->assertStringContainsString('target="_blank"', $html);
+    $this->assertStringContainsString('#it-facebook', $html);
+    $this->assertStringContainsString('border-white border-top mt-4 pt-4', $html);
+  }
+
 }

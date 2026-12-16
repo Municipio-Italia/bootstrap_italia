@@ -279,3 +279,23 @@ msgstr "Mostra/Nascondi la navigazione"
 msgctxt "Bootstrap Italia header"
 msgid "Hide the navigation"
 msgstr "Nascondi la navigazione"
+
+msgctxt "Bootstrap Italia footer"
+msgid "Logo and distinctive elements"
+msgstr "Logo ed elementi distintivi"
+
+msgctxt "Bootstrap Italia footer"
+msgid "Footer menu"
+msgstr "Menu del footer"
+
+msgctxt "Bootstrap Italia footer"
+msgid "Follow us on"
+msgstr "Seguici su"
+
+msgctxt "Bootstrap Italia footer"
+msgid "External link"
+msgstr "Collegamento esterno"
+
+msgctxt "Bootstrap Italia footer"
+msgid "New window"
+msgstr "Nuova finestra"

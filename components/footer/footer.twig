@@ -1,0 +1,156 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Footer component.
+ *
+ * `footer.it-footer > .it-footer-main > .container` with, in order: brand,
+ * menu, a row of three columns (3/6/3 from md), a row with contacts and
+ * social links, the small prints. Every empty part prints no markup, and
+ * the footer itself is not printed when nothing is given.
+ *
+ * Pure presentation (docs/ripartizione-padre-figlio.md): contents, menus,
+ * social links and any site-specific data attribute belong to the site.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/footer/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - id                (string): Id of the footer. Default `footer`.
+ *   - container_type    (string): Container class. Default `container`.
+ *   - socials           (array):  `{ name, url, icon }` entries.
+ *   - social_new_window (bool):   Open the social links in a new window.
+ *   - labels            (object): `{ brand_section, menu_section, follow_us,
+ *                                 external_link, new_window }` overrides.
+ *   - attributes        (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots: brand, menu, first, second, third, credits, small_prints.
+ *
+ * Blocks: one per slot, with the same name (for `embed`).
+ *
+ * Accessibility:
+ *   - the brand and the menu are labelled `<section>` regions;
+ *   - social links are named by `aria-label` (the icons are decorative);
+ *     links opening a new window say so.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:footer' with {
+ *     brand: brand_markup,
+ *     credits: contacts_markup,
+ *     socials: [{ name: 'Facebook', url: 'https://example.org', icon: 'it-facebook' }],
+ *   } only %}
+ */
+#}
+{# Defaults #}
+{% set _brand = brand|default('')|render|trim %}
+{% set _menu = menu|default('')|render|trim %}
+{% set _first = first|default('')|render|trim %}
+{% set _second = second|default('')|render|trim %}
+{% set _third = third|default('')|render|trim %}
+{% set _credits = credits|default('')|render|trim %}
+{% set _small = small_prints|default('')|render|trim %}
+{% set _socials = socials|default([]) %}
+{% set _has_columns = _first is not empty or _second is not empty or _third is not empty %}
+{% set _attributes = attributes|default(create_attribute()) %}
+
+{% if _brand is not empty or _menu is not empty or _has_columns or _credits is not empty or _socials is not empty or _small is not empty %}
+  {# Configuration #}
+  {% set _container = container_type is not empty ? container_type : 'container' %}
+  {% set _new_window = social_new_window ?? false %}
+  {% set _ctx = {'context': 'Bootstrap Italia footer'} %}
+  {% set _brand_section = labels.brand_section|default('Logo and distinctive elements'|t({}, _ctx)) %}
+  {% set _menu_section = labels.menu_section|default('Footer menu'|t({}, _ctx)) %}
+  {% set _follow_us = labels.follow_us|default('Follow us on'|t({}, _ctx)) %}
+  {% set _external = labels.external_link|default('External link'|t({}, _ctx)) %}
+  {% set _new_window_label = labels.new_window|default('New window'|t({}, _ctx)) %}
+  {% set _attributes = _attributes
+    .setAttribute('id', id|default('footer'))
+    .setAttribute('class', ['it-footer', 'd-print-none']|merge(_attributes.class|default([])))
+  %}
+
+  {# Component #}
+  <footer{{ _attributes }}>
+    <div class="it-footer-main">
+      <div class="{{ _container }}">
+
+        {% if _brand is not empty %}
+          <section aria-label="{{ _brand_section }}">
+            <div class="row clearfix">
+              <div class="col-sm-12 footer-items-wrapper logo-wrapper ps-0">
+                {% block brand %}{{ brand }}{% endblock %}
+              </div>
+            </div>
+          </section>
+        {% endif %}
+
+        {% if _menu is not empty %}
+          <section aria-label="{{ _menu_section }}">
+            {% block menu %}{{ menu }}{% endblock %}
+          </section>
+        {% endif %}
+
+        {% if _has_columns %}
+          <div class="row py-4">
+            {% if _first is not empty %}
+              <div class="pb-2 footer-items-wrapper col-md-3">
+                {% block first %}{{ first }}{% endblock %}
+              </div>
+            {% endif %}
+            {% if _second is not empty %}
+              <div class="pb-2 footer-items-wrapper col-md-6">
+                {% block second %}{{ second }}{% endblock %}
+              </div>
+            {% endif %}
+            {% if _third is not empty %}
+              <div class="pb-2 footer-items-wrapper col-md-3">
+                {% block third %}{{ third }}{% endblock %}
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if _credits is not empty or _socials is not empty %}
+          <div class="row py-1">
+            {% if _credits is not empty %}
+              <div class="col-12 col-lg-9 pb-2 footer-items-wrapper">
+                {% block credits %}{{ credits }}{% endblock %}
+              </div>
+            {% endif %}
+            {% if _socials is not empty %}
+              <div class="col-12 col-lg-3">
+                <h3 class="h6 text-uppercase border-white border-bottom pb-2 mb-3">{{ _follow_us }}</h3>
+                <ul class="list-inline text-start social">
+                  {% for _social in _socials %}
+                    <li class="list-inline-item">
+                      <a href="{{ _social.url }}"
+                         aria-label="{{ _social.name }}{{ _new_window ? ' - ' ~ _external ~ ' - ' ~ _new_window_label }}"
+                         {% if _new_window %}target="_blank" rel="noopener noreferrer"{% endif %}
+                      >
+                        {% include 'bootstrap_italia:icon' with {
+                          name: _social.icon,
+                          color: 'inverse',
+                          align: 'top',
+                          decorative: true,
+                        } only %}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if _small is not empty %}
+          <div class="row border-white border-top mt-4 pt-4">
+            <div class="pb-2 footer-items-wrapper">
+              {% block small_prints %}{{ small_prints }}{% endblock %}
+            </div>
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </footer>
+{% endif %}
