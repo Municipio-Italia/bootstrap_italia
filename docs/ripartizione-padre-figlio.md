@@ -71,12 +71,21 @@ Stato al 26/11/2026.
 - `templates/navigation/menu.html.twig` (29d718e): menu generico come lista
   di link AGID, senza alcun nome di menu.
 
-**Oggi nel figlio (`tema-municipio3`), da ripartire con questa regola**
+**Spostati dal figlio (`tema-municipio3`) nel padre il 16/12/2026**
 
-- SDC `header-slim`, `header-center`, `header-navbar`, `footer`, `search-modal`,
-  `back-to-top`: la parte di presentazione va nel padre. Esempio:
-  `header-navbar` ha già uno slot `menu` e nessun nome di menu, quindi è
-  presentazione pura.
+- `components/header-slim`, `header-center`, `header-navbar`, `footer`,
+  `search-modal`, `back-to-top`: solo presentazione, con slot, dati in
+  ingresso e testi sostituibili (`labels`, default in inglese tradotti da
+  `translations/`). Contenuti, menu, social e `data-element` (es.
+  `personal-area-login`, passato come `login.data_element`) restano
+  nel figlio.
+- `templates/navigation/pager.html.twig`: pager del core reso col componente
+  `pagination`. Il figlio tiene il proprio override (link alla prima e
+  all'ultima pagina, impostazioni del tema).
+- L'SDC `icon` del figlio è stato eliminato: si usa `bootstrap_italia:icon`.
+
+**Nel figlio (`tema-municipio3`), conformi alla regola**
+
 - `templates/navigation/menu--main.html.twig` e `menu--slim-top.html.twig`:
   legati ai nomi dei menu del sito → restano nel figlio. Il padre fornisce
   il `menu.html.twig` generico da cui derivano.
