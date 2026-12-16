@@ -32,6 +32,10 @@
  *   - text        (boolean): Text previous/next links.
  *   - responsive  (boolean): Only previous/current/next below sm.
  *   - total_label (string): Total text after the list.
+ *   - link_item_class (string): Class of every `li` that holds a working link
+ *                           (not disabled previous/next, not ellipses). Views
+ *                           AJAX binds `.js-pager__items a`: pass
+ *                           `js-pager__items`.
  *   - attributes  (Drupal\Core\Template\Attribute): nav attributes.
  *
  * Slots: none.
@@ -79,6 +83,7 @@
   {% set _text = text ?? ('text' in _variant_parts) %}
   {% set _responsive = responsive ?? ('responsive' in _variant_parts) %}
   {% set _total_label = total_label|default('') %}
+  {% set _link_item_class = link_item_class|default('') %}
   {% set _attributes = attributes|default(create_attribute()) %}
 
   {# Configuration #}
@@ -99,7 +104,7 @@
       {% for _key, _edge in _edges %}
         {% set _disabled = _edge.url is empty %}
         {% set _markup %}
-          <li class="{{ ['page-item', _disabled ? 'disabled']|filter(c => c)|join(' ') }}">
+          <li class="{{ ['page-item', _disabled ? 'disabled' : _link_item_class]|filter(c => c)|join(' ') }}">
             <a class="{{ ['page-link', _text ? 'text']|filter(c => c)|join(' ') }}" href="{{ _disabled ? '#' : _edge.url }}"{% if _disabled %} tabindex="-1" aria-hidden="true"{% endif %}>
               {%- if _text -%}
                 <span class="visually-hidden">{{ _hidden_page }}</span>{{ _edge.text }}
@@ -129,11 +134,11 @@
         {% if _page.ellipsis|default(false) %}
           <li class="{{ ['page-item']|merge(_item_responsive)|join(' ') }}"><span class="page-link">...</span></li>
         {% elseif _page.current|default(false) %}
-          <li class="page-item active">
+          <li class="{{ ['page-item', 'active', _page.url|default('') ? _link_item_class]|filter(c => c)|join(' ') }}">
             <a class="page-link" href="{{ _page.url|default('#') }}" aria-current="page"><span class="d-inline-block d-sm-none">{{ _hidden_page }}</span>{{ _page.label }}</a>
           </li>
         {% else %}
-          <li class="{{ ['page-item']|merge(_item_responsive)|join(' ') }}"><a class="page-link" href="{{ _page.url }}">{{ _page.label }}</a></li>
+          <li class="{{ ['page-item']|merge(_item_responsive)|merge(_link_item_class ? [_link_item_class] : [])|join(' ') }}"><a class="page-link" href="{{ _page.url }}">{{ _page.label }}</a></li>
         {% endif %}
       {% endfor %}
       {{ _edge_markup.next }}

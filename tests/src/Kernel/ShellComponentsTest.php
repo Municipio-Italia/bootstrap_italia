@@ -250,6 +250,16 @@ class ShellComponentsTest extends KernelTestBase {
     $this->assertSame(1, substr_count($html, '<span class="page-link">...</span>'));
     // Sulla prima voce manca il precedente: il componente lo disabilita.
     $this->assertSame(1, substr_count($html, 'page-item disabled'));
+    // L'AJAX delle Views aggancia `.js-pager__items a`: devono esserci tutti
+    // i link veri, non il precedente disabilitato (href="#").
+    $document = new \DOMDocument();
+    @$document->loadHTML($html);
+    $xpath = new \DOMXPath($document);
+    $hrefs = [];
+    foreach ($xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " js-pager__items ")]//a') as $link) {
+      $hrefs[] = $link->getAttribute('href');
+    }
+    $this->assertSame(['?page=0', '?page=1', '?page=2', '?page=2'], $hrefs);
   }
 
 }

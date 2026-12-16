@@ -6,7 +6,8 @@
  * Maps the items of the core pager to the props of the component: previous
  * and next URLs, the numbered pages and the ellipses at either side. The
  * first/last links of the core are not rendered (AGID pagination has none).
- * Previous and next are disabled on the first and on the last page.
+ * Previous and next are disabled on the first and on the last page. The items
+ * with a link get `js-pager__items`, the class Views AJAX binds its pager to.
  *
  * @see template_preprocess_pager()
  */
@@ -26,5 +27,6 @@
     pages: _pages,
     previous: items.previous.href|default(''),
     next: items.next.href|default(''),
+    link_item_class: 'js-pager__items',
   }, with_context = false) }}
 {% endif %}

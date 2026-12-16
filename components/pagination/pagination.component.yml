@@ -64,6 +64,10 @@ props:
       type: string
       title: 'Total'
       description: 'Text after the list, e.g. "Totale 300 elementi" (.pagination-total).'
+    link_item_class:
+      type: string
+      title: 'Class of the items with a link'
+      description: 'Added to every li with a working link, not to disabled previous/next or ellipses. Views AJAX needs `js-pager__items`.'
     attributes:
       type: Drupal\Core\Template\Attribute
       title: 'HTML Attributes'
