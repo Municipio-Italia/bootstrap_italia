@@ -5,6 +5,11 @@ package: Italia
 core_version_requirement: ^11.3 || ^12
 base theme: false
 
+# Traduzioni italiane del tema: le importano "drush locale:check" e
+# "drush locale:update" (e l'installazione del tema con il modulo locale).
+'interface translation project': bootstrap_italia
+'interface translation server pattern': themes/contrib/bootstrap_italia/translations/%project.%language.po
+
 libraries:
   - bootstrap_italia/global
   - bootstrap_italia/fonts
