@@ -1,0 +1,94 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Sidebar
+status: experimental
+description: 'Secondary navigation in a side column (`.sidebar-wrapper`): an optional heading and one or more link lists, each in its own `<nav>`, with one level of collapsible nested links. Without links it renders nothing.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/sidebar/"
+props:
+  type: object
+  properties:
+    lists:
+      type: array
+      title: 'Link lists'
+      description: 'Each list is a `<nav>`. Lists without items are skipped.'
+      items:
+        type: object
+        required: [items]
+        properties:
+          label:
+            type: string
+            title: 'Accessible name of the nav'
+            description: 'Must differ between the navs of the page. Default "Section pages" (translated "Pagine della sezione"), or "Secondary links" ("Link secondari") for a secondary list.'
+          secondary:
+            type: boolean
+            title: 'Secondary'
+            description: 'Smaller links below a divider (`.linklist-secondary`).'
+          items:
+            type: array
+            title: 'Links'
+            items:
+              type: object
+              required: [label]
+              properties:
+                label:
+                  type: string
+                url:
+                  type: string
+                  description: 'Ignored when the entry has nested items: it only opens and closes them (AGID).'
+                active:
+                  type: boolean
+                  description: 'Current page.'
+                disabled:
+                  type: boolean
+                icon:
+                  type: object
+                  description: 'Context passed to `bootstrap_italia:icon` (decorative, size sm, color primary; inverse in the dark theme). Not shown on entries with nested items.'
+                  properties:
+                    name:
+                      type: string
+                    size:
+                      type: string
+                      enum: ['', xs, sm, lg, xl]
+                    color:
+                      type: string
+                      enum: ['', primary, secondary, success, warning, danger, disabled, inverse]
+                    attributes:
+                      type: object
+                      description: 'Plain attribute map converted with create_attribute(). Do not pass a Drupal Attribute object.'
+                  required:
+                    - name
+                open:
+                  type: boolean
+                  description: 'Shows the nested items. Default: open when one of them is active.'
+                items:
+                  type: array
+                  description: 'Nested links: label, url, active, disabled.'
+    heading:
+      type: string
+      title: 'Heading'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: 'Default 3. The library styles only the `<h3>`: the other levels get the same look from utility classes.'
+      enum: [2, 3, 4, 5, 6]
+    line:
+      type: string
+      title: 'Side line'
+      description: 'Separator line on the left or right side.'
+      enum: ['', 'left', 'right']
+    dark:
+      type: boolean
+      title: 'Dark'
+      description: 'Adds `.theme-dark`.'
+    complementary:
+      type: boolean
+      title: 'Complementary content'
+      description: 'Renders the root as `<aside>`, named by the heading. Default false (`<div>`).'
+    id:
+      type: string
+      title: 'Id prefix'
+      description: 'Prefix of the ids of the heading and of the nested lists. Generated when empty.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `.sidebar-wrapper` root.'

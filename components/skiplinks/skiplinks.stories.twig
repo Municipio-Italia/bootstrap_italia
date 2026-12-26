@@ -1,0 +1,32 @@
+{% stories skiplinks with { title: 'Bootstrap Italia/Components/Skiplinks' } %}
+
+  {% story links with { name: '1. Base (visibili al focus: usa TAB)' } %}
+    {% include 'bootstrap_italia:skiplinks' with {
+      items: [
+        { label: 'Vai al contenuto principale', url: '#contenuto' },
+        { label: 'Vai al piede di pagina', url: '#piede' },
+      ],
+      attributes: create_attribute({ id: 'sl-base' }),
+    } only %}
+    <p id="contenuto">Contenuto</p>
+    <p id="piede">Piede</p>
+  {% endstory %}
+
+  {% story list with { name: '2. Elenco (visibili al focus: usa TAB)' } %}
+    {% include 'bootstrap_italia:skiplinks' with {
+      layout: 'list',
+      items: [
+        { label: 'Vai al menu', url: '#menu' },
+        { label: 'Vai al contenuto', url: '#contenuto-2' },
+        { label: 'Questa pagina ti è stata utile?', url: '#valuta' },
+        { label: 'Vai al piede', url: '#piede-2' },
+      ],
+      attributes: create_attribute({ id: 'sl-elenco' }),
+    } only %}
+    <p id="menu">Menu</p>
+    <p id="contenuto-2">Contenuto</p>
+    <p id="valuta">Valutazione</p>
+    <p id="piede-2">Piede</p>
+  {% endstory %}
+
+{% endstories %}

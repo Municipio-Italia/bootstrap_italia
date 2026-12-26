@@ -319,3 +319,19 @@ msgstr "Chiudi"
 msgctxt "Bootstrap Italia navscroll"
 msgid "Reading progress"
 msgstr "Avanzamento della lettura"
+
+msgctxt "Bootstrap Italia skiplinks"
+msgid "Skip links"
+msgstr "Scorciatoie di navigazione"
+
+msgctxt "Bootstrap Italia sidebar"
+msgid "Section pages"
+msgstr "Pagine della sezione"
+
+msgctxt "Bootstrap Italia sidebar"
+msgid "Secondary links"
+msgstr "Link secondari"
+
+msgctxt "Bootstrap Italia toolbar"
+msgid "Toolbar"
+msgstr "Barra degli strumenti"

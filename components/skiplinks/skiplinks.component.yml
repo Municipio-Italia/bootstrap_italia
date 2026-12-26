@@ -1,0 +1,37 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Skiplinks
+status: experimental
+description: 'Shortcuts to the main parts of the page (`.skiplinks`), visible only on focus. Must be the first content of the page. Without items it renders nothing.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/skiplinks/"
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      title: 'Items'
+      description: 'Shortcuts, in page order. Keep them few.'
+      items:
+        type: object
+        required: [label, url]
+        properties:
+          label:
+            type: string
+            title: 'Label'
+          url:
+            type: string
+            title: 'URL'
+            description: 'Anchor of the target (`#main-content`), which must exist in the page, or a page address.'
+    layout:
+      type: string
+      title: 'Layout'
+      description: '`links` (default): plain links in a `<div>`. `list`: `<nav>` with a list, for pages with several shortcuts.'
+      enum: ['links', 'list']
+    label:
+      type: string
+      title: 'Accessible name of the nav'
+      description: 'Only with the `list` layout. Default "Skip links" (translated "Scorciatoie di navigazione").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `.skiplinks` root.'

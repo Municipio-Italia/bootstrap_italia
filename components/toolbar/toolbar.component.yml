@@ -1,0 +1,98 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Toolbar
+status: experimental
+description: 'Bar of links, actions and dropdowns, each with an icon (`nav.toolbar`), horizontal or vertical, in three sizes. Not the Drupal administration toolbar. Without items it renders nothing.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/toolbar/"
+variants:
+  medium:
+    title: 'Medium'
+    description: 'Preconfigures size as medium.'
+  small:
+    title: 'Small'
+    description: 'Preconfigures size as small.'
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      title: 'Items'
+      description: 'Entries of the bar, or `{ divider: true }`.'
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+            title: 'Label'
+            description: 'Visible in the large toolbar, visually hidden in the others.'
+          url:
+            type: string
+            title: 'URL'
+            description: 'Navigation target. When empty the entry is a `<button type="button">` (action).'
+          icon:
+            type: object
+            title: 'Icon'
+            description: 'Context passed to `bootstrap_italia:icon`, always decorative. The toolbar sets its color.'
+            properties:
+              name:
+                type: string
+              attributes:
+                type: object
+                description: 'Plain attribute map converted with create_attribute(). Do not pass a Drupal Attribute object.'
+            required:
+              - name
+          active:
+            type: boolean
+            title: 'Active'
+          disabled:
+            type: boolean
+            title: 'Disabled'
+          badge:
+            type: object
+            title: 'Badge'
+            description: 'Counter: the number is visible in the large toolbar, a dot in the others.'
+            properties:
+              value:
+                type: string
+                title: 'Value'
+              label:
+                type: string
+                title: 'Description'
+                description: 'Sentence for screen readers, for example "Ci sono 2 nuovi messaggi da leggere".'
+            required: [label]
+          items:
+            type: array
+            title: 'Dropdown entries'
+            description: 'Props of `bootstrap_italia:dropdown-item` (`attributes` as plain map) or `{ divider: true }`. The entry becomes the toggle of the menu.'
+          id:
+            type: string
+            title: 'Id of the dropdown toggle'
+            description: 'Generated when empty.'
+          attributes:
+            type: object
+            title: 'HTML attributes (plain map)'
+            description: 'Attributes of the `<a>` or `<button>`. Do not pass a Drupal Attribute object.'
+          divider:
+            type: boolean
+            title: 'Divider'
+    size:
+      type: string
+      title: 'Size'
+      description: 'Empty: large, with visible labels. Overrides the value derived from variant.'
+      enum: ['', 'medium', 'small']
+    vertical:
+      type: boolean
+      title: 'Vertical'
+      description: 'Adds `.toolbar-vertical`: absolutely positioned at full height, the container must be positioned.'
+    label:
+      type: string
+      title: 'Accessible name of the nav'
+      description: 'Default "Toolbar" (translated "Barra degli strumenti").'
+    id:
+      type: string
+      title: 'Id prefix'
+      description: 'Prefix of the ids of the dropdown toggles. Generated when empty.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root `<nav>`.'

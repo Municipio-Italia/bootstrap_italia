@@ -1,0 +1,34 @@
+{% stories toolbar with { title: 'Bootstrap Italia/Components/Toolbar' } %}
+  {% set entries = [
+    { label: 'Messaggi', url: '#', icon: { name: 'it-comment' }, active: true },
+    { label: 'Immagini', url: '#', icon: { name: 'it-camera' }, badge: { value: '42', label: 'Ci sono 42 nuove immagini da visualizzare' } },
+    { label: 'Documenti', icon: { name: 'it-file' }, items: [
+      { label: 'Azione 1', url: '#' },
+      { label: 'Azione 2', url: '#' },
+      { divider: true },
+      { label: 'Azione 3', url: '#' },
+    ] },
+    { divider: true },
+    { label: 'Stampa', icon: { name: 'it-print' } },
+    { label: 'Privacy', url: '#', icon: { name: 'it-locked' }, disabled: true },
+  ] %}
+
+  {% story large with { name: '1. Grande' } %}
+    {% include 'bootstrap_italia:toolbar' with { id: 'tb-grande', label: 'Toolbar grande', items: entries, attributes: create_attribute({ id: 'tb-1' }) } only %}
+  {% endstory %}
+
+  {% story medium with { name: '2. Media' } %}
+    {% include 'bootstrap_italia:toolbar' with { id: 'tb-media', label: 'Toolbar media', size: 'medium', items: entries, attributes: create_attribute({ id: 'tb-2' }) } only %}
+  {% endstory %}
+
+  {% story small with { name: '3. Piccola (variante)' } %}
+    {% include 'bootstrap_italia:toolbar' with { id: 'tb-piccola', label: 'Toolbar piccola', variant: 'small', items: entries, attributes: create_attribute({ id: 'tb-3' }) } only %}
+  {% endstory %}
+
+  {% story vertical with { name: '4. Verticale' } %}
+    <div class="position-relative" style="height: 460px">
+      {% include 'bootstrap_italia:toolbar' with { id: 'tb-verticale', label: 'Toolbar verticale', vertical: true, items: entries, attributes: create_attribute({ id: 'tb-4' }) } only %}
+    </div>
+  {% endstory %}
+
+{% endstories %}

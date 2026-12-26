@@ -1,0 +1,71 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Skiplinks component.
+ *
+ * Shortcuts that let keyboard and screen reader users jump over the blocks
+ * repeated on every page. CSS only, no JS.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/skiplinks/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - items      (array): `{ label, url }`; without items nothing is rendered.
+ *   - layout     (string): `links` (default, `div > a`) or `list`
+ *                          (`nav > ul > li > a`), for several shortcuts.
+ *   - label      (string): `aria-label` of the `<nav>` (`list` only), default
+ *                          translated "Skip links".
+ *   - attributes (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - it must be the first content of the page; with a `<header>`, AGID
+ *     suggests making it its first child, so it is inside a landmark;
+ *   - every anchor must exist in the page: which targets exist is known only
+ *     by the caller, so there are no default items;
+ *   - each shortcut is visible only while it has the focus
+ *     (`.visually-hidden-focusable`).
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:skiplinks' with {
+ *     items: [
+ *       { label: 'Vai al contenuto principale', url: '#main-content' },
+ *       { label: 'Vai al piede di pagina', url: '#footer' },
+ *     ],
+ *   } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _items = items|default([]) %}
+  {% set _list = layout|default('links') == 'list' %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {% if _items is not empty %}
+    {# Configuration #}
+    {% set _attributes = _attributes.setAttribute('class', ['skiplinks']|merge(_attributes.class|default([]))) %}
+    {% if _list %}
+      {% set _attributes = _attributes.setAttribute('aria-label', label|default('') ?: 'Skip links'|t({}, {'context': 'Bootstrap Italia skiplinks'})) %}
+    {% endif %}
+
+    {# Component #}
+    {% if _list %}
+      <nav{{ _attributes }}>
+        <ul>
+          {% for _item in _items %}
+            <li class="visually-hidden-focusable"><a href="{{ _item.url }}">{{ _item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% else %}
+      <div{{ _attributes }}>
+        {% for _item in _items %}
+          <a class="visually-hidden-focusable" href="{{ _item.url }}">{{ _item.label }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+{% endapply %}

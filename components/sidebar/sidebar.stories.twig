@@ -1,0 +1,88 @@
+{% stories sidebar with { title: 'Bootstrap Italia/Components/Sidebar' } %}
+  {% set primary = [
+    { label: 'Link lista 1', url: '#', active: true },
+    { label: 'Link lista 2 (disabilitato)', url: '#', disabled: true },
+    { label: 'Link lista 3', url: '#' },
+    { label: 'Link lista 4', url: '#' },
+  ] %}
+  {% set secondary = [
+    { label: 'Link secondario 1', url: '#' },
+    { label: 'Link secondario 2', url: '#', active: true },
+    { label: 'Link secondario 3 (disabilitato)', url: '#', disabled: true },
+  ] %}
+  {% set nested = [
+    { label: 'Link lista 1', items: [
+      { label: 'Link lista 1.1', url: '#', active: true },
+      { label: 'Link lista 1.2', url: '#' },
+    ] },
+    { label: 'Link lista 2', items: [
+      { label: 'Link lista 2.1', url: '#' },
+      { label: 'Link lista 2.2', url: '#' },
+    ] },
+    { label: 'Link lista 3', url: '#' },
+  ] %}
+
+  {% story simple with { name: '1. Semplice' } %}
+    {% include 'bootstrap_italia:sidebar' with {
+      id: 'sb-semplice',
+      heading: 'Header',
+      lists: [{ items: primary }, { secondary: true, items: secondary }],
+      attributes: create_attribute({ id: 'sb-1' }),
+    } only %}
+  {% endstory %}
+
+  {% story icons with { name: '2. Con icona' } %}
+    {% include 'bootstrap_italia:sidebar' with {
+      id: 'sb-icone',
+      heading: 'Header',
+      lists: [{ items: [
+        { label: 'Link lista 1', url: '#', active: true, icon: { name: 'it-star-outline' } },
+        { label: 'Link lista 2 (disabilitato)', url: '#', disabled: true, icon: { name: 'it-star-outline' } },
+        { label: 'Link lista 3', url: '#', icon: { name: 'it-star-outline' } },
+      ] }],
+      attributes: create_attribute({ id: 'sb-2' }),
+    } only %}
+  {% endstory %}
+
+  {% story line_right with { name: '3. Linea a destra' } %}
+    {% include 'bootstrap_italia:sidebar' with {
+      id: 'sb-destra',
+      heading: 'Header',
+      line: 'right',
+      lists: [{ items: primary }],
+      attributes: create_attribute({ id: 'sb-3' }),
+    } only %}
+  {% endstory %}
+
+  {% story line_left with { name: '4. Linea a sinistra' } %}
+    {% include 'bootstrap_italia:sidebar' with {
+      id: 'sb-sinistra',
+      heading: 'Header',
+      line: 'left',
+      lists: [{ items: primary }],
+      attributes: create_attribute({ id: 'sb-4' }),
+    } only %}
+  {% endstory %}
+
+  {% story nested with { name: '5. Annidata, contenuto complementare' } %}
+    {% include 'bootstrap_italia:sidebar' with {
+      id: 'sb-annidata',
+      heading: 'Header',
+      heading_level: 2,
+      complementary: true,
+      lists: [{ items: nested }],
+      attributes: create_attribute({ id: 'sb-5' }),
+    } only %}
+  {% endstory %}
+
+  {% story dark with { name: '6. Tema scuro' } %}
+    {% include 'bootstrap_italia:sidebar' with {
+      id: 'sb-scura',
+      heading: 'Header',
+      dark: true,
+      lists: [{ items: nested }, { secondary: true, items: secondary }],
+      attributes: create_attribute({ id: 'sb-6' }),
+    } only %}
+  {% endstory %}
+
+{% endstories %}

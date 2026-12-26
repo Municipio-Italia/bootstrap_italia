@@ -1,0 +1,170 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Sidebar component.
+ *
+ * Secondary navigation of a section: `.sidebar-wrapper` with an optional
+ * heading and one or more link lists. An entry with nested items is a toggle
+ * of the library Collapse plugin (delegated on `document`: it also works on
+ * AJAX content, no init needed).
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/sidebar/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - lists         (array): `{ label?, secondary?, items }`. Each item is
+ *                            `{ label, url, active?, disabled?, icon? }` or, with
+ *                            nested links, `{ label, open?, items }`.
+ *   - heading       (string): Heading.
+ *   - heading_level (integer): Heading level, default 3.
+ *   - line          (string): `left`, `right` or empty.
+ *   - dark          (boolean): `.theme-dark`.
+ *   - complementary (boolean): `<aside>` root instead of `<div>`.
+ *   - id            (string): Prefix of the generated ids.
+ *   - attributes    (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - each list is a `<nav>` with its own accessible name: pass `label` when
+ *     the page has other navs with the same default name, or two lists of the
+ *     same kind;
+ *   - the heading comes before the lists, not in an `<li>`, or it would be
+ *     counted among the links (AGID);
+ *   - with `complementary` the `<aside>` is named by the heading; without a
+ *     heading pass `aria-label` in `attributes`;
+ *   - the active link has a visually hidden " active" ("attivo"), as in
+ *     link-item; a nested list with the active link starts open;
+ *   - an entry with nested items does not navigate: to reach the page of the
+ *     parent, add it as the first nested link;
+ *   - disabled links get `aria-disabled="true"` and leave the tab order.
+ *
+ * Generated ids: nested lists are `{id}-{list}-{item}` and the heading is
+ * `{id}-heading`. When `id` is empty the fallback is
+ * `'sidebar'|clean_unique_id`, unique only within one render: pass `id`
+ * explicitly when the page has more than one sidebar.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:sidebar' with {
+ *     heading: 'Amministrazione',
+ *     lists: [
+ *       { items: [
+ *         { label: 'Organi di governo', items: [
+ *           { label: 'Giunta', url: '/giunta', active: true },
+ *           { label: 'Consiglio', url: '/consiglio' },
+ *         ] },
+ *         { label: 'Uffici', url: '/uffici' },
+ *       ] },
+ *       { secondary: true, items: [{ label: 'Contatti', url: '/contatti' }] },
+ *     ],
+ *     line: 'right',
+ *   } only %}
+ */
+#}
+{% macro link(item, medium, dark) %}
+  {% set _active = item.active ?? false %}
+  {% set _disabled = item.disabled ?? false %}
+  {% set _icon = item.icon|default({}) %}
+  {% set _link_attributes = create_attribute({
+    class: ['list-item', medium ? 'medium', _active ? 'active', _disabled ? 'disabled']|filter(c => c),
+    href: item.url|default('#'),
+  }) %}
+  {% if _disabled %}
+    {% set _link_attributes = _link_attributes.setAttribute('aria-disabled', 'true').setAttribute('tabindex', '-1') %}
+  {% endif %}
+  {% apply spaceless %}
+    <a{{ _link_attributes }}>
+      {% if _icon.name is not empty %}
+        {% include 'bootstrap_italia:icon' with {
+          size: 'sm',
+          color: dark ? 'inverse' : 'primary',
+        }|merge(_icon)|merge({
+          decorative: true,
+          attributes: create_attribute(_icon.attributes|default({})),
+        }) only %}
+      {% endif %}
+      <span>{{ item.label }}{% if _active %}<span class="visually-hidden"> {{ 'active'|t({}, {'context': 'Bootstrap Italia current item'}) }}</span>{% endif %}</span>
+    </a>
+  {% endapply %}
+{% endmacro %}
+
+{% import _self as sidebar %}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _lists = lists|default([])|filter(l => l.items|default([]) is not empty) %}
+  {% set _heading = heading|default('') %}
+  {% set _heading_level = heading_level|default(3) %}
+  {% set _heading_tag = 'h' ~ _heading_level %}
+  {% set _line = line|default('') %}
+  {% set _dark = dark ?? false %}
+  {% set _tag = (complementary ?? false) ? 'aside' : 'div' %}
+  {% set _id = id|default('') ?: 'sidebar'|clean_unique_id %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {% if _lists is not empty %}
+    {# Configuration #}
+    {% set _attributes = _attributes.setAttribute('class', [
+      'sidebar-wrapper',
+      _line ? 'it-line-' ~ _line ~ '-side',
+      _dark ? 'theme-dark',
+    ]|filter(c => c)|merge(_attributes.class|default([]))) %}
+    {% set _heading_attributes = create_attribute() %}
+    {% if _heading_level != 3 %}
+      {% set _heading_attributes = _heading_attributes.addClass(['h6', 'text-uppercase', 'px-3', 'mb-3', _dark ? 'text-white' : 'text-secondary']) %}
+    {% endif %}
+    {% if _tag == 'aside' and _heading is not empty %}
+      {% set _heading_attributes = _heading_attributes.setAttribute('id', _id ~ '-heading') %}
+      {% set _attributes = _attributes.setAttribute('aria-labelledby', _id ~ '-heading') %}
+    {% endif %}
+
+    {# Component #}
+    <{{ _tag }}{{ _attributes }}>
+      {% if _heading is not empty %}
+        <{{ _heading_tag }}{{ _heading_attributes }}>{{ _heading }}</{{ _heading_tag }}>
+      {% endif %}
+      {% for _list in _lists %}
+        {% set _list_index = loop.index %}
+        {% set _secondary = _list.secondary ?? false %}
+        {% set _label = _list.label|default('') ?: (_secondary
+          ? 'Secondary links'|t({}, {'context': 'Bootstrap Italia sidebar'})
+          : 'Section pages'|t({}, {'context': 'Bootstrap Italia sidebar'})) %}
+        <div class="sidebar-linklist-wrapper{{ _secondary ? ' linklist-secondary' }}">
+          <nav class="link-list-wrapper" aria-label="{{ _label }}">
+            <ul class="link-list">
+              {% for _item in _list.items %}
+                {% set _nested = _item.items|default([]) %}
+                <li>
+                  {% if _nested is empty %}
+                    {{ sidebar.link(_item, not _secondary, _dark) }}
+                  {% else %}
+                    {% set _nested_id = _id ~ '-' ~ _list_index ~ '-' ~ loop.index %}
+                    {% set _open = _item.open ?? (_nested|filter(n => n.active ?? false) is not empty) %}
+                    <a class="list-item{{ _secondary ? '' : ' medium' }}" href="#{{ _nested_id }}" role="button" data-bs-toggle="collapse" aria-expanded="{{ _open ? 'true' : 'false' }}" aria-controls="{{ _nested_id }}">
+                      <span class="list-item-title-icon-wrapper">
+                        <span>{{ _item.label }}</span>
+                        {% include 'bootstrap_italia:icon' with {
+                          name: 'it-expand',
+                          size: 'sm',
+                          color: _dark ? 'inverse' : 'primary',
+                          decorative: true,
+                          attributes: create_attribute(),
+                        } only %}
+                      </span>
+                    </a>
+                    <ul class="link-sublist collapse{{ _open ? ' show' }}" id="{{ _nested_id }}">
+                      {% for _child in _nested %}
+                        <li>{{ sidebar.link(_child, false, _dark) }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </nav>
+        </div>
+      {% endfor %}
+    </{{ _tag }}>
+  {% endif %}
+{% endapply %}
