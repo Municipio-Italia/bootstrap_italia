@@ -1,0 +1,61 @@
+# Breakpoints of the Bootstrap Italia grid, from the smallest to the largest.
+#
+# The ids are those of the 2.x theme: the responsive image styles of existing
+# sites refer to them (breakpoint_group: bootstrap_italia). Without this group
+# the <picture> tag has no <source> and only the fallback image is left.
+bootstrap_italia.extra_small:
+  label: Extra small
+  mediaQuery: ''
+  weight: 0
+  multipliers:
+    - 1x
+    - 2x
+bootstrap_italia.small:
+  label: Small
+  mediaQuery: 'all and (min-width: 576px)'
+  weight: 1
+  multipliers:
+    - 1x
+    - 2x
+bootstrap_italia.medium:
+  label: Medium
+  mediaQuery: 'all and (min-width: 768px)'
+  weight: 2
+  multipliers:
+    - 1x
+    - 2x
+bootstrap_italia.large:
+  label: Large
+  mediaQuery: 'all and (min-width: 992px)'
+  weight: 3
+  multipliers:
+    - 1x
+    - 2x
+bootstrap_italia.extra_large:
+  label: Extra large
+  mediaQuery: 'all and (min-width: 1200px)'
+  weight: 4
+  multipliers:
+    - 1x
+    - 2x
+bootstrap_italia.extra_extra_large:
+  label: Extra extra large
+  mediaQuery: 'all and (min-width: 1400px)'
+  weight: 5
+  multipliers:
+    - 1x
+    - 2x
+bootstrap_italia.full_hd:
+  label: Full HD
+  mediaQuery: 'all and (min-width: 1600px)'
+  weight: 6
+  multipliers:
+    - 1x
+    - 2x
+bootstrap_italia.4k:
+  label: 4k
+  mediaQuery: 'all and (min-width: 1921px)'
+  weight: 7
+  multipliers:
+    - 1x
+    - 2x
