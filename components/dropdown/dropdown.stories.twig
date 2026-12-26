@@ -64,4 +64,11 @@
     </div>
   {% endstory %}
 
+  {% story leading_icon with { name: '6. Icona prima del testo' } %}
+    <div class="d-flex flex-wrap gap-3">
+      {% include 'bootstrap_italia:dropdown' with { label: 'Condividi', id: 'dd-icon', icon: { name: 'it-share' }, items: [ { label: 'Azione', url: '#' } ] } only %}
+      {% include 'bootstrap_italia:dropdown' with { label: 'Vedi azioni', color: 'primary', id: 'dd-icon-color', icon: { name: 'it-more-items' }, items: [ { label: 'Azione', url: '#' } ] } only %}
+    </div>
+  {% endstory %}
+
 {% endstories %}

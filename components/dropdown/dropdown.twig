@@ -30,6 +30,10 @@
  *   - full_width    (boolean): Full-width menu.
  *   - heading       (string): Menu heading.
  *   - heading_level (integer): Heading level, default 4.
+ *   - icon          (object): Decorative icon before the toggle label
+ *                             (`bootstrap_italia:icon` props, `attributes` as
+ *                             a plain map). Default size `sm`, color as the
+ *                             expand icon.
  *   - items         (array): dropdown-item props or `{ divider: true }`.
  *   - attributes    (Drupal\Core\Template\Attribute): Wrapper attributes.
  *
@@ -42,7 +46,8 @@
  *     not `role="menu"`: entries are ordinary links and buttons (AGID);
  *   - dividers are `role="separator"`; the active entry has a hidden
  *     "attivo";
- *   - the expand icon is decorative; the toggle label names the menu.
+ *   - the expand icon and `icon` are decorative; the toggle label names the
+ *     menu.
  *
  * Generated ids: when `id` is empty the fallback is
  * `'dropdown'|clean_unique_id` (no random value: deterministic markup, safe in
@@ -78,6 +83,7 @@
   {% set _full_width = full_width ?? ('full_width' in _variant_parts) %}
   {% set _heading = heading|default('') %}
   {% set _heading_tag = 'h' ~ heading_level|default(4) %}
+  {% set _icon = icon|default({}) %}
   {% set _items = items|default([]) %}
   {% set _attributes = attributes|default(create_attribute()) %}
 
@@ -118,6 +124,7 @@
       size: _size,
       icon: _toggle_icon,
       icon_position: _direction == 'start' ? 'before' : 'after',
+      leading_icon: _icon,
       attributes: _toggle_attributes,
     } only %}
       {% block before %}
@@ -126,6 +133,15 @@
             size: 'sm',
             color: color ? 'inverse' : 'primary',
             attributes: create_attribute(icon.attributes),
+          }) only %}
+        {% endif %}
+        {% if leading_icon is not empty %}
+          {% include 'bootstrap_italia:icon' with {
+            size: 'sm',
+            color: color ? 'inverse' : 'primary',
+          }|merge(leading_icon)|merge({
+            decorative: true,
+            attributes: create_attribute(leading_icon.attributes|default({})),
           }) only %}
         {% endif %}
       {% endblock %}

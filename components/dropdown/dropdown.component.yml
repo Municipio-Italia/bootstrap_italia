@@ -66,6 +66,15 @@ props:
       title: 'Heading level'
       description: 'Level of the menu heading. Default: 4 (AGID example).'
       enum: [2, 3, 4, 5, 6]
+    icon:
+      type: object
+      title: 'Leading icon'
+      description: 'Decorative icon before the toggle label: `bootstrap_italia:icon` props (`attributes` as a plain map). Default size `sm`, color as the expand icon.'
+      properties:
+        name:
+          type: string
+      required:
+        - name
     items:
       type: array
       title: 'Items'
