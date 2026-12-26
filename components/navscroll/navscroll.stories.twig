@@ -1,0 +1,28 @@
+{% stories navscroll with { title: 'Bootstrap Italia/Components/Navscroll' } %}
+
+  {% set _items = [
+    { label: '1. Introduzione', url: '#uno', items: [
+      { label: '1.1 Elemento annidato', url: '#uno-uno' },
+      { label: '1.2 Elemento annidato', url: '#uno-due' },
+    ] },
+    { label: '2. Sezione', url: '#due' },
+    { label: '3. Sezione', url: '#tre' },
+  ] %}
+
+  {% story default with { name: '1. A sinistra' } %}
+    {% include 'bootstrap_italia:navscroll' with { items: _items, id: 'navscroll-left' } only %}
+  {% endstory %}
+
+  {% story right with { name: '2. A destra' } %}
+    {% include 'bootstrap_italia:navscroll' with { items: _items, id: 'navscroll-right', side: 'right' } only %}
+  {% endstory %}
+
+  {% story progress with { name: '3. Con barra di avanzamento' } %}
+    {% include 'bootstrap_italia:navscroll' with { items: _items, id: 'navscroll-progress', progress: true } only %}
+  {% endstory %}
+
+  {% story dark with { name: '4. Scuro' } %}
+    {% include 'bootstrap_italia:navscroll' with { items: _items, id: 'navscroll-dark', progress: true, dark_desktop: true, dark_mobile: true } only %}
+  {% endstory %}
+
+{% endstories %}

@@ -1,0 +1,93 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Navscroll
+status: experimental
+description: 'Page index with anchors (`nav.it-navscroll-wrapper`): on large screens a side list that marks the section on screen, on small screens a fixed bar that opens the list. Uses the library NavScroll and NavBarCollapsible plugins. Without items it renders nothing.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/navscroll/"
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      title: 'Items'
+      description: 'Entries of the index, in page order: label, url (anchor, `#id`), active and nested items (up to three levels).'
+      items:
+        type: object
+        required: [label, url]
+        properties:
+          label:
+            type: string
+          url:
+            type: string
+          active:
+            type: boolean
+          items:
+            type: array
+    id:
+      type: string
+      title: 'Collapsible container id'
+      description: 'id of `.navbar-collapsable`, referenced by the toggler. Generated when empty.'
+    heading:
+      type: string
+      title: 'Heading'
+      description: 'Default "Page index" (translated "Indice della pagina").'
+    heading_level:
+      type: integer
+      title: 'Heading level'
+      description: 'Default 3 (AGID).'
+      enum: [2, 3, 4, 5, 6]
+    label:
+      type: string
+      title: 'Accessible name of the nav'
+      description: 'Default: the heading.'
+    mobile_position:
+      type: string
+      title: 'Position on small screens'
+      description: 'Edge of the viewport the bar is fixed to. Default bottom.'
+      enum: ['bottom', 'top']
+    side:
+      type: string
+      title: 'Side'
+      description: 'Side of the page the index is placed on (`.it-left-side`, `.it-right-side`). Default left.'
+      enum: ['left', 'right']
+    affix:
+      type: boolean
+      title: 'Affix'
+      description: 'Pins the index to the top while its container scrolls (`.affix-top`), on large screens. Default true.'
+    progress:
+      type: boolean
+      title: 'Progress bar'
+      description: 'Shows how much of `.it-page-sections-container` has been scrolled. Default false.'
+    dark_desktop:
+      type: boolean
+      title: 'Dark on large screens'
+      description: 'Adds `.theme-dark-desk`.'
+    dark_mobile:
+      type: boolean
+      title: 'Dark on small screens'
+      description: 'Adds `.theme-dark-mobile`.'
+    labels:
+      type: object
+      title: 'Labels'
+      description: 'Texts, each one overrides the translated default.'
+      properties:
+        toggle:
+          type: string
+          title: 'Toggler'
+          description: 'Default "Open/Close the index" (translated "Apri/Chiudi indice").'
+        back:
+          type: string
+          title: 'Back button'
+          description: 'Default "Back" (translated "Indietro").'
+        close:
+          type: string
+          title: 'Close button'
+          description: 'Default "Close" (translated "Chiudi").'
+        progress:
+          type: string
+          title: 'Accessible name of the progress bar'
+          description: 'Default "Reading progress" (translated "Avanzamento della lettura").'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the root `<nav>`.'

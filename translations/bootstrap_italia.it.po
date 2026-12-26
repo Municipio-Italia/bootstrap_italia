@@ -299,3 +299,23 @@ msgstr "Collegamento esterno"
 msgctxt "Bootstrap Italia footer"
 msgid "New window"
 msgstr "Nuova finestra"
+
+msgctxt "Bootstrap Italia navscroll"
+msgid "Page index"
+msgstr "Indice della pagina"
+
+msgctxt "Bootstrap Italia navscroll"
+msgid "Open/Close the index"
+msgstr "Apri/Chiudi indice"
+
+msgctxt "Bootstrap Italia navscroll"
+msgid "Back"
+msgstr "Indietro"
+
+msgctxt "Bootstrap Italia navscroll"
+msgid "Close"
+msgstr "Chiudi"
+
+msgctxt "Bootstrap Italia navscroll"
+msgid "Reading progress"
+msgstr "Avanzamento della lettura"

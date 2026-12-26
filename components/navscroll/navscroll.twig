@@ -1,0 +1,165 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Navscroll component.
+ *
+ * Index of the page: `nav.navbar.it-navscroll-wrapper[data-bs-navscroll]`
+ * with the toggler and the collapsible container that holds the list of
+ * anchors. The library NavScroll plugin marks the entry of the section on
+ * screen, writes its name in the mobile bar and updates the progress bar;
+ * `bootstrap_italia/plugins` initializes it.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/menu-di-navigazione/navscroll/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Page markup (caller): the sections are `.it-page-section[id]` inside one
+ * `.it-page-sections-container`. The plugin pairs sections and links by
+ * position, not by id: the page must have exactly one `.it-page-section` for
+ * each link of the index, in the same order.
+ *
+ * Props:
+ *   - items           (array): `{ label, url, active?, items? }`, up to three
+ *                              levels. When no entry is active the first one
+ *                              is, as in the AGID examples.
+ *   - id              (string): id of `.navbar-collapsable` (see "Generated
+ *                              ids").
+ *   - heading         (string): Heading, default translated "Page index".
+ *   - heading_level   (integer): Heading level, default 3.
+ *   - label           (string): `aria-label` of the `<nav>`, default the
+ *                              heading.
+ *   - mobile_position (string): `bottom` (default) or `top`.
+ *   - side            (string): `left` (default) or `right`.
+ *   - affix           (boolean): `.affix-top`, default true. The container
+ *                              should carry `affix-parent`.
+ *   - progress        (boolean): Reading progress bar, default false.
+ *   - dark_desktop    (boolean): `.theme-dark-desk`.
+ *   - dark_mobile     (boolean): `.theme-dark-mobile`.
+ *   - labels          (object): `toggle`, `back`, `close`, `progress`.
+ *   - attributes      (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - the `<nav>` has an accessible name, different from the other ones of
+ *     the page;
+ *   - the close button is visually hidden and opens the reading order of the
+ *     panel (AGID markup): keyboard and screen reader users can close it;
+ *   - the plugin moves the focus to the section reached by a link;
+ *   - the progress bars have an accessible name (the AGID examples have
+ *     none).
+ *
+ * Generated ids: when `id` is empty the fallback is
+ * `'navscroll'|clean_unique_id`, unique only within one render. A page has one
+ * index: pass `id` explicitly if it has more than one.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   <div class="col-lg-3 affix-parent">
+ *     {% include 'bootstrap_italia:navscroll' with {
+ *       items: [
+ *         { label: 'A chi è rivolto', url: '#a-chi' },
+ *         { label: 'Come fare', url: '#come-fare' },
+ *       ],
+ *       progress: true,
+ *     } only %}
+ *   </div>
+ *   <div class="col-lg-9 it-page-sections-container">
+ *     <section class="it-page-section" id="a-chi">…</section>
+ *     <section class="it-page-section" id="come-fare">…</section>
+ *   </div>
+ */
+#}
+{% macro entries(items, level, activate_first) %}
+  {% import _self as navscroll %}
+  {% for _item in items %}
+    {% set _active = (_item.active ?? false) or (activate_first and loop.first) %}
+    <li class="{{ level == 1 ? 'nav-item' : 'nav-link' }}{{ _active ? ' active' }}">
+      <a class="nav-link{{ _active ? ' active' }}" href="{{ _item.url }}"><span>{{ _item.label }}</span></a>
+      {% if _item.items|default([]) is not empty and level < 3 %}
+        <ul class="{{ level == 2 ? 'tertiary ' }}link-list">
+          {{ navscroll.entries(_item.items, level + 1, false) }}
+        </ul>
+      {% endif %}
+    </li>
+  {% endfor %}
+{% endmacro %}
+
+{% import _self as navscroll %}
+{# Defaults #}
+{% set _items = items|default([]) %}
+{% set _id = id|default('') ?: 'navscroll'|clean_unique_id %}
+{% set _heading = heading|default('') ?: 'Page index'|t({}, {'context': 'Bootstrap Italia navscroll'}) %}
+{% set _heading_tag = 'h' ~ heading_level|default(3) %}
+{% set _label = label|default('') ?: _heading %}
+{% set _mobile_position = mobile_position|default('bottom') %}
+{% set _side = side|default('left') %}
+{% set _affix = affix ?? true %}
+{% set _progress = progress ?? false %}
+{% set _labels = {
+  toggle: labels.toggle|default('') ?: 'Open/Close the index'|t({}, {'context': 'Bootstrap Italia navscroll'}),
+  back: labels.back|default('') ?: 'Back'|t({}, {'context': 'Bootstrap Italia navscroll'}),
+  close: labels.close|default('') ?: 'Close'|t({}, {'context': 'Bootstrap Italia navscroll'}),
+  progress: labels.progress|default('') ?: 'Reading progress'|t({}, {'context': 'Bootstrap Italia navscroll'}),
+} %}
+{% set _attributes = attributes|default(create_attribute()) %}
+
+{% if _items is not empty %}
+  {# Configuration #}
+  {% set _current = _items|filter(i => i.active ?? false)|first %}
+  {% set _attributes = _attributes.setAttribute('class', [
+    'navbar',
+    'it-navscroll-wrapper',
+    'navbar-expand-lg',
+    'it-' ~ _mobile_position ~ '-navscroll',
+    'it-' ~ _side ~ '-side',
+    _affix ? 'affix-top',
+    (dark_desktop ?? false) ? 'theme-dark-desk',
+    (dark_mobile ?? false) ? 'theme-dark-mobile',
+  ]|filter(c => c)|merge(_attributes.class|default([]))) %}
+  {% set _attributes = _attributes.setAttribute('aria-label', _label).setAttribute('data-bs-navscroll', true) %}
+  {% set _bar = create_attribute({
+    class: ['progress-bar', 'it-navscroll-progressbar'],
+    role: 'progressbar',
+    'aria-label': _labels.progress,
+    'aria-valuenow': '0',
+    'aria-valuemin': '0',
+    'aria-valuemax': '100',
+  }) %}
+
+  {# Component #}
+  <nav{{ _attributes }}>
+    <button class="custom-navbar-toggler" type="button" aria-controls="{{ _id }}" aria-expanded="false" aria-label="{{ _labels.toggle }}" data-bs-toggle="navbarcollapsible" data-bs-target="#{{ _id }}">
+      <span class="it-list"></span>{{ (_current ?: _items|first).label }}
+    </button>
+    {% if _progress %}
+      <div class="progress custom-navbar-progressbar"><div{{ _bar }}></div></div>
+    {% endif %}
+    <div class="navbar-collapsable" id="{{ _id }}" tabindex="-1">
+      <div class="close-div visually-hidden">
+        <button class="btn close-menu" type="button"><span class="it-close"></span>{{ _labels.close }}</button>
+      </div>
+      <button type="button" class="it-back-button btn w-100 text-start">
+        {% include 'bootstrap_italia:icon' with {
+          name: 'it-chevron-left',
+          size: 'sm',
+          color: 'primary',
+          decorative: true,
+          attributes: create_attribute({class: ['align-top']}),
+        } only %}
+        <span>{{ _labels.back }}</span>
+      </button>
+      <div class="menu-wrapper" tabindex="-1">
+        <div class="link-list-wrapper">
+          <{{ _heading_tag }} class="it-navscroll-heading">{{ _heading }}</{{ _heading_tag }}>
+          {% if _progress %}
+            <div class="progress"><div{{ _bar }}></div></div>
+          {% endif %}
+          <ul class="link-list">
+            {{ navscroll.entries(_items, 1, _current is empty) }}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+{% endif %}
