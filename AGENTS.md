@@ -44,7 +44,7 @@ Bootstrap Italia v3 is a full rewrite, not a compatibility layer over v2.
 
 The main goals are:
 
-- Drupal minimum `11.4`
+- Drupal minimum `11.5`
 - PHP minimum `8.4`
 - close fidelity to upstream Bootstrap Italia `3.x`
 - a base theme that works on its own, without a sub-theme

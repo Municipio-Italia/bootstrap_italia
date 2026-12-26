@@ -2,7 +2,7 @@ name: "Bootstrap Italia"
 type: theme
 description: "Bootstrap Italia is a Bootstrap 5 theme compliant with the design guidelines for the PA web services"
 package: Italia
-core_version_requirement: ^11.3 || ^12
+core_version_requirement: ^11.5 || ^12
 base theme: false
 
 # Traduzioni italiane del tema: le importano "drush locale:check" e

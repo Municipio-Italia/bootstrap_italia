@@ -40,6 +40,6 @@
         "source": "https://git.drupalcode.org/project/bootstrap_italia"
     },
     "require": {
-        "drupal/core": ">=11.3"
+        "drupal/core": "^11.5 || ^12"
     }
 }
