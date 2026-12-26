@@ -38,6 +38,16 @@ class ShellComponentsTest extends KernelTestBase {
 
   /**
    * Renders a component with the given props and slots.
+   *
+   * @param string $component
+   *   The component name, without the theme prefix.
+   * @param array<string, mixed> $props
+   *   The component props.
+   * @param array<string, string> $slots
+   *   The HTML of each slot, keyed by slot name.
+   *
+   * @return string
+   *   The rendered HTML.
    */
   private function renderComponent(string $component, array $props = [], array $slots = []): string {
     $build = [
@@ -81,7 +91,12 @@ class ShellComponentsTest extends KernelTestBase {
     $this->assertStringContainsString('data-bs-dismiss="modal"', $html);
     $this->assertStringContainsString('<form class="cerca">q</form>', $html);
 
-    $html = $this->renderComponent('search-modal', ['id' => 'cerca', 'modal_size' => 'lg', 'label' => 'Ricerca', 'close_label' => 'Chiudi']);
+    $html = $this->renderComponent('search-modal', [
+      'id' => 'cerca',
+      'modal_size' => 'lg',
+      'label' => 'Ricerca',
+      'close_label' => 'Chiudi',
+    ]);
     $this->assertStringContainsString('id="cerca"', $html);
     $this->assertStringContainsString('modal-lg', $html);
     $this->assertStringContainsString('aria-label="Ricerca"', $html);
@@ -139,7 +154,14 @@ class ShellComponentsTest extends KernelTestBase {
     $this->assertStringContainsString('aria-haspopup="dialog"', $html);
     $this->assertStringNotContainsString('aria-pressed', $html);
 
-    $html = $this->renderComponent('header-center', ['socials' => $socials, 'social_new_window' => TRUE, 'theme_light' => TRUE, 'show_search' => TRUE, 'search_url' => '/search', 'search_modal_id' => 'm']);
+    $html = $this->renderComponent('header-center', [
+      'socials' => $socials,
+      'social_new_window' => TRUE,
+      'theme_light' => TRUE,
+      'show_search' => TRUE,
+      'search_url' => '/search',
+      'search_modal_id' => 'm',
+    ]);
     $this->assertStringContainsString('aria-label="Facebook - External link - New window"', $html);
     $this->assertStringContainsString('target="_blank" rel="noopener noreferrer"', $html);
     $this->assertStringContainsString('theme-light', $html);
@@ -256,7 +278,10 @@ class ShellComponentsTest extends KernelTestBase {
     @$document->loadHTML($html);
     $xpath = new \DOMXPath($document);
     $hrefs = [];
-    foreach ($xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " js-pager__items ")]//a') as $link) {
+    $links = $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " js-pager__items ")]//a');
+    $this->assertInstanceOf(\DOMNodeList::class, $links);
+    foreach ($links as $link) {
+      $this->assertInstanceOf(\DOMElement::class, $link);
       $hrefs[] = $link->getAttribute('href');
     }
     $this->assertSame(['?page=0', '?page=1', '?page=2', '?page=2'], $hrefs);

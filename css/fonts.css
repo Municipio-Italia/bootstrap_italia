@@ -12,7 +12,7 @@
  * its own fonts) or replace it through libraries-override.
  *
  * Font variant: Titillium Sans Pro (design system Italia 3) is the default;
- * the setting `font_choice` of the theme (theme-settings.php) switches the
+ * the setting `font_choice` of the theme (src/Hook/ThemeSettingsHook.php) switches the
  * order to Titillium Web through the body class `font-titillium-web`.
  *
  * URLs are relative to this file (web/themes/contrib/bootstrap_italia/css/),

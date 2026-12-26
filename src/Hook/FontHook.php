@@ -21,6 +21,9 @@ class FontHook {
    *
    * Con Titillium Web aggiunge al body la classe che css/fonts.css usa per
    * invertire l'ordine delle famiglie. Titillium Sans Pro è il default.
+   *
+   * @param array{attributes: array<string, mixed>&array{class?: list<string>}} $variables
+   *   Le variabili del template html.
    */
   #[Hook('preprocess_html')]
   public function preprocessHtml(array &$variables): void {
