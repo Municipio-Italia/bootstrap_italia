@@ -14,3 +14,8 @@ libraries:
   - bootstrap_italia/global
   - bootstrap_italia/fonts
   - bootstrap_italia/plugins
+
+# Messages added by JavaScript (`Drupal.Message`) with the Alert component.
+libraries-extend:
+  core/drupal.message:
+    - bootstrap_italia/messages

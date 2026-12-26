@@ -72,3 +72,13 @@ autocomplete:
     - core/drupal
     - core/once
     - bootstrap_italia/global
+
+# Markup of the messages added by JavaScript (`Drupal.Message`), the same as
+# templates/base/status-messages.html.twig. Loaded with core/drupal.message
+# (see `libraries-extend` in the info file).
+messages:
+  js:
+    js/message.theme.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

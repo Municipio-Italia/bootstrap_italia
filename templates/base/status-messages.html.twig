@@ -1,0 +1,62 @@
+{#
+/**
+ * @file
+ * Theme override for status messages, with the Alert component.
+ *
+ * Each message is an alert, with the color and the icon of its type. The type
+ * is also written in a visually hidden heading, so it does not depend on color
+ * only. The group is the live region: the alerts inside it have `role="none"`,
+ * otherwise screen readers would announce each message twice.
+ *
+ * A message can hold block elements (lists, paragraphs), so it is not wrapped
+ * in the default `<p>` of the component.
+ *
+ * js/message.theme.js prints the same markup for the messages added by
+ * JavaScript (`Drupal.Message`): keep them aligned.
+ *
+ * Available variables:
+ * - message_list: List of messages to be displayed, grouped by type.
+ * - status_headings: List of all status types.
+ * - attributes: HTML attributes for the element, including:
+ *   - class: HTML classes.
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * @see \Drupal\Core\Theme\ThemePreprocess::preprocessStatusMessages()
+ * @see js/message.theme.js
+ */
+#}
+{% set types = {
+  status: { color: 'success', icon: 'it-check-circle' },
+  warning: { color: 'warning', icon: 'it-warning-circle' },
+  error: { color: 'danger', icon: 'it-error' },
+  info: { color: 'secondary', icon: 'it-info-circle' },
+} %}
+<div data-drupal-messages>
+{% for type, messages in message_list %}
+  {% set alert = types[type] ?? types.info %}
+  <div role="{{ type in ['error', 'warning'] ? 'alert' : 'status' }}" aria-label="{{ status_headings[type] }}"{{ attributes|without('role', 'aria-label') }}>
+    {% if status_headings[type] %}
+      <h2 class="visually-hidden">{{ status_headings[type] }}</h2>
+    {% endif %}
+    {% for message in messages %}
+      {% embed 'bootstrap_italia:alert' with {
+        color: alert.color,
+        icon: { name: alert.icon },
+        content: message,
+        attributes: create_attribute({ role: 'none', class: ['mb-3'] }),
+      } only %}
+        {% block alert_content %}
+          <div class="d-flex align-items-start">
+            {% include 'bootstrap_italia:icon' with {
+              name: icon.name,
+              attributes: create_attribute({ class: ['alert-icon', 'flex-shrink-0'] }),
+            } only %}
+            <div>{{ content }}</div>
+          </div>
+        {% endblock %}
+      {% endembed %}
+    {% endfor %}
+  </div>
+{% endfor %}
+</div>

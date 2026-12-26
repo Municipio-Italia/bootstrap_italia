@@ -169,6 +169,12 @@ Current theme-wide integration:
   plugins on every `Drupal.attachBehaviors()` call, so they also work on
   content added by AJAX, BigPipe or Layout Builder.
 
+- `bootstrap_italia/messages` (`js/message.theme.js`): the markup of the
+  messages added by JavaScript (`Drupal.Message`), the same as
+  `templates/base/status-messages.html.twig`: one alert per message. It is
+  loaded with `core/drupal.message` (`libraries-extend`); keep the two files
+  aligned.
+
 #### Library plugins and Drupal behaviors
 
 - Plugins that use event delegation on `document` (collapse, alert, chip,

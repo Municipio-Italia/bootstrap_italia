@@ -77,6 +77,9 @@ Stato al 26/11/2026.
   liste restano a chi usa il componente.
 - `templates/navigation/menu.html.twig` (29d718e): menu generico come lista
   di link AGID, senza alcun nome di menu.
+- `templates/base/status-messages.html.twig` (26/12/2026): i messaggi di Drupal
+  con il componente `alert`, uno per messaggio; `js/message.theme.js` dà lo
+  stesso markup a quelli aggiunti da JavaScript.
 
 **Spostati dal figlio (`tema-municipio3`) nel padre il 16/12/2026**
 
