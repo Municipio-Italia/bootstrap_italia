@@ -1,0 +1,145 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Upload component.
+ *
+ * A file input shown as a button, with the files already uploaded or being
+ * uploaded. CSS only: choosing the file, sending it and updating the list are
+ * up to the caller. The Drupal `managed_file` element and the file and image
+ * widgets already get this look from templates/form/file-managed-file.html.twig
+ * and image-widget.html.twig, with the core AJAX upload.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/form/upload/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - layout     (string): `list` (default) or `gallery`.
+ *   - label      (string): Text of the button, default translated "Upload file"
+ *                          or "Upload photos" (gallery).
+ *   - files      (array):  `{ name, size, status, progress, image: { src, alt },
+ *                          button_attributes }`; status `success` (default),
+ *                          `uploading` or `error`. The gallery shows only the
+ *                          files with an image.
+ *   - id         (string): ID of the input, generated when missing.
+ *   - name       (string): Name of the input.
+ *   - multiple   (bool):   Several files at once.
+ *   - accept     (string): Accepted types.
+ *   - disabled   (bool):   Disables the input. The library has no style for it:
+ *                          the button is dimmed with `opacity-50`.
+ *   - attributes (Drupal\Core\Template\Attribute): Attributes of the input:
+ *                          the component has no wrapper.
+ *
+ * Slots: none.
+ *
+ * Accessibility:
+ *   - the status of each file is also written in a hidden text, not only shown
+ *     by the color;
+ *   - the button of an uploaded file is a disabled check mark, as in AGID.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:upload' with {
+ *     name: 'files[]',
+ *     multiple: true,
+ *     files: [{ name: 'delibera.pdf', size: '2 MB' }],
+ *   } only %}
+ */
+#}
+{% macro file(file) %}
+  {% set _status = file.status|default('success') %}
+  {% set _is_image = file.image.src is not empty %}
+  {% if _status == 'uploading' %}
+    {% set _status_text = _is_image ? 'Uploading image:'|t({}, {'context': 'Bootstrap Italia upload'}) : 'Uploading file:'|t({}, {'context': 'Bootstrap Italia upload'}) %}
+    {% set _button_text = 'Cancel the upload of @name'|t({'@name': file.name}, {'context': 'Bootstrap Italia upload'}) %}
+  {% elseif _status == 'error' %}
+    {% set _status_text = _is_image ? 'Image upload error:'|t({}, {'context': 'Bootstrap Italia upload'}) : 'File upload error:'|t({}, {'context': 'Bootstrap Italia upload'}) %}
+    {% set _button_text = 'Delete @name'|t({'@name': file.name}, {'context': 'Bootstrap Italia upload'}) %}
+  {% else %}
+    {% set _status_text = _is_image ? 'Uploaded image:'|t({}, {'context': 'Bootstrap Italia upload'}) : 'Uploaded file:'|t({}, {'context': 'Bootstrap Italia upload'}) %}
+    {% set _button_text = 'Upload completed'|t({}, {'context': 'Bootstrap Italia upload'}) %}
+  {% endif %}
+  {% set _button_attributes = create_attribute(_status == 'success' ? {} : file.button_attributes|default({})).setAttribute('type', 'button') %}
+  {% if _status == 'success' %}
+    {% set _button_attributes = _button_attributes.setAttribute('disabled', true) %}
+  {% endif %}
+  <li class="upload-file {{ _status }}">
+    {% if _is_image %}
+      <div class="upload-image"><img src="{{ file.image.src }}" alt="{{ file.image.alt|default('') }}"></div>
+    {% else %}
+      {% include 'bootstrap_italia:icon' with { name: 'it-file', size: 'sm', decorative: true, attributes: create_attribute() } only %}
+    {% endif %}
+    <p>
+      <span class="visually-hidden">{{ _status_text }}</span>
+      {{ file.name }} <span class="upload-file-weight">{{ file.size|default('') }}</span>
+    </p>
+    <button{{ _button_attributes }}>
+      <span class="visually-hidden">{{ _button_text }}</span>
+      {% include 'bootstrap_italia:icon' with { name: _status == 'success' ? 'it-check' : 'it-close', decorative: true, attributes: create_attribute() } only %}
+    </button>
+    {% if _status == 'uploading' %}
+      {% include 'bootstrap_italia:progress-bar' with {
+        value: file.progress|default(0),
+        label: _status_text ~ ' ' ~ file.name,
+        attributes: create_attribute({ class: _is_image ? ['progress-image'] : [] }),
+      } only %}
+    {% endif %}
+  </li>
+{% endmacro %}
+
+{% import _self as upload %}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _gallery = layout|default('list') == 'gallery' %}
+  {% set _files = files|default([]) %}
+  {% set _id = id|default('') ?: 'upload'|clean_unique_id %}
+  {% set _label = label|default('') ?: (_gallery
+    ? 'Upload photos'|t({}, {'context': 'Bootstrap Italia upload'})
+    : 'Upload file'|t({}, {'context': 'Bootstrap Italia upload'})) %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _classes = ['upload', _gallery ? 'pictures-wall']|filter(c => c) %}
+  {% set _attributes = _attributes
+    .setAttribute('type', 'file')
+    .setAttribute('id', _id)
+    .setAttribute('class', _classes|merge(_attributes.class|default([]))) %}
+  {% if name|default('') is not empty %}
+    {% set _attributes = _attributes.setAttribute('name', name) %}
+  {% endif %}
+  {% if accept|default('') is not empty %}
+    {% set _attributes = _attributes.setAttribute('accept', accept) %}
+  {% endif %}
+  {% if multiple ?? false %}
+    {% set _attributes = _attributes.setAttribute('multiple', true) %}
+  {% endif %}
+  {% if disabled ?? false %}
+    {% set _attributes = _attributes.setAttribute('disabled', true) %}
+  {% endif %}
+  {% set _field %}
+    <input{{ _attributes }}>
+    <label for="{{ _id }}"{% if disabled ?? false %} class="opacity-50"{% endif %}>
+      {% include 'bootstrap_italia:icon' with { name: _gallery ? 'it-plus' : 'it-upload', size: 'sm', decorative: true, attributes: create_attribute() } only %}
+      <span>{{ _label }}</span>
+    </label>
+  {% endset %}
+
+  {# Component #}
+  {% if _gallery %}
+    <ul class="upload-pictures-wall" role="list">
+      {% for _file in _files|filter(f => f.image.src is defined) %}
+        <li><div class="upload-image"><img src="{{ _file.image.src }}" alt="{{ _file.image.alt|default(_file.name) }}"></div></li>
+      {% endfor %}
+      <li>{{ _field }}</li>
+    </ul>
+  {% else %}
+    {{ _field }}
+    {% if _files is not empty %}
+      <ul class="upload-file-list{{ _files|filter(f => f.image.src is defined) is not empty ? ' upload-file-list-image' }}" role="list">
+        {% for _file in _files %}
+          {{ upload.file(_file) }}
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endif %}
+{% endapply %}

@@ -68,6 +68,13 @@ Stato al 26/11/2026.
 - `templates/form/` (86ae39d): template dei form del core con il markup
   AGID; `Input`, `InputNumber` e `InputPassword` nella mappa di
   `js/plugins.js`, quindi inizializzati anche sui form AJAX.
+- Campi AGID dei form (26/12/2026). Per gli elementi del core bastano i
+  template: `checkbox` come interruttore (`#bootstrap_italia_toggle`),
+  `datetime`, `file`, `managed_file` e widget immagine. Per il markup fuori
+  dalla Form API ci sono i componenti `transfer`, `upload`, `upload-avatar`,
+  `upload-dragdrop` e `autocomplete` (quest'ultimo con
+  `js/autocomplete.js`, disattivabile). L'invio dei file e la lettura delle
+  liste restano a chi usa il componente.
 - `templates/navigation/menu.html.twig` (29d718e): menu generico come lista
   di link AGID, senza alcun nome di menu.
 
@@ -118,10 +125,10 @@ Checklist per applicare il criterio. Stato al 26/11/2026.
   **Rimandato per decisione del maintainer — richiede prima la scelta sulla
   policy di consenso/CMP.** Non riprenderlo finché quella scelta non è
   presa.
-- [ ] Form fuori dal perimetro dei template attuali: toggle
-  (`.toggles`), upload file (`.upload`), autocomplete, misuratore di
-  robustezza della password (la libreria genera l'id fisso `suggestions`,
-  che si duplica con più campi).
+- [x] Interruttori, data e ora, upload, autocompletamento, trasferimento
+  (26/12/2026).
+- [ ] Misuratore di robustezza della password (la libreria genera l'id fisso
+  `suggestions`, che si duplica con più campi).
 
 **Di competenza del figlio o di un modulo (non nel padre)**
 

@@ -1,0 +1,51 @@
+{% stories upload with { title: 'Bootstrap Italia/Components/Upload' } %}
+
+  {% story list with { name: '1. Elenco dei file' } %}
+    {% include 'bootstrap_italia:upload' with {
+      id: 'up-elenco',
+      multiple: true,
+      files: [
+        { name: 'delibera-01.pdf', size: '68 MB' },
+        { name: 'allegato-con-un-nome-molto-lungo-che-viene-troncato.doc', size: '2 MB' },
+        { name: 'planimetria.png', status: 'uploading', progress: 33 },
+        { name: 'foto.jpg', status: 'error' },
+      ],
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story images with { name: '2. Elenco con anteprima delle immagini' } %}
+    {% set _img = file_url('libraries/italia.bootstrap-italia/assets/upload-drag-drop-icon.svg') %}
+    {% include 'bootstrap_italia:upload' with {
+      id: 'up-immagini',
+      multiple: true,
+      accept: 'image/*',
+      files: [
+        { name: 'piazza.jpg', size: '1 MB', image: { src: _img, alt: 'La piazza' } },
+        { name: 'municipio.jpg', status: 'uploading', progress: 60, image: { src: _img } },
+        { name: 'ponte.jpg', status: 'error', image: { src: _img } },
+      ],
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story gallery with { name: '3. Galleria' } %}
+    {% set _img = file_url('libraries/italia.bootstrap-italia/assets/upload-drag-drop-icon.svg') %}
+    {% include 'bootstrap_italia:upload' with {
+      id: 'up-galleria',
+      layout: 'gallery',
+      multiple: true,
+      accept: 'image/*',
+      files: [
+        { name: 'piazza.jpg', image: { src: _img, alt: 'La piazza' } },
+        { name: 'ponte.jpg', image: { src: _img, alt: 'Il ponte' } },
+      ],
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story disabled with { name: '4. Disabilitato' } %}
+    {% include 'bootstrap_italia:upload' with { id: 'up-disabilitato', disabled: true, attributes: create_attribute() } only %}
+  {% endstory %}
+
+{% endstories %}

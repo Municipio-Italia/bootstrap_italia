@@ -1,0 +1,20 @@
+{% stories upload_avatar with { title: 'Bootstrap Italia/Components/Upload Avatar' } %}
+
+  {% story base with { name: '1. Dimensione standard' } %}
+    {% include 'bootstrap_italia:upload-avatar' with {
+      id: 'ua-base',
+      image: { src: file_url('libraries/italia.bootstrap-italia/assets/upload-drag-drop-icon.svg'), alt: 'Mario Rossi' },
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story small with { name: '2. Dimensione piccola' } %}
+    {% include 'bootstrap_italia:upload-avatar' with {
+      id: 'ua-piccola',
+      size: 'sm',
+      image: { src: file_url('libraries/italia.bootstrap-italia/assets/upload-drag-drop-icon.svg'), alt: 'Mario Rossi' },
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+{% endstories %}

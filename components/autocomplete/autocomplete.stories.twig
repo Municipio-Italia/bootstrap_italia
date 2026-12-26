@@ -1,0 +1,25 @@
+{% stories autocomplete with { title: 'Bootstrap Italia/Components/Autocomplete' } %}
+
+  {% story base with { name: '1. Base' } %}
+    {% include 'bootstrap_italia:autocomplete' with {
+      id: 'ac-base',
+      label: 'Regione',
+      options: ['Lazio', 'Liguria', 'Lombardia', 'Toscana', 'Umbria', "Valle d'Aosta", 'Veneto'],
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story value with { name: '2. Valore iniziale, aiuto e almeno due caratteri' } %}
+    {% include 'bootstrap_italia:autocomplete' with {
+      id: 'ac-valore',
+      label: 'Regione di residenza',
+      value: 'Toscana',
+      min_length: 2,
+      required: true,
+      description: 'Scrivi almeno due lettere.',
+      options: ['Lazio', 'Liguria', 'Lombardia', 'Toscana', 'Umbria', "Valle d'Aosta", 'Veneto'],
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+{% endstories %}

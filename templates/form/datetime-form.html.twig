@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – fields of a date and time element (core
+ * `datetime_form`): side by side, on several lines when there is no room.
+ *
+ * Each field is an AGID date or time input (`div.form-group > label +
+ * input.form-control`) printed by form-element.html.twig; core hides the
+ * "Date" and "Time" labels visually.
+ *
+ * Available variables: see core datetime-form.html.twig.
+ */
+#}
+<div{{ attributes.addClass(['d-flex', 'flex-wrap', 'gap-3']) }}>
+  {{ content }}
+</div>

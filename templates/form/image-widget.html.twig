@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – image field widget (core `image_widget`) with the AGID
+ * upload button. See file-managed-file.html.twig.
+ *
+ * Available variables:
+ *   - attributes: HTML attributes for the wrapper (core JS classes included).
+ *   - data: The children of the widget (preview, upload, upload_button, …).
+ */
+#}
+<div{{ attributes }}>
+  {{ data.preview }}
+  {{ data.UPLOAD_IDENTIFIER }}
+  {% include '@bootstrap_italia/form/upload-button.html.twig' with { upload: data.upload } only %}
+  {# Render the rest without what was output already. #}
+  {{ data|without('preview', 'UPLOAD_IDENTIFIER', 'upload') }}
+</div>

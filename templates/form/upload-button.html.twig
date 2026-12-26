@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – AGID upload button for a core file element.
+ *
+ * Partial shared by file-managed-file.html.twig and image-widget.html.twig
+ * (not a theme hook). Prints `input.upload + label`: the library hides the
+ * input and draws the label, which must be its next sibling, as a button.
+ * Nothing is printed when core denies access to the input (a single file has
+ * already been uploaded).
+ *
+ * Available variables:
+ *   - upload: Render array of the core `file` element.
+ */
+#}
+{% if upload is not empty and (upload['#access'] ?? true) %}
+  {% set _attributes = upload['#attributes']|default({}) %}
+  {{ upload|merge({
+    '#attributes': _attributes|merge({ class: (_attributes.class ?? [])|merge(['upload']) }),
+  }) }}<label for="{{ upload['#id'] }}"{% if _attributes.disabled is defined %} class="opacity-50"{% endif %}>
+    {%- include 'bootstrap_italia:icon' with {
+      name: 'it-upload',
+      size: 'sm',
+      decorative: true,
+      attributes: create_attribute(),
+    } only -%}
+    <span>{{ (upload['#multiple'] ?? false)
+      ? 'Upload files'|t({}, {'context': 'Bootstrap Italia upload'})
+      : 'Upload file'|t({}, {'context': 'Bootstrap Italia upload'}) }}</span>
+  </label>
+{% endif %}

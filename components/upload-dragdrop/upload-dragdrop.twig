@@ -1,0 +1,91 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Upload Drag and Drop component.
+ *
+ * Area where a file can be dropped, or chosen from the device, with a circular
+ * progress.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/form/upload/#upload-dragdrop
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - status     (string): Empty (default), `loading` or `success`.
+ *   - file       (object): `{ name, info }`: `info` is the type and size above
+ *                          the title, `name` replaces the title.
+ *   - id         (string): ID of the input, generated when missing.
+ *   - name       (string): Name of the input.
+ *   - accept     (string): Accepted types.
+ *   - attributes (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots: none.
+ *
+ * JavaScript: `UploadDragDrop` plugin, created by the library on the first
+ * drag or click (nothing to register). It only switches the classes
+ * `dragover` and `loading`: it neither puts the dropped file into the input nor
+ * sends it. The caller listens to `drop` on the root and `change` on the input,
+ * sends the file and calls `progress(0..1)` and `success()` on
+ * `bootstrap.UploadDragDrop.getOrCreateInstance(element)`.
+ *
+ * AGID uses `form.upload-dragdrop`; here it is a `<div>`, so that the component
+ * also fits inside a Drupal form (forms cannot be nested). The library depends
+ * only on the class and on the data attribute.
+ *
+ * Accessibility: dropping is not possible from the keyboard, so the file input
+ * is always there until a file is chosen.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:upload-dragdrop' with { name: 'document' } only %}
+ */
+#}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _status = status|default('') %}
+  {% set _file = file|default({}) %}
+  {% set _id = id|default('') ?: 'upload-dragdrop'|clean_unique_id %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _classes = ['upload-dragdrop', _status]|filter(c => c is not empty) %}
+  {% set _attributes = _attributes
+    .setAttribute('class', _classes|merge(_attributes.class|default([])))
+    .setAttribute('data-bs-upload-dragdrop', '') %}
+  {% set _input_attributes = create_attribute({ type: 'file', id: _id, class: ['upload-dragdrop-input'] }) %}
+  {% if name|default('') is not empty %}
+    {% set _input_attributes = _input_attributes.setAttribute('name', name) %}
+  {% endif %}
+  {% if accept|default('') is not empty %}
+    {% set _input_attributes = _input_attributes.setAttribute('accept', accept) %}
+  {% endif %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    <div class="upload-dragdrop-image">
+      <img src="{{ file_url('libraries/italia.bootstrap-italia/assets/upload-drag-drop-icon.svg') }}" alt="" aria-hidden="true">
+      <div class="upload-dragdrop-loading">
+        {# Not the `progress-donut` component: its wrapper would break the
+           library style, which expects the donut as a direct child. #}
+        <div class="progress-donut" data-bs-progress-donut role="progressbar" aria-label="{{ 'Upload progress'|t({}, {'context': 'Bootstrap Italia upload dragdrop'}) }}" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <div class="upload-dragdrop-success">
+        {% include 'bootstrap_italia:icon' with { name: 'it-check', decorative: true, attributes: create_attribute() } only %}
+      </div>
+    </div>
+    <div class="upload-dragdrop-text">
+      <p class="upload-dragdrop-weight">
+        {% include 'bootstrap_italia:icon' with { name: 'it-file', size: 'xs', decorative: true, attributes: create_attribute() } only %}
+        {{ _file.info|default('') }}
+      </p>
+      <h5>{{ _file.name|default('') ?: 'Drag the file here to upload it'|t({}, {'context': 'Bootstrap Italia upload dragdrop'}) }}</h5>
+      {% if _status == 'loading' %}
+        <p>{{ 'Upload in progress...'|t({}, {'context': 'Bootstrap Italia upload dragdrop'}) }}</p>
+      {% elseif _status == 'success' %}
+        <p>{{ 'Upload completed'|t({}, {'context': 'Bootstrap Italia upload dragdrop'}) }}</p>
+      {% else %}
+        <p>{{ 'or'|t({}, {'context': 'Bootstrap Italia upload dragdrop'}) }} <input{{ _input_attributes }}><label for="{{ _id }}">{{ 'choose it from your device'|t({}, {'context': 'Bootstrap Italia upload dragdrop'}) }}</label></p>
+      {% endif %}
+    </div>
+  </div>
+{% endapply %}

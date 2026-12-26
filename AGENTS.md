@@ -182,7 +182,7 @@ Current theme-wide integration:
   `window.bootstrap`) to selector. Defaults: `ProgressDonut`, `Sticky`,
   `HeaderSticky`, `BackToTop`, `Masonry`, `NavScroll`, `Carousel`,
   `ScrollSpy`, `VideoPlayer`, `Tab`, `Input`, `InputNumber`,
-  `InputPassword`, plus `Tooltip` and `Popover`, which the library never
+  `InputPassword`, `Transfer`, plus `Tooltip` and `Popover`, which the library never
   initializes by itself (opt-in, as in Bootstrap).
 - Form plugins: the library initializes `Input`, `InputNumber` and
   `InputPassword` on DOMContentLoaded only, and `InputPassword` only on the
@@ -196,6 +196,11 @@ Current theme-wide integration:
   Dispose on unload removes the instance handlers bound to the input; the
   ones bound by the library to the label or the show/hide button go away
   with the replaced markup.
+- `SelectAutocomplete` needs a configuration per element, so it is not in the
+  map: `js/autocomplete.js` (library `bootstrap_italia/autocomplete`, attached
+  only by the `autocomplete` component) creates it. `UploadDragDrop` is not in
+  the map on purpose: the library creates it on the first drag or click, and
+  its `dispose()` would dispose the `ProgressDonut` inside it a second time.
 - The behavior is idempotent: `once()` per plugin plus
   `getOrCreateInstance()`, so it never re-initializes an element the library
   or a previous attach already initialized. On detach with the `unload`

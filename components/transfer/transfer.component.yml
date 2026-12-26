@@ -1,0 +1,65 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Transfer
+status: experimental
+description: 'Two lists of checkboxes whose items can be moved from one to the other (`[data-bs-transfer]`). The library moves the items but does not submit them.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/form/transfer/"
+props:
+  type: object
+  properties:
+    source:
+      title: 'Source list'
+      description: 'List on the left. Default name "Available".'
+      type: object
+      properties:
+        label:
+          type: string
+          title: 'Name of the list'
+        items:
+          type: array
+          title: 'Items'
+          items:
+            type: object
+            required: [label]
+            properties:
+              label:
+                type: string
+                title: 'Label'
+              name:
+                type: string
+                title: 'Name of the checkbox'
+              value:
+                type: string
+                title: 'Value of the checkbox'
+    target:
+      title: 'Target list'
+      description: 'List on the right. Default name "Selected".'
+      type: object
+      properties:
+        label:
+          type: string
+          title: 'Name of the list'
+        items:
+          type: array
+          title: 'Items'
+          items:
+            type: object
+            required: [label]
+            properties:
+              label:
+                type: string
+                title: 'Label'
+              name:
+                type: string
+                title: 'Name of the checkbox'
+              value:
+                type: string
+                title: 'Value of the checkbox'
+    id:
+      type: string
+      title: 'ID'
+      description: 'Prefix of the checkbox ids. Generated when missing.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `[data-bs-transfer]` root.'

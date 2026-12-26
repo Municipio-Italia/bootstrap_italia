@@ -1,0 +1,111 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – Transfer component.
+ *
+ * Two lists of checkboxes and the buttons that move the checked items between
+ * them, or restore the initial lists.
+ *
+ * Refs:
+ *  - https://bootstrap-italia-3.vercel.app/docs/form/transfer/
+ *
+ * Last revision: v3.0.0-beta.9
+ *
+ * Props:
+ *   - source     (object): `{ label, items: [{ label, name, value }] }`, list on
+ *                          the left; default name translated "Available".
+ *   - target     (object): Same shape, list on the right; default name
+ *                          translated "Selected".
+ *   - id         (string): Prefix of the checkbox ids, generated when missing.
+ *   - attributes (Drupal\Core\Template\Attribute): Root attributes.
+ *
+ * Slots: none.
+ *
+ * JavaScript: `Transfer` plugin, initialized by js/plugins.js. It moves the
+ * nodes and unchecks them, and fires no event: a form cannot read the result
+ * from the checked state. To submit it, the caller reads the inputs of
+ * `.it-transfer-wrapper.target .transfer-group` when the form is submitted.
+ *
+ * Accessibility:
+ *   - the buttons start with `aria-disabled="true"` (the plugin removes it as
+ *     soon as there is something to move), which the AGID example leaves out;
+ *   - AGID repeats the name of each button in a hidden `<span>` next to it: not
+ *     printed, `aria-label` already names the button.
+ *
+ * ── Usage ─────────────────────────────────────────────────────────────────
+ *   {% include 'bootstrap_italia:transfer' with {
+ *     source: { label: 'Uffici', items: [{ label: 'Anagrafe', value: '1' }] },
+ *     target: { label: 'Uffici scelti', items: [] },
+ *   } only %}
+ */
+#}
+{% macro list(list, side, id, label) %}
+  {% set _items = list.items|default([]) %}
+  <div class="it-transfer-wrapper {{ side }}">
+    <div class="transfer-header">
+      <div class="form-check">
+        <input type="checkbox" id="{{ id }}-all"{% if _items is empty %} disabled{% endif %}>
+        <label for="{{ id }}-all">
+          <span><span class="num">{{ _items|length }}</span><span> {{ 'items'|t({}, {'context': 'Bootstrap Italia transfer'}) }}</span></span>
+          <span class="descr">{{ list.label|default(label) }}</span>
+        </label>
+      </div>
+    </div>
+    <div class="transfer-scroll">
+      <div class="transfer-group">
+        {% for _item in _items %}
+          {% set _input_attributes = create_attribute({ type: 'checkbox', id: id ~ '-' ~ loop.index }) %}
+          {% if _item.name is not empty %}
+            {% set _input_attributes = _input_attributes.setAttribute('name', _item.name) %}
+          {% endif %}
+          {% if _item.value is defined %}
+            {% set _input_attributes = _input_attributes.setAttribute('value', _item.value) %}
+          {% endif %}
+          <div class="form-check">
+            <input{{ _input_attributes }}>
+            <label for="{{ id }}-{{ loop.index }}"><span><span>{{ _item.label }}</span></span></label>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endmacro %}
+
+{% macro button(class, label, icon) %}
+  <a class="{{ class }}" href="#" role="button" aria-label="{{ label }}" aria-disabled="true">
+    {% include 'bootstrap_italia:icon' with {
+      name: icon,
+      decorative: true,
+      attributes: create_attribute(),
+    } only %}
+  </a>
+{% endmacro %}
+
+{% import _self as transfer %}
+{% apply spaceless %}
+  {# Defaults #}
+  {% set _id = id|default('') ?: 'transfer'|clean_unique_id %}
+  {% set _attributes = attributes|default(create_attribute()) %}
+
+  {# Configuration #}
+  {% set _attributes = _attributes.setAttribute('data-bs-transfer', '') %}
+
+  {# Component #}
+  <div{{ _attributes }}>
+    <div class="row">
+      <div class="col-12 col-md-5">
+        {{ transfer.list(source|default({}), 'source', _id ~ '-source', 'Available'|t({}, {'context': 'Bootstrap Italia transfer'})) }}
+      </div>
+      <div class="col-12 col-md-2">
+        <div class="it-transfer-buttons">
+          {{ transfer.button('transfer', 'Move forward'|t({}, {'context': 'Bootstrap Italia transfer'}), 'it-arrow-right') }}
+          {{ transfer.button('backtransfer', 'Move back'|t({}, {'context': 'Bootstrap Italia transfer'}), 'it-arrow-left') }}
+          {{ transfer.button('reset', 'Restore the initial lists'|t({}, {'context': 'Bootstrap Italia transfer'}), 'it-restore') }}
+        </div>
+      </div>
+      <div class="col-12 col-md-5">
+        {{ transfer.list(target|default({}), 'target', _id ~ '-target', 'Selected'|t({}, {'context': 'Bootstrap Italia transfer'})) }}
+      </div>
+    </div>
+  </div>
+{% endapply %}

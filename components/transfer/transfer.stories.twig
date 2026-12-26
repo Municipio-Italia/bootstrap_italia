@@ -1,0 +1,34 @@
+{% stories transfer with { title: 'Bootstrap Italia/Components/Transfer' } %}
+
+  {% story base with { name: '1. Base' } %}
+    {% include 'bootstrap_italia:transfer' with {
+      id: 'tr-base',
+      source: {
+        label: 'Uffici disponibili',
+        items: [
+          { label: 'Anagrafe', value: 'anagrafe' },
+          { label: 'Tributi', value: 'tributi' },
+          { label: 'Urbanistica', value: 'urbanistica' },
+          { label: 'Polizia municipale', value: 'polizia' },
+        ],
+      },
+      target: {
+        label: 'Uffici scelti',
+        items: [
+          { label: 'Protocollo', value: 'protocollo' },
+          { label: 'Biblioteca', value: 'biblioteca' },
+        ],
+      },
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story empty with { name: '2. Lista di destinazione vuota' } %}
+    {% include 'bootstrap_italia:transfer' with {
+      id: 'tr-vuota',
+      source: { items: [{ label: 'Lunedì' }, { label: 'Martedì' }, { label: 'Mercoledì' }] },
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+{% endstories %}

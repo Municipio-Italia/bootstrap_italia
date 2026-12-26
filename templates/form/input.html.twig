@@ -4,9 +4,12 @@
  * Bootstrap Italia v3 – generic `<input>` (core `input` and the suggestions
  * without a dedicated template).
  *
- * Text-like types get `.form-control` (AGID); checkbox, radio, hidden, range,
- * color and file keep the bare input (AGID checkbox/radio have no class, the
- * library styles them through `.form-check`). A control with validation
+ * Text-like types and the native file field get `.form-control` (AGID);
+ * checkbox, radio, hidden, range and color keep the bare input (AGID
+ * checkbox/radio have no class, the library styles them through
+ * `.form-check`). A file field with class `upload` is hidden by the library
+ * and replaced by its label (see file-managed-file.html.twig): it stays bare
+ * too. A control with validation
  * errors (core adds `.error` and `aria-invalid`) gets `.is-invalid`.
  * The core class `form-text` (textfield, password) is removed: in Bootstrap
  * Italia it is the help text style (margin, secondary color) and would shift
@@ -22,7 +25,8 @@
  */
 #}
 {% set _type = attributes.type ~ '' %}
-{% set _form_control = _type in ['text', 'email', 'tel', 'url', 'search', 'date', 'time', 'datetime-local', 'month', 'week'] %}
+{% set _form_control = _type in ['text', 'email', 'tel', 'url', 'search', 'date', 'time', 'datetime-local', 'month', 'week']
+  or (_type == 'file' and not attributes.hasClass('upload')) %}
 {% set _attributes = attributes.removeClass('form-text').addClass([
   _form_control ? 'form-control',
   attributes.hasClass('error') ? 'is-invalid',

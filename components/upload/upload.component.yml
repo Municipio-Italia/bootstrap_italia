@@ -1,0 +1,79 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Upload
+status: experimental
+description: 'File input as a button, with the list of the uploaded files (`.upload-file-list`) or a wall of pictures (`.upload-pictures-wall`). The upload itself is up to the caller.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/form/upload/"
+props:
+  type: object
+  properties:
+    layout:
+      type: string
+      title: 'Layout'
+      description: '`list` (default): button followed by the list of files. `gallery`: wall of thumbnails, the last tile is the button.'
+      enum: ['list', 'gallery']
+    label:
+      type: string
+      title: 'Label'
+      description: 'Text of the button. Default "Upload file", "Upload photos" for the gallery.'
+    files:
+      type: array
+      title: 'Files'
+      items:
+        type: object
+        required: [name]
+        properties:
+          name:
+            type: string
+            title: 'File name'
+          size:
+            type: string
+            title: 'Size'
+            description: 'Already formatted, e.g. `68 MB`. Shown only for uploaded files.'
+          status:
+            type: string
+            title: 'Status'
+            description: 'Default `success`.'
+            enum: ['success', 'uploading', 'error']
+          progress:
+            type: number
+            title: 'Progress'
+            description: 'Percentage, only with `uploading`.'
+          image:
+            type: object
+            title: 'Thumbnail'
+            description: 'Required by the gallery; in the list it replaces the file icon.'
+            required: [src]
+            properties:
+              src:
+                type: string
+                title: 'Source'
+              alt:
+                type: string
+                title: 'Alternative text'
+          button_attributes:
+            type: object
+            title: 'Button attributes'
+            description: 'Plain map for the cancel or delete button (`uploading`, `error`), to hook the caller script.'
+    id:
+      type: string
+      title: 'ID'
+      description: 'ID of the file input. Generated when missing.'
+    name:
+      type: string
+      title: 'Name'
+      description: 'Name of the file input.'
+    multiple:
+      type: boolean
+      title: 'Multiple files'
+    accept:
+      type: string
+      title: 'Accepted types'
+      description: 'Value of `accept`, e.g. `.pdf,image/*`.'
+    disabled:
+      type: boolean
+      title: 'Disabled'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the file input (e.g. `required`, `aria-describedby`).'

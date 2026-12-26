@@ -1,0 +1,52 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – managed file field (core `file_managed_file`: the
+ * `managed_file` element and the file field widget) as the AGID upload.
+ *
+ * `input.upload + label` (the label is the visible button; core uploads the
+ * file via AJAX as soon as it is chosen) and `ul.upload-file-list` for the
+ * uploaded file. With `#multiple` the uploaded files keep the core
+ * checkboxes, needed by "Remove selected".
+ *
+ * Kept for core JS (file.js, AJAX): `div.js-form-managed-file`, the classes of
+ * the input, the hidden upload button and the file link. `UPLOAD_IDENTIFIER`
+ * must come before the file input.
+ *
+ * Available variables:
+ *   - element: The managed file element (children: upload, upload_button,
+ *     remove_button, fids, file_<fid>, …).
+ *   - attributes: HTML attributes for the wrapper.
+ */
+#}
+{% set _printed = ['UPLOAD_IDENTIFIER', 'upload'] %}
+{% set _files = {} %}
+{% for _key, _child in element %}
+  {% if _key starts with 'file_' and _child.filename is defined %}
+    {% set _files = _files|merge({ (_key): _child }) %}
+    {% set _printed = _printed|merge([_key]) %}
+  {% endif %}
+{% endfor %}
+<div{{ attributes.addClass(['js-form-managed-file', 'form-managed-file']) }}>
+  {{ element.UPLOAD_IDENTIFIER }}
+  {% include '@bootstrap_italia/form/upload-button.html.twig' with { upload: element.upload } only %}
+  {% if _files is not empty %}
+    <ul class="upload-file-list" role="list">
+      {% for _file in _files %}
+        <li class="upload-file success">
+          {% include 'bootstrap_italia:icon' with {
+            name: 'it-file',
+            size: 'sm',
+            decorative: true,
+            attributes: create_attribute(),
+          } only %}
+          <p>
+            <span class="visually-hidden">{{ 'Uploaded file:'|t({}, {'context': 'Bootstrap Italia upload'}) }}</span>
+            {{ _file }}
+          </p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {{ element|without(_printed) }}
+</div>

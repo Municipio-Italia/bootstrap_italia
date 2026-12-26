@@ -335,3 +335,111 @@ msgstr "Link secondari"
 msgctxt "Bootstrap Italia toolbar"
 msgid "Toolbar"
 msgstr "Barra degli strumenti"
+
+msgctxt "Bootstrap Italia transfer"
+msgid "items"
+msgstr "elementi"
+
+msgctxt "Bootstrap Italia transfer"
+msgid "Available"
+msgstr "Disponibili"
+
+msgctxt "Bootstrap Italia transfer"
+msgid "Selected"
+msgstr "Selezionati"
+
+msgctxt "Bootstrap Italia transfer"
+msgid "Move forward"
+msgstr "Sposta avanti"
+
+msgctxt "Bootstrap Italia transfer"
+msgid "Move back"
+msgstr "Sposta indietro"
+
+msgctxt "Bootstrap Italia transfer"
+msgid "Restore the initial lists"
+msgstr "Ripristina le liste iniziali"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Upload file"
+msgstr "Carica file"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Upload files"
+msgstr "Carica file"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Upload photos"
+msgstr "Carica foto"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Uploaded file:"
+msgstr "File caricato:"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Uploaded image:"
+msgstr "Immagine caricata:"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Uploading file:"
+msgstr "Caricamento file:"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Uploading image:"
+msgstr "Caricamento immagine:"
+
+msgctxt "Bootstrap Italia upload"
+msgid "File upload error:"
+msgstr "Errore caricamento file:"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Image upload error:"
+msgstr "Errore caricamento immagine:"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Upload completed"
+msgstr "Caricamento ultimato"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Cancel the upload of @name"
+msgstr "Annulla il caricamento di @name"
+
+msgctxt "Bootstrap Italia upload"
+msgid "Delete @name"
+msgstr "Elimina @name"
+
+msgctxt "Bootstrap Italia upload avatar"
+msgid "Update"
+msgstr "Aggiorna"
+
+msgctxt "Bootstrap Italia upload avatar"
+msgid "the avatar photo"
+msgstr "la foto dell'avatar"
+
+msgctxt "Bootstrap Italia upload dragdrop"
+msgid "Upload progress"
+msgstr "Avanzamento del caricamento"
+
+msgctxt "Bootstrap Italia upload dragdrop"
+msgid "Drag the file here to upload it"
+msgstr "Trascina il file per caricarlo"
+
+msgctxt "Bootstrap Italia upload dragdrop"
+msgid "Upload in progress..."
+msgstr "Caricamento in corso..."
+
+msgctxt "Bootstrap Italia upload dragdrop"
+msgid "Upload completed"
+msgstr "Caricamento completato"
+
+msgctxt "Bootstrap Italia upload dragdrop"
+msgid "or"
+msgstr "oppure"
+
+msgctxt "Bootstrap Italia upload dragdrop"
+msgid "choose it from your device"
+msgstr "selezionalo dal dispositivo"
+
+msgctxt "Bootstrap Italia autocomplete"
+msgid "When results are available, use the up and down arrows to review them and Enter to select. On touch devices, explore by touch or with swipe gestures."
+msgstr "Quando i risultati sono disponibili, usa le frecce su e giù per scorrerli e Invio per selezionare. Sui dispositivi touch, esplora con il tocco o con gesti di scorrimento."

@@ -8,14 +8,19 @@
  *     `div.form-group > label + control (+ small.form-text)`;
  *   - select: `div.form-group > div.select-wrapper > label + select`;
  *   - checkbox and radio: `div.form-check > input + label` (the label must
- *     follow the input: the library styles `[type=checkbox] + label`).
+ *     follow the input: the library styles `[type=checkbox] + label`);
+ *   - toggle (AGID "Toggles"): a checkbox with
+ *     `'#bootstrap_italia_toggle' => TRUE` in the form element, printed as
+ *     `div.form-check > div.toggles > label > title + input + span.lever`.
+ *     For the options of a `checkboxes` element set the property on each
+ *     child: `$form['x']['key']['#bootstrap_italia_toggle'] = TRUE`.
  * Core classes (`js-form-item`, `form-type-*`, …) are kept: core JS (#states,
  * AJAX) relies on them.
  *
  * Floating label: the library moves the label above the field
  * (`label.active`) on focus and when the field has a value. The label is
  * printed already `.active` when the field has a value or a placeholder, and
- * always for number and date/time fields (AGID static markup), so the page is
+ * always for number, date/time and file fields (AGID static markup), so the page is
  * correct before JS and the library leaves static labels alone.
  *
  * Errors (when the form displays them inline, e.g. Inline Form Errors):
@@ -33,7 +38,8 @@
 {% set _is_check = _type in ['checkbox', 'radio'] %}
 {% set _is_select = _type == 'select' %}
 {% set _text_like = ['textfield', 'email', 'tel', 'url', 'search', 'password', 'textarea', 'entity_autocomplete', 'machine_name'] %}
-{% set _static_label = ['number', 'date', 'time', 'datetime-local'] %}
+{% set _is_toggle = _type == 'checkbox' and (element['#bootstrap_italia_toggle'] ?? false) %}
+{% set _static_label = ['number', 'date', 'time', 'datetime-local', 'file', 'managed_file'] %}
 {% set _placeholder = element['#placeholder'] ?? element['#attributes']['placeholder'] ?? '' %}
 {% set _value = element['#value'] ?? '' %}
 {% set _label_active = _type in _static_label
@@ -65,9 +71,16 @@
     description_display == 'invisible' ? 'visually-hidden',
   ]
 %}
+{% if _is_toggle %}
+  {# As core labels: a string title may contain (filtered) markup. #}
+  {% set _toggle_title = element['#title'] is iterable ? element['#title'] : { '#markup': element['#title'] } %}
+  {% set _toggle_label_attributes = create_attribute(element['#label_attributes']|default({}))
+    .setAttribute('for', element['#id'])
+    .addClass((element['#required'] ?? false) ? ['js-form-required', 'form-required'] : []) %}
+{% endif %}
 <div{{ attributes.addClass(classes) }}>
   {% if _is_select %}<div class="select-wrapper">{% endif %}
-  {% if label_display in ['before', 'invisible'] %}
+  {% if label_display in ['before', 'invisible'] and not _is_toggle %}
     {{ label }}
   {% endif %}
   {% if description_display == 'before' and description.content %}
@@ -76,11 +89,21 @@
   {% if prefix is not empty %}
     <span class="field-prefix">{{ prefix }}</span>
   {% endif %}
-  {{ children }}
+  {% if _is_toggle %}
+    <div class="toggles">
+      <label{{ _toggle_label_attributes }}>
+        <span{% if title_display == 'invisible' %} class="visually-hidden"{% endif %}>{{ _toggle_title }}</span>
+        {{ children }}
+        <span class="lever"></span>
+      </label>
+    </div>
+  {% else %}
+    {{ children }}
+  {% endif %}
   {% if suffix is not empty %}
     <span class="field-suffix">{{ suffix }}</span>
   {% endif %}
-  {% if label_display == 'after' %}
+  {% if label_display == 'after' and not _is_toggle %}
     {{ label }}
   {% endif %}
   {% if _is_select %}</div>{% endif %}

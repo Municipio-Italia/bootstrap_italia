@@ -1,0 +1,42 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Upload Drag and Drop
+status: experimental
+description: 'Area where a file can be dropped, with a circular progress (`[data-bs-upload-dragdrop]`). The library handles the look of the states, the upload is up to the caller.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/form/upload/#upload-dragdrop"
+props:
+  type: object
+  properties:
+    status:
+      type: string
+      title: 'Status'
+      description: 'Empty (default): waiting for a file.'
+      enum: ['', 'loading', 'success']
+    file:
+      type: object
+      title: 'File'
+      description: 'The file being uploaded or already uploaded.'
+      properties:
+        name:
+          type: string
+          title: 'File name'
+        info:
+          type: string
+          title: 'Type and size'
+          description: 'E.g. `PDF (3.7 MB)`.'
+    id:
+      type: string
+      title: 'ID'
+      description: 'ID of the file input. Generated when missing.'
+    name:
+      type: string
+      title: 'Name'
+      description: 'Name of the file input.'
+    accept:
+      type: string
+      title: 'Accepted types'
+      description: 'Value of `accept`, e.g. `.pdf,image/*`.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `.upload-dragdrop` root.'

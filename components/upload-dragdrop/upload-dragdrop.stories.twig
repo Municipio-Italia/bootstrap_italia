@@ -1,0 +1,25 @@
+{% stories upload_dragdrop with { title: 'Bootstrap Italia/Components/Upload Drag and Drop' } %}
+
+  {% story base with { name: '1. In attesa del file' } %}
+    {% include 'bootstrap_italia:upload-dragdrop' with { id: 'ud-base', attributes: create_attribute() } only %}
+  {% endstory %}
+
+  {% story loading with { name: '2. Caricamento in corso' } %}
+    {% include 'bootstrap_italia:upload-dragdrop' with {
+      id: 'ud-corso',
+      status: 'loading',
+      file: { name: 'delibera.pdf', info: 'PDF (3.7 MB)' },
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+  {% story success with { name: '3. Caricamento completato' } %}
+    {% include 'bootstrap_italia:upload-dragdrop' with {
+      id: 'ud-fatto',
+      status: 'success',
+      file: { name: 'delibera.pdf', info: 'PDF (3.7 MB)' },
+      attributes: create_attribute(),
+    } only %}
+  {% endstory %}
+
+{% endstories %}

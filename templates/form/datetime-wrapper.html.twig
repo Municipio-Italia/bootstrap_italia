@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Bootstrap Italia v3 – wrapper of the date and time elements (core
+ * `datetime_wrapper`: `datetime` and `datelist`).
+ *
+ * The element groups several fields (date and time, or day, month, year), so
+ * it is a `fieldset > legend`, as fieldset.html.twig, instead of the core
+ * `h4`, which is not tied to the fields and breaks the heading outline.
+ * Without a title it is a plain `div`.
+ *
+ * Available variables: see core datetime-wrapper.html.twig.
+ */
+#}
+{% set _tag = title ? 'fieldset' : 'div' %}
+{% set _attributes = create_attribute({ class: ['mb-4'] }) %}
+{% if title and description and description_attributes.id %}
+  {% set _attributes = _attributes.setAttribute('aria-describedby', description_attributes.id) %}
+{% endif %}
+{%
+  set title_classes = [
+    required ? 'js-form-required',
+    required ? 'form-required',
+    (element['#title_display'] ?? '') == 'invisible' ? 'visually-hidden',
+  ]
+%}
+<{{ _tag }}{{ _attributes }}>
+  {% if title %}
+    <legend{{ title_attributes.addClass(title_classes) }}>{{ title }}</legend>
+  {% endif %}
+  {{ content }}
+  {% if errors %}
+    <div class="form-feedback text-danger">{{ errors }}</div>
+  {% endif %}
+  {% if description %}
+    <small{{ description_attributes.addClass(['form-text', 'd-block']) }}>{{ description }}</small>
+  {% endif %}
+</{{ _tag }}>

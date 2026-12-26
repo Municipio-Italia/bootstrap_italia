@@ -1,0 +1,42 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Upload Avatar
+status: experimental
+description: 'Avatar with a file input to change its picture (`.avatar-upload-wrapper`). The upload itself is up to the caller.'
+links:
+  - "https://bootstrap-italia-3.vercel.app/docs/form/upload/#upload-con-avatar"
+props:
+  type: object
+  required: [image]
+  properties:
+    image:
+      type: object
+      title: 'Current picture'
+      required: [src]
+      properties:
+        src:
+          type: string
+          title: 'Source'
+        alt:
+          type: string
+          title: 'Alternative text'
+    size:
+      type: string
+      title: 'Size'
+      description: 'Empty (default): standard. `sm`: small.'
+      enum: ['', 'sm']
+    id:
+      type: string
+      title: 'ID'
+      description: 'ID of the file input. Generated when missing.'
+    name:
+      type: string
+      title: 'Name'
+      description: 'Name of the file input.'
+    accept:
+      type: string
+      title: 'Accepted types'
+      description: 'Value of `accept`, e.g. `.pdf,image/*`.'
+    attributes:
+      type: Drupal\Core\Template\Attribute
+      title: 'HTML Attributes'
+      description: 'Attributes applied to the `.avatar-upload-wrapper` root.'

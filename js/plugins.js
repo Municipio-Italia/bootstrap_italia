@@ -24,6 +24,8 @@
  * again by Input on a later attach. InputPassword in particular is initialized by the
  * library on the first password field of the page only
  * (`SelectorEngine.findOne`): the selector here matches every field.
+ * Transfer is created by the library on the first click on a checkbox: until
+ * then its buttons are plain `href="#"` links that would scroll to the top.
  * AcceptOverlay is not registered by default: it needs
  * a per-element config (`service`) that a generic call cannot pass.
  *
