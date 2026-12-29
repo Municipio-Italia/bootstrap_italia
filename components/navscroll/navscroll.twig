@@ -31,13 +31,18 @@
  *                              heading.
  *   - mobile_position (string): `bottom` (default) or `top`.
  *   - side            (string): `left` (default) or `right`.
- *   - affix           (boolean): `.affix-top`, default true. The container
- *                              should carry `affix-parent`.
+ *   - affix           (boolean): Default true: the index is inside a stackable
+ *                              `bootstrap_italia:sticky`, which stays on
+ *                              screen below the sticky header while the
+ *                              column scrolls. Not `.affix-top`: it ignores
+ *                              the header, and its `top: 0` stretches the
+ *                              fixed bar of small screens over the page.
  *   - progress        (boolean): Reading progress bar, default false.
  *   - dark_desktop    (boolean): `.theme-dark-desk`.
  *   - dark_mobile     (boolean): `.theme-dark-mobile`.
  *   - labels          (object): `toggle`, `back`, `close`, `progress`.
- *   - attributes      (Drupal\Core\Template\Attribute): Root attributes.
+ *   - attributes      (Drupal\Core\Template\Attribute): Attributes of the
+ *                              `<nav>`.
  *
  * Slots: none.
  *
@@ -55,7 +60,7 @@
  * index: pass `id` explicitly if it has more than one.
  *
  * ── Usage ─────────────────────────────────────────────────────────────────
- *   <div class="col-lg-3 affix-parent">
+ *   <div class="col-lg-3">
  *     {% include 'bootstrap_italia:navscroll' with {
  *       items: [
  *         { label: 'A chi è rivolto', url: '#a-chi' },
@@ -113,7 +118,6 @@
     'navbar-expand-lg',
     'it-' ~ _mobile_position ~ '-navscroll',
     'it-' ~ _side ~ '-side',
-    _affix ? 'affix-top',
     (dark_desktop ?? false) ? 'theme-dark-desk',
     (dark_mobile ?? false) ? 'theme-dark-mobile',
   ]|filter(c => c)|merge(_attributes.class|default([]))) %}
@@ -128,6 +132,7 @@
   }) %}
 
   {# Component #}
+  {% set _nav %}
   <nav{{ _attributes }}>
     <button class="custom-navbar-toggler" type="button" aria-controls="{{ _id }}" aria-expanded="false" aria-label="{{ _labels.toggle }}" data-bs-toggle="navbarcollapsible" data-bs-target="#{{ _id }}">
       <span class="it-list"></span>{{ (_current ?: _items|first).label }}
@@ -162,4 +167,10 @@
       </div>
     </div>
   </nav>
+  {% endset %}
+  {% if _affix %}
+    {% include 'bootstrap_italia:sticky' with {stackable: true, content: _nav} only %}
+  {% else %}
+    {{ _nav }}
+  {% endif %}
 {% endif %}

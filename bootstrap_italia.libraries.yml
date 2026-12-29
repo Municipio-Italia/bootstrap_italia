@@ -45,7 +45,7 @@ plugins:
       plugins:
         ProgressDonut: '[data-bs-progress-donut]'
         Sticky: '[data-bs-toggle="sticky"]'
-        HeaderSticky: '.it-header-sticky [data-bs-toggle="sticky"]'
+        HeaderSticky: '.it-header-sticky[data-bs-toggle="sticky"], .it-header-sticky [data-bs-toggle="sticky"]'
         BackToTop: '[data-bs-toggle="backtotop"]'
         Masonry: '[data-bs-toggle="masonry"]'
         NavScroll: '[data-bs-navscroll]'

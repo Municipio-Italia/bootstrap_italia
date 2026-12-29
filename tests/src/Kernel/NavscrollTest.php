@@ -78,8 +78,9 @@ class NavscrollTest extends KernelTestBase {
         ['label' => 'Due', 'url' => '#due'],
       ],
     ]);
-    $class = 'navbar it-navscroll-wrapper navbar-expand-lg it-bottom-navscroll it-left-side affix-top';
-    $this->assertSame(1, $this->countNodes($x, '//nav[@data-bs-navscroll and @class="' . $class . '" and @aria-label="Page index"]'));
+    $class = 'navbar it-navscroll-wrapper navbar-expand-lg it-bottom-navscroll it-left-side';
+    // Inside a sticky element that stacks below the header.
+    $this->assertSame(1, $this->countNodes($x, '//div[@data-bs-toggle="sticky" and @data-bs-stackable="true"]/nav[@data-bs-navscroll and @class="' . $class . '" and @aria-label="Page index"]'));
     $this->assertSame(1, $this->countNodes($x, '//nav/button[@data-bs-toggle="navbarcollapsible" and @data-bs-target="#indice" and @aria-controls="indice"]'));
     $this->assertSame('Uno', $this->textOf($x, '//nav/button'));
     $this->assertSame(1, $this->countNodes($x, '//div[@id="indice" and @class="navbar-collapsable"]//div[@class="menu-wrapper"]'));
@@ -110,6 +111,8 @@ class NavscrollTest extends KernelTestBase {
     ]);
     $class = 'navbar it-navscroll-wrapper navbar-expand-lg it-top-navscroll it-right-side theme-dark-mobile';
     $this->assertSame(1, $this->countNodes($x, '//nav[@class="' . $class . '" and @aria-label="Indice"]'));
+    // Without affix no sticky wrapper.
+    $this->assertSame(0, $this->countNodes($x, '//*[@data-bs-toggle="sticky"]'));
     $this->assertSame(1, $this->countNodes($x, '//h2[@class="it-navscroll-heading"]'));
     // One bar in the mobile toolbar and one in the panel.
     $this->assertSame(2, $this->countNodes($x, '//*[@role="progressbar" and @aria-label="Letto"]'));

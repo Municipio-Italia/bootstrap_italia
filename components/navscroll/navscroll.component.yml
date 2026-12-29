@@ -53,7 +53,7 @@ props:
     affix:
       type: boolean
       title: 'Affix'
-      description: 'Pins the index to the top while its container scrolls (`.affix-top`), on large screens. Default true.'
+      description: 'Keeps the index on screen, below the sticky header, while its column scrolls (stackable `bootstrap_italia:sticky` wrapper). Default true.'
     progress:
       type: boolean
       title: 'Progress bar'
@@ -90,4 +90,4 @@ props:
     attributes:
       type: Drupal\Core\Template\Attribute
       title: 'HTML Attributes'
-      description: 'Attributes applied to the root `<nav>`.'
+      description: 'Attributes applied to the `<nav>`.'
