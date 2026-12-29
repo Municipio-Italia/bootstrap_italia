@@ -66,6 +66,8 @@
  * Accessibility:
  *   - the card is an `<article>`; the title link is its single main link:
  *     other links (category, topics, actions) are separate and explicit;
+ *   - the title link is not underlined, as in the AGID page templates: its
+ *     position and heading style identify it;
  *   - pick `heading_level` from the page outline (AGID uses h3, h4 for
  *     services and profiles);
  *   - every contextual label is translated and uses the AGID wording:
@@ -167,7 +169,7 @@
           </div>
         {%- endif -%}
       {% endset %}
-      {% if _url is not empty %}<a href="{{ _url }}">{{ _title_inner }}</a>{% else %}{{ _title_inner }}{% endif %}
+      {% if _url is not empty %}<a class="text-decoration-none" href="{{ _url }}">{{ _title_inner }}</a>{% else %}{{ _title_inner }}{% endif %}
     </{{ _heading_tag }}>
   {% endset %}
 
@@ -198,7 +200,7 @@
     <div class="it-card-profile-header">
       <div class="it-card-profile-content">
         <{{ _heading_tag }} class="it-card-profile-name">
-          {% if _url is not empty %}<a href="{{ _url }}">{{ _title }}</a>{% else %}{{ _title }}{% endif %}
+          {% if _url is not empty %}<a class="text-decoration-none" href="{{ _url }}">{{ _title }}</a>{% else %}{{ _title }}{% endif %}
         </{{ _heading_tag }}>
         {% if _profile.role is not empty %}<p class="it-card-profile-role">{{ _profile.role }}</p>{% endif %}
         {% if _profile.type is not empty %}<p class="it-card-profile-type">{{ _profile.type }}</p>{% endif %}
